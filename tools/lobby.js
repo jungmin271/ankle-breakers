@@ -1,0 +1,11 @@
+const fs=require('fs');
+eval(fs.readFileSync('/tmp/t/run.js','utf8').split("const {G,P")[0]);
+const {G,P,ball,step,newGame,showLobby,stats}=window.__g;
+G.target=7;G.diff='easy';newGame();
+for(let i=0;i<60*600&&G.state==='playing';i++)step(1/60);
+console.log('game1',G.state,G.score.join(':'),'target',G.target,'stats',JSON.stringify(stats));
+showLobby();console.log('lobby state',G.state,'hasBall',P[0].hasBall,ball.mode);
+G.target=11;G.diff='hard';newGame();
+for(let i=0;i<300;i++)step(1/60);
+console.log('game2 state',G.state,G.score.join(':'));
+showLobby();console.log('ok');
