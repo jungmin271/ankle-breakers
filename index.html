@@ -275,6 +275,7 @@ body.inmenu #hud,body.inmenu #touch{visibility:hidden}
         <button class="pill" data-go="stats">🏆 내 전적</button>
         <button class="pill" data-go="help">📖 조작법·기술</button>
         <label class="pill"><input type="checkbox" id="sndChk" checked> 🔔 효과음</label>
+        <label class="pill"><input type="checkbox" id="zoomChk"> 🎥 확대 연출</label>
       </div>
     </div>
 
@@ -2415,8 +2416,10 @@ function step(dt){
 
 /* ---------- 렌더 ---------- */
 const tmpV=new THREE.Vector3();
+let zoomFx=false;try{zoomFx=!!store.get('zoomFx',false);}catch(e){}
 function updCamera(){
-  const k=G.zoomT>0?clamp(Math.min(G.zoomT/.3,(1.1-G.zoomT)/.15),0,1):0;
+  // 확대 연출은 기본 꺼짐(메뉴 '🎥 확대 연출'로 켬). 느린 화면·번쩍임은 그대로
+  const k=G.zoomT>0&&zoomFx?clamp(Math.min(G.zoomT/.3,(1.1-G.zoomT)/.15),0,1):0;
   camera.position.copy(camBase);
   if(G.state==='menu')camera.position.x+=Math.sin(G.mt||0)*1.2;
   tv1.copy(CAM_T);
@@ -2752,6 +2755,7 @@ function showLobby(fromNet){
     ['auto'].concat(CHAR_IDS).forEach(id=>{const b=document.createElement('button');b.className='chip'+(cur===id?' sel':'');b.textContent=id==='auto'?'🎲 랜덤':CHARS[id].name;
       b.onclick=()=>{store.set('mate',id);row.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};row.appendChild(b);});})();
   setMode(G.mode);
+  {const zc=$('zoomChk');if(zc){zc.checked=zoomFx;zc.addEventListener('change',()=>{zoomFx=zc.checked;store.set('zoomFx',zoomFx);});}}
   const chk=$('sndChk');chk.checked=!!profile.snd;
   chk.addEventListener('change',()=>{profile.snd=chk.checked;store.set('snd',profile.snd);});
   $('resetStats').addEventListener('click',()=>{stats={easy:[0,0],normal:[0,0],hard:[0,0],insane:[0,0]};store.set('stats',stats);renderStats();});
