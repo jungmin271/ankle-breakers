@@ -43,6 +43,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #meter2 .mk{height:3px;background:#fff;box-shadow:0 0 6px #fff;margin-bottom:-1px}
 #mlabel{position:absolute;left:22px;top:-4px;font-size:13px;font-weight:700;white-space:nowrap;text-shadow:0 1px 6px #000}
 #touch{position:fixed;inset:0;pointer-events:none;display:none}
+#touch,#touch *,#skills,#skills *,canvas{touch-action:none}button,.ov,input,textarea{touch-action:manipulation}
 #touch.on{display:block}
 #joyzone{position:absolute;left:0;bottom:0;width:46%;height:60%;pointer-events:auto}
 #joy{position:absolute;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.25)}
@@ -274,6 +275,7 @@ body.inmenu #hud,body.inmenu #touch{visibility:hidden}
         <button class="pill" data-go="stats">🏆 내 전적</button>
         <button class="pill" data-go="help">📖 조작법·기술</button>
         <label class="pill"><input type="checkbox" id="sndChk" checked> 🔔 효과음</label>
+        <label class="pill"><input type="checkbox" id="zoomChk"> 🎥 확대 연출</label>
       </div>
     </div>
 
@@ -1932,6 +1934,15 @@ function humanInp(i){
 }
 // 터치
 const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+// iOS 사파리는 user-scalable=no를 무시함 → 게임 버튼·화면에서 두 번 탭 확대와 두 손가락 확대를 직접 막음
+// (메뉴 버튼·입력칸은 그대로 두어 클릭이 막히지 않게)
+if(isTouch&&typeof document.addEventListener==='function'){
+  const ui=t=>!!(t&&t.closest&&t.closest('.ov,button,input,textarea,select'));
+  document.addEventListener('touchstart',e=>{if(e.touches.length>1||!ui(e.target))e.preventDefault();},{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1||!ui(e.target))e.preventDefault();},{passive:false});
+  let lastEnd=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastEnd<350&&!ui(e.target))e.preventDefault();lastEnd=n;},{passive:false});
+  ['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+}
 if(isTouch)$('touch').classList.add('on');
 (function(){
   const zone=$('joyzone'),knob=$('knob'),base=$('joy');
@@ -2405,8 +2416,10 @@ function step(dt){
 
 /* ---------- 렌더 ---------- */
 const tmpV=new THREE.Vector3();
+let zoomFx=false;try{zoomFx=!!store.get('zoomFx',false);}catch(e){}
 function updCamera(){
-  const k=G.zoomT>0?clamp(Math.min(G.zoomT/.3,(1.1-G.zoomT)/.15),0,1):0;
+  // 확대 연출은 기본 꺼짐(메뉴 '🎥 확대 연출'로 켬). 느린 화면·번쩍임은 그대로
+  const k=G.zoomT>0&&zoomFx?clamp(Math.min(G.zoomT/.3,(1.1-G.zoomT)/.15),0,1):0;
   camera.position.copy(camBase);
   if(G.state==='menu')camera.position.x+=Math.sin(G.mt||0)*1.2;
   tv1.copy(CAM_T);
@@ -2742,6 +2755,7 @@ function showLobby(fromNet){
     ['auto'].concat(CHAR_IDS).forEach(id=>{const b=document.createElement('button');b.className='chip'+(cur===id?' sel':'');b.textContent=id==='auto'?'🎲 랜덤':CHARS[id].name;
       b.onclick=()=>{store.set('mate',id);row.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};row.appendChild(b);});})();
   setMode(G.mode);
+  {const zc=$('zoomChk');if(zc){zc.checked=zoomFx;zc.addEventListener('change',()=>{zoomFx=zc.checked;store.set('zoomFx',zoomFx);});}}
   const chk=$('sndChk');chk.checked=!!profile.snd;
   chk.addEventListener('change',()=>{profile.snd=chk.checked;store.set('snd',profile.snd);});
   $('resetStats').addEventListener('click',()=>{stats={easy:[0,0],normal:[0,0],hard:[0,0],insane:[0,0]};store.set('stats',stats);renderStats();});
