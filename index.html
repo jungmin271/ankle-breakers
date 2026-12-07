@@ -68,6 +68,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .keys b{color:#fff}
 .rps{font-size:12.5px;color:#c6d0e4;margin-top:8px;line-height:1.6}
 #skills{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;pointer-events:auto}
+/* 터치: 스킬을 슛 버튼 둘레에 부채꼴로 (안쪽 = 자주 쓰는 것) */
+body.tch #skills{position:fixed;right:0;bottom:0;width:0;height:0;display:block}
+body.tch .sk{position:absolute;border-radius:50%;font-size:10.5px;background:rgba(10,14,22,.62);border:2px solid rgba(255,255,255,.28)}
+body.tch .sk i{display:none}body.tch .sk span{margin-top:0;padding:0 3px;line-height:1.05;word-break:keep-all}
+body.tch .sk.sigb{border-color:#fde68a}
+body.tch #touch.n4 #btnP{right:238px;bottom:58px}body.tch #touch.n4 #btnS{right:320px;bottom:40px}
 .sk{position:relative;width:54px;height:46px;border-radius:10px;background:rgba(10,14,22,.72);border:1px solid #33425f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;overflow:hidden;cursor:pointer}
 .sk i{position:absolute;top:2px;left:5px;font-style:normal;font-size:9px;color:var(--mut)}
 .sk span{margin-top:6px;text-align:center;line-height:1.1}
@@ -2810,6 +2816,15 @@ const skEls={};
     box.appendChild(d);skEls[k]=d;
     d.addEventListener('pointerdown',e=>{e.preventDefault();useSkill(P[ME],k);});
   });
+  // 터치: 슛 버튼 중심(오른쪽 78, 아래 122) 기준 [반지름, 각도(왼쪽=0°, 위=90°), 크기]
+  if(isTouch){document.body.classList.add('tch');
+    const SHORT={cross:'크로스',leg:'레그'};for(const k in SHORT)if(skEls[k])skEls[k].querySelector('span').textContent=SHORT[k];
+    const SLOT={dash:[125,32,58],cross:[125,60,58],step:[125,88,58],fade:[190,15,52],leg:[190,35,52],dunk:[190,55,52],sig:[190,75,52]};
+    // 화면이 낮으면(폰 가로) 부채꼴을 줄여 엄지 닿는 범위 안에
+    const place=()=>{const f=Math.min(1,Math.max(.8,(window.innerHeight||800)/480));
+      for(const k of SK){const q=SLOT[k],e=skEls[k];if(!q||!e)continue;const a=q[1]*Math.PI/180,z=Math.round(q[2]*f),R=q[0]*f;
+        e.style.width=e.style.height=z+'px';e.style.right=Math.round(78+R*Math.cos(a)-z/2)+'px';e.style.bottom=Math.round(122+R*Math.sin(a)-z/2)+'px';}};
+    place();window.addEventListener('resize',place);}
 })();
 let skME=-1,skCh='';
 let lastSc=-1;
