@@ -68,6 +68,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .keys b{color:#fff}
 .rps{font-size:12.5px;color:#c6d0e4;margin-top:8px;line-height:1.6}
 #skills{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;pointer-events:auto}
+/* 터치: 스킬을 슛 버튼 둘레에 부채꼴로 (안쪽 = 자주 쓰는 것) */
+body.tch #skills{position:fixed;right:0;bottom:0;width:0;height:0;display:block}
+body.tch .sk{position:absolute;border-radius:50%;font-size:10.5px;background:rgba(10,14,22,.62);border:2px solid rgba(255,255,255,.28)}
+body.tch .sk i{display:none}body.tch .sk span{margin-top:0;padding:0 3px;line-height:1.05;word-break:keep-all}
+body.tch .sk.sigb{border-color:#fde68a}
+body.tch #touch.n4 #btnP{right:238px;bottom:58px}body.tch #touch.n4 #btnS{right:320px;bottom:40px}
 .sk{position:relative;width:54px;height:46px;border-radius:10px;background:rgba(10,14,22,.72);border:1px solid #33425f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;overflow:hidden;cursor:pointer}
 .sk i{position:absolute;top:2px;left:5px;font-style:normal;font-size:9px;color:var(--mut)}
 .sk span{margin-top:6px;text-align:center;line-height:1.1}
@@ -1634,7 +1640,7 @@ function netClose(){
   net.u=net.r=net.pc=null;net.ping=0;net.pp=0;net.lastPe=0;net.arr=[];net.remote={mx:0,mz:0};net.open=false;net.role=null;G.net=null;ME=0;
 }
 function netUp(){
-  net.open=true;
+  net.open=true;if(net.kind!=='room')sgClose();
   if(net.role==='guest')sendR({t:'hello',char:store.get('char','jet')});
   if(net.onChange)net.onChange();
 }
@@ -1644,6 +1650,56 @@ function netDown(msg){
   if(was){toast(msg||'연결 종료','bad');if(G.state!=='menu')showLobby(true);}
   if(net.onChange)net.onChange(msg);
 }
+
+/* ---------- 4자리 코드 직접 연결 (GitHub Pages용) ----------
+   PeerJS 공개 서버는 처음 짝짓기(연결 정보 전달)에만 쓰고, 연결되면 바로 끊음.
+   게임 데이터는 기존 직접 연결(WebRTC)로 기기끼리 주고받으므로 렉이 늘지 않음. */
+const SG={ws:null,hb:0,id:'',on:null,peer:''};
+const SG_URL='wss://0.peerjs.com/peerjs',SG_PRE='ankleb1-';
+function sgClose(){try{clearInterval(SG.hb);}catch(e){}try{if(SG.ws){SG.ws.onclose=null;SG.ws.onmessage=null;SG.ws.close();}}catch(e){}SG.ws=null;SG.on=null;SG.peer='';}
+function sgOpen(id){return new Promise((res,rej)=>{
+  sgClose();
+  if(typeof WebSocket==='undefined')return rej(new Error('nows'));
+  let ws;try{ws=new WebSocket(SG_URL+'?key=peerjs&id='+encodeURIComponent(id)+'&token='+Math.random().toString(36).slice(2)+'&version=1.5.4');}catch(e){return rej(e);}
+  SG.ws=ws;SG.id=id;let done=false;
+  const fail=err=>{if(done)return;done=true;clearTimeout(to);sgClose();rej(err);};
+  const to=setTimeout(()=>fail(new Error('timeout')),8000);
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(err){return;}
+    if(!done){if(m.type==='OPEN'){done=true;clearTimeout(to);SG.hb=setInterval(()=>{try{ws.send('{"type":"HEARTBEAT"}');}catch(err){}},5000);res();}
+      else if(m.type==='ID-TAKEN'||m.type==='ERROR')fail(new Error(m.type));return;}
+    if(SG.on)try{SG.on(m);}catch(err){}};
+  ws.onerror=()=>fail(new Error('ws'));
+  ws.onclose=()=>{if(!done)fail(new Error('ws'));else if(SG.ws===ws)SG.ws=null;};
+});}
+function sgSend(dst,type,payload){try{if(SG.ws&&SG.ws.readyState===1)SG.ws.send(JSON.stringify({type:type,dst:dst,payload:payload}));}catch(e){}}
+const pcLive=()=>net.open||(net.pc&&!/failed|closed/.test(net.pc.connectionState||''));
+async function pjHost(status){
+  let code='';
+  for(let t=0;t<6&&!code;t++){const c=String(1000+Math.floor(Math.random()*9000));
+    try{await sgOpen(SG_PRE+c);code=c;}catch(e){if(e.message!=='ID-TAKEN')throw e;}}
+  if(!code)throw new Error('ID-TAKEN');
+  SG.on=async m=>{const p=m.payload||{};
+    if(m.type==='OFFER'&&p.k==='join'){
+      if(pcLive()){sgSend(m.src,'OFFER',{k:'busy'});return;}
+      SG.peer=m.src;status('친구가 들어왔어요 · 연결 중…');
+      try{const c=await netHostStart();if(SG.peer===m.src)sgSend(m.src,'OFFER',{k:'sdp',c:c});}catch(e){status('연결 실패 · 친구가 다시 참가해 주세요');}
+    }else if(m.type==='ANSWER'&&p.k==='sdp'&&m.src===SG.peer){try{await netHostAccept(p.c);}catch(e){status('연결 실패 · 친구가 다시 참가해 주세요');}}
+  };
+  return code;
+}
+function pjJoin(code,status){return new Promise(async(res,rej)=>{
+  try{await sgOpen(SG_PRE+'g'+Math.random().toString(36).slice(2,10));}catch(e){return rej(new Error('서버 연결 실패'));}
+  const dst=SG_PRE+code;let fin=false;
+  const end=(err)=>{if(fin)return;fin=true;clearTimeout(to);if(err){sgClose();rej(err);}else res();};
+  const to=setTimeout(()=>end(new Error('방장이 응답하지 않아요')),20000);
+  SG.on=async m=>{const p=m.payload||{};
+    if(m.type==='EXPIRE'||(m.type==='LEAVE'&&m.src===dst))end(new Error('방을 못 찾았어요 · 코드를 확인하세요'));
+    else if(m.type==='OFFER'&&m.src===dst&&p.k==='busy')end(new Error('이미 다른 사람이 들어간 방이에요'));
+    else if(m.type==='OFFER'&&m.src===dst&&p.k==='sdp'){status('연결 중…');
+      try{const c=await netJoin(p.c);sgSend(dst,'ANSWER',{k:'sdp',c:c});end();}catch(e){end(new Error('연결 실패'));}}
+  };
+  sgSend(dst,'OFFER',{k:'join'});
+});}
 /* ---------- 온라인(Claude 룸 · 어디서나, 4자리 방 코드) ---------- */
 const RM={room:null,code:'',out:[],seq:0,seen:0,peer:null,lastU:null,off:null,api:null};
 const blen=o=>{const t=JSON.stringify(o);try{return new TextEncoder().encode(t).length;}catch(e){return t.length*3;}};
@@ -2621,6 +2677,7 @@ function showLobby(fromNet){
   const NORTC='<div class="cinfo">⚠️ 지금 이 화면은 직접 연결(WebRTC)을 막고 있어요. Claude 앱·카톡 안이 아니라 <b>크롬(또는 사파리) 브라우저</b>에서 이 게임 링크를 열고 다시 눌러주세요.</div>';
   const NOROOM='<div class="cinfo">⚠️ 이 화면에서는 방 기능을 쓸 수 없어요.<br>· 파일(index.html)이나 카톡 링크로 열었다면 → Claude 앱에서 <b>공유받은 게임 페이지</b>로 열어주세요.<br>· 공개 링크(로그인 없이 보는 링크)로는 연결이 안 돼요. 방장이 공유 메뉴에서 친구를 <b>직접 초대</b>해야 하고, 친구도 Claude에 로그인해 있어야 해요.<br>· 초대가 안 되면: 둘 다 <b>크롬 브라우저</b>로 이 링크를 열고, 방장이 "방 만들기 → 직접 연결 모드"로 코드를 보내주세요.</div>';
   $('netHostBtn').addEventListener('click',async()=>{
+    sgClose();if(net.pc||net.kind)netClose();
     nbox.innerHTML='<div class="cinfo">방 만드는 중…</div>';
     if(await getRoomApi()){
       try{const code=await roomEnter('host',String(1000+Math.floor(Math.random()*9000)));
@@ -2629,8 +2686,17 @@ function showLobby(fromNet){
       catch(e){nbox.innerHTML='<div class="cinfo">방을 만들지 못했어요: '+String(e&&e.message||e).slice(0,80)+'</div>';}
       return;
     }
-    rtcHost();
+    pjHostUI();
   });
+  async function pjHostUI(){
+    if(typeof RTCPeerConnection==='undefined'){nbox.innerHTML=NORTC;return;}
+    try{
+      const code=await pjHost(t=>{$('netMsg').textContent=t;});
+      nbox.innerHTML='<div class="cinfo">방 코드 (친구에게 알려주세요)</div><div class="roomCode">'+code+'</div><button class="chip" id="rtcBtn">코드로 안 되면: 수동 연결</button>';
+      $('netMsg').textContent='⏳ 친구가 코드 '+code+' 로 들어오길 기다리는 중…';
+      $('rtcBtn').onclick=()=>{sgClose();netClose();rtcHost();};
+    }catch(e){sgClose();await rtcHost();$('netMsg').textContent='4자리 방 서버가 응답하지 않아 수동 연결로 바꿨어요.';}
+  }
   async function rtcHost(){
     nbox.innerHTML='<div class="cinfo">직접 연결 코드 만드는 중… (최대 5초)</div>';
     try{
@@ -2642,7 +2708,7 @@ function showLobby(fromNet){
     }catch(e){nbox.innerHTML=NORTC;}
   }
   $('netJoinBtn').addEventListener('click',async()=>{
-    if(net.pc||net.kind)netClose();
+    sgClose();if(net.pc||net.kind)netClose();
     nbox.innerHTML='<div class="cinfo">연결 준비 중…</div>';
     const api=await getRoomApi();
     if(!api&&typeof RTCPeerConnection==='undefined'){nbox.innerHTML=NOROOM;return;}
@@ -2652,6 +2718,16 @@ function showLobby(fromNet){
         try{await roomEnter('guest',c);refreshNet();}catch(e){$('netMsg').textContent='참가 실패: '+String(e&&e.message||e).slice(0,80);}};
       refreshNet();return;
     }
+    nbox.innerHTML='<div class="cinfo">방장이 알려준 4자리 코드</div><div class="row"><input id="codeIn" inputmode="numeric" maxlength="4" placeholder="0000" class="codeIn"><button class="chip" id="joinGo">참가</button></div><button class="chip" id="manBtn">코드로 안 되면: 수동 연결</button>';
+    refreshNet();
+    $('manBtn').onclick=()=>{sgClose();if(net.pc)netClose();rtcJoinUI();};
+    $('joinGo').onclick=async()=>{const c=$('codeIn').value.replace(/\D/g,'');if(c.length!==4){$('netMsg').textContent='4자리 숫자를 입력하세요.';return;}
+      $('netMsg').textContent='⏳ 방장('+c+') 찾는 중…';
+      try{await pjJoin(c,t=>{$('netMsg').textContent=t;});
+        setTimeout(()=>{if(!net.open&&net.role==='guest')$('netMsg').textContent='연결이 안 돼요 · 둘 다 와이파이로 바꾸거나 "수동 연결"을 써 보세요.';},15000);}
+      catch(e){$('netMsg').textContent='참가 실패: '+String(e&&e.message||e).slice(0,60);}};
+  });
+  function rtcJoinUI(){
     nbox.innerHTML='<div class="cinfo">① 방장이 보낸 코드를 붙여넣으세요</div><textarea id="offIn" rows="4" placeholder="방장 코드 붙여넣기"></textarea><button class="chip" id="mkAns">응답 코드 만들기</button><textarea id="ansOut" rows="3" readonly style="display:none"></textarea><button class="chip" id="cpAns" style="display:none">복사</button><div class="cinfo" id="ansHelp" style="display:none">② 이 응답 코드를 방장에게 보내세요. 방장이 연결을 누르면 자동으로 이어져요.</div>';
     refreshNet();
     $('mkAns').onclick=async()=>{
@@ -2660,7 +2736,7 @@ function showLobby(fromNet){
         $('cpAns').onclick=()=>copyTa($('ansOut'));refreshNet();}
       catch(e){$('mkAns').textContent='응답 코드 만들기';$('netMsg').textContent='코드가 올바르지 않아요. 방장 코드를 다시 확인하세요.';}
     };
-  });
+  }
   document.querySelectorAll('#modeRow button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
   (function(){const row=$('mateRow');if(!row)return;const cur=store.get('mate','auto');
     ['auto'].concat(CHAR_IDS).forEach(id=>{const b=document.createElement('button');b.className='chip'+(cur===id?' sel':'');b.textContent=id==='auto'?'🎲 랜덤':CHARS[id].name;
@@ -2740,6 +2816,15 @@ const skEls={};
     box.appendChild(d);skEls[k]=d;
     d.addEventListener('pointerdown',e=>{e.preventDefault();useSkill(P[ME],k);});
   });
+  // 터치: 슛 버튼 중심(오른쪽 78, 아래 122) 기준 [반지름, 각도(왼쪽=0°, 위=90°), 크기]
+  if(isTouch){document.body.classList.add('tch');
+    const SHORT={cross:'크로스',leg:'레그'};for(const k in SHORT)if(skEls[k])skEls[k].querySelector('span').textContent=SHORT[k];
+    const SLOT={dash:[125,32,58],cross:[125,60,58],step:[125,88,58],fade:[190,15,52],leg:[190,35,52],dunk:[190,55,52],sig:[190,75,52]};
+    // 화면이 낮으면(폰 가로) 부채꼴을 줄여 엄지 닿는 범위 안에
+    const place=()=>{const f=Math.min(1,Math.max(.8,(window.innerHeight||800)/480));
+      for(const k of SK){const q=SLOT[k],e=skEls[k];if(!q||!e)continue;const a=q[1]*Math.PI/180,z=Math.round(q[2]*f),R=q[0]*f;
+        e.style.width=e.style.height=z+'px';e.style.right=Math.round(78+R*Math.cos(a)-z/2)+'px';e.style.bottom=Math.round(122+R*Math.sin(a)-z/2)+'px';}};
+    place();window.addEventListener('resize',place);}
 })();
 let skME=-1,skCh='';
 let lastSc=-1;
@@ -2786,7 +2871,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__g={PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__g={pjHost,pjJoin,sgClose,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
