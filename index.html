@@ -1587,7 +1587,11 @@ function resolveDunk(p){
 
 /* ---------- 온라인(P2P · 같은 와이파이) ---------- */
 const net={ping:0,lastPe:0,pingT:0,buf:[],rt:-1,pred:false,kind:null,role:null,pc:null,u:null,r:null,open:false,guestChar:'jet',remote:{mx:0,mz:0},snap:null,sendT:0,inT:0,first:true,tp:[{x:0,y:0,z:0,ang:0},{x:0,y:0,z:0,ang:0}],tb:{x:0,y:1,z:0},onChange:null};
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}]};
+// 직접 연결은 초당 60번, Claude 룸은 초당 30번 전송
+const netSI=()=>net.kind==='room'?.033:1/60;
+// 진짜 왕복 핑: 0.5초마다 시각을 보내고 상대가 바로 돌려줌(직접 연결만)
+function netPingTick(dt){if(net.kind==='room')return;net.piT=(net.piT||0)-dt;if(net.piT>0)return;net.piT=.5;sendU({t:'pi',a:Math.round(performance.now())});}
 function b64(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
 async function packCode(s){
@@ -1627,7 +1631,7 @@ async function netJoin(code){
 function netClose(){
   try{if(net.u)net.u.close();if(net.r)net.r.close();if(net.pc)net.pc.close();}catch(e){}
   if(net.kind==='room')roomClose();net.kind=null;
-  net.u=net.r=net.pc=null;net.remote={mx:0,mz:0};net.open=false;net.role=null;G.net=null;ME=0;
+  net.u=net.r=net.pc=null;net.ping=0;net.pp=0;net.lastPe=0;net.arr=[];net.remote={mx:0,mz:0};net.open=false;net.role=null;G.net=null;ME=0;
 }
 function netUp(){
   net.open=true;
@@ -1705,9 +1709,12 @@ function applySnap(m){
     const t=net.tp[i];t.x=a[0];t.y=a[1];t.z=a[2];t.ang=a[5];
     if(net.first){p.x=t.x;p.y=t.y;p.z=t.z;p.ang=t.ang;}
   });
-  if(m.pe&&m.pe>(net.lastPe||0)){net.lastPe=m.pe;const v=G.time-m.pe;if(v>=0&&v<5)net.ping=net.ping?net.ping*.8+v*.2:v;}
+  if(!net.pp&&m.pe&&m.pe>(net.lastPe||0)){net.lastPe=m.pe;const v=G.time-m.pe;if(v>=0&&v<5)net.ping=net.ping?net.ping*.8+v*.2:v;}
   if(typeof m.ht==='number'){net.buf.push({t:m.ht,p:[[m.p[0][0],m.p[0][1],m.p[0][2],m.p[0][5]],[m.p[1][0],m.p[1][1],m.p[1][2],m.p[1][5]]],b:[m.b[1],m.b[2],m.b[3]]});
-    if(net.buf.length>40)net.buf.shift();if(net.rt<0||m.ht-net.rt>.6||m.ht<net.rt-1)net.rt=m.ht-.12;}
+    if(net.buf.length>60)net.buf.shift();
+    // 도착 기록(최근 3초): ht-도착시각이 가장 작은 값 = 가장 늦게 온 패킷 기준
+    const A=net.arr||(net.arr=[]);A.push([G.time,m.ht-G.time]);while(A.length&&A[0][0]<G.time-3)A.shift();
+    if(net.rt<0||m.ht-net.rt>.6||m.ht<net.rt-1)net.rt=m.ht-.1;}
   ball.mode=m.b[0];net.tb.x=m.b[1];net.tb.y=m.b[2];net.tb.z=m.b[3];ball.holder=m.b[4];
   if(net.first){ball.x=m.b[1];ball.y=m.b[2];ball.z=m.b[3];net.first=false;}
   net.snap=m;
@@ -1728,7 +1735,10 @@ function guestFrame(dt){
   const me=P[ME],op=P[1-ME];
   // 화면 시계: 호스트 시간보다 약 0.12초 뒤를 부드럽게 따라가며 버퍼 보간(끊김 방지)
   const last=net.buf.length?net.buf[net.buf.length-1].t:0;
-  net.rt+=dt;const tgt=last-.1;net.rt+=(tgt-net.rt)*Math.min(1,dt*1.5);if(net.rt>last)net.rt=last;
+  // 목표 = 지금 + (최근 가장 늦은 도착 기준) - 여유 25ms(1프레임+α). 고정 0.1초 대신 실제 흔들림만큼만 늦춤
+  let om=Infinity;for(const a of (net.arr||[]))if(a[1]<om)om=a[1];
+  const tgt=om<Infinity?Math.max(last-.25,Math.min(last,G.time+om-.025)):last-.1;
+  net.rt+=dt;net.rt+=(tgt-net.rt)*Math.min(1,dt*3);if(net.rt>last)net.rt=last;
   const S=bufLerp(net.rt);
   // 내 캐릭터: 자유 이동 중에는 내 기기가 직접 움직임(즉시 반응), 기술·슛 중에는 호스트 결과를 따라감
   const canPred=G.state==='playing'&&G.pause<=0&&!(me.burstT>0||me.shootPhase||me.stealT>0||me.freezeT>0||me.whiffT>0||me.legT>0);
@@ -1752,13 +1762,14 @@ function guestFrame(dt){
   if(ball.mode==='held'&&ball.holder===ME&&S){const t=S.p[ME];bx=me.x+(S.b[0]-t[0]);by=S.b[1];bz=me.z+(S.b[2]-t[2]);}
   else if(S){bx=S.b[0];by=S.b[1];bz=S.b[2];}else{bx=net.tb.x;by=net.tb.y;bz=net.tb.z;}
   const kb=Math.min(1,dt*30);ball.x+=(bx-ball.x)*kb;ball.y+=(by-ball.y)*kb;ball.z+=(bz-ball.z)*kb;
-  net.inT+=dt;
-  if(net.inT>=.033){net.inT=0;const o={t:'in',mx:r2(h.mx),mz:r2(h.mz),pt:r3(G.time),he:net.buf.length?net.buf[net.buf.length-1].t:0};if(canPred){o.px=r2(me.x);o.pz=r2(me.z);}sendU(o);}
+  netPingTick(dt);net.inT+=dt;const si=netSI();
+  if(net.inT>=si){net.inT=Math.min(net.inT-si,si);const o={t:'in',mx:r2(h.mx),mz:r2(h.mz),pt:r3(G.time),he:net.buf.length?net.buf[net.buf.length-1].t:0};if(canPred){o.px=r2(me.x);o.pz=r2(me.z);}sendU(o);}
 }
 function netHostTick(dt){
   if(!net.open)return;pingHud(dt);
   net.sendT+=dt;
-  let sent=false;if(net.sendT>=.033){net.sendT=0;sendU(snapPack());sent=true;}
+  netPingTick(dt);const si=netSI();
+  let sent=false;if(net.sendT>=si){net.sendT=Math.min(net.sendT-si,si);sendU(snapPack());sent=true;}
   if(outQ.length&&(net.kind!=='room'||sent))sendR({t:'ev',q:outQ.splice(0)});
 }
 const swapCls=c=>c==='good'?'bad':(c==='bad'?'good':c);
@@ -1789,7 +1800,9 @@ function startGuest(m){
   toast('1P '+P[0].ch.name+' vs 2P '+P[1].ch.name+' · '+curMap.name,'warn');
 }
 function netMsg(m){
-  if(m.t==='in'){if(m.he){const v=G.time-m.he;if(v>=0&&v<5)net.ping=net.ping?net.ping*.8+v*.2:v;}net.remote.pt=m.pt;net.remote.mx=m.mx;net.remote.mz=m.mz;net.remote.pp=typeof m.px==='number';if(net.remote.pp){net.remote.px=m.px;net.remote.pz=m.pz;}}
+  if(m.t==='pi'){sendU({t:'po',a:m.a});return;}
+  if(m.t==='po'){const v=(performance.now()-m.a)/1000;if(v>=0&&v<5){net.ping=net.pp?net.ping*.7+v*.3:v;net.pp=1;}return;}
+  if(m.t==='in'){if(!net.pp&&m.he){const v=G.time-m.he;if(v>=0&&v<5)net.ping=net.ping?net.ping*.8+v*.2:v;}net.remote.pt=m.pt;net.remote.mx=m.mx;net.remote.mz=m.mz;net.remote.pp=typeof m.px==='number';if(net.remote.pp){net.remote.px=m.px;net.remote.pz=m.pz;}}
   else if(m.t==='act'){
     if(G.net!=='host'||G.state!=='playing')return;
     if(m.e==='A')pressA(1);else if(m.e==='a'){const q=P[1];if(typeof m.c==='number'&&q.shootPhase==='charge'&&m.c>0)q.charge=Math.min(q.charge,m.c);releaseA(1);}else if(m.e==='B')pressB(1);else if(m.e==='S')useSkill(P[1],m.k);
@@ -2309,7 +2322,7 @@ function step(dt){
   separate();
   if(G.net==='host'&&net.remote.pp){const q=P[1];
     if(!(q.burstT>0||q.shootPhase||q.stealT>0||q.freezeT>0||q.whiffT>0||q.legT>0)){
-      const ex=net.remote.px-q.x,ez=net.remote.pz-q.z;if(Math.hypot(ex,ez)>3){q.x=net.remote.px;q.z=net.remote.pz;}else{const k=Math.min(1,dt*7);q.x+=ex*k;q.z+=ez*k;}}}
+      const ex=net.remote.px-q.x,ez=net.remote.pz-q.z;if(Math.hypot(ex,ez)>3){q.x=net.remote.px;q.z=net.remote.pz;}else{const k=Math.min(1,dt*12);q.x+=ex*k;q.z+=ez*k;}}}
   if(G.n4)resolveScreens();
   resolveSteal();
   if(ball.mode==='held')placeHeldBall(dt);
