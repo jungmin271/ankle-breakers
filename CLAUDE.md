@@ -17,3 +17,4 @@
 - 자동 난이도(기본값 'auto'): AR 0~3(저장 'arate') 사이 DIFF 보간(diffAt), 경기 중 점수 차 고무줄 ±0.35(autoUpd), 경기 뒤 승패·점수차로 AR 갱신(autoEnd). 테이프에 ar 저장(재생 일치). 검사 tools/auto.js
 - PWA: manifest.webmanifest + sw.js(index 네트워크 먼저·three.js/아이콘 저장본 먼저) + icons/. https·localhost에서만 등록. 홈 화면 추가 시 전체화면·오프라인 실행
 - 그래픽 품질: GFXQ 0~2(해상도·그림자). 설정 '자동'이면 경기 중 4초 평균 FPS<42면 한 단계 낮추고 저장(gfxLv). 수동 선택 가능(#gfxSel)
+- 오늘의 챌린지: 날짜(dayKey)로 시드·선수·상대·맵·난이도 고정(dailyCfg) → 모두 같은 조건. 점수=승1000+득점×100+(목표-실점)×20+스타일, 그날 최고 저장('daily'), 결과 문구 공유. G.daily 동안 전적 미기록, 로비 가면 난이도·목표 복구

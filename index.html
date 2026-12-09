@@ -239,6 +239,7 @@ body.inmenu #hud,body.inmenu #touch{visibility:hidden}
 body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,body.hlm #shotc{display:none!important}
 
 .styRow{margin:6px 0;font-size:15px}.styRow b{color:#fbbf24}.styRow b.gS{color:#f472b6;font-size:20px}.styRow b.gA{color:#34d399;font-size:18px}
+.dly{margin:6px 0;font-size:15px}.dly b{color:#fbbf24;font-size:18px}.dly i{color:#34d399;font-style:normal;font-weight:800}
 #hlRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
@@ -304,12 +305,13 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
       <div class="ballPick"><span>공</span><div id="ballRow" class="mchips"></div></div>
 
       <div class="tiles" id="modeRow">
-        <button data-m="ai" class="tile t-red"><em>🏀</em><b>AI 대전</b><small>1대1 · 난이도 4단계</small></button>
+        <button data-m="ai" class="tile t-red"><em>🏀</em><b>AI 대전</b><small>1대1 · 실력 맞춤 자동 난이도</small></button>
         <button data-m="2v2" class="tile t-green"><em>🤝</em><b>2대2</b><small>AI 팀원과 · 앨리웁</small></button>
         <button data-m="2p" class="tile t-gold"><em>🎮</em><b>같은 기기 2인</b><small>키보드 하나로 친구와</small></button>
         <button data-m="net" class="tile t-blue"><em>🌐</em><b>온라인</b><small>방 코드로 친구와</small></button>
         <button data-m="practice" class="tile t-purple wide"><em>🎯</em><b>연습 · 튜토리얼</b><small>허수아비 수비 상대로 기술 하나씩 익히기</small></button>
       </div>
+      <div class="tiles"><button id="dailyBtn" class="tile t-gold wide"><em>📅</em><b>오늘의 챌린지</b><small id="dailyInfo">매일 모두 같은 선수·맵·상대로 한 판 · 친구와 점수 비교</small></button></div>
       <div class="homeLinks">
         <button class="pill" data-go="stats">🏆 내 전적</button>
         <button class="pill" data-go="help">📖 조작법·기술</button>
@@ -409,6 +411,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <p id="overS"></p>
     <table id="overBox"></table>
     <div id="overXP"></div>
+    <div id="overDaily"></div>
     <div id="hlRow" style="display:none"><button class="go" id="hlBtn">🎬 하이라이트 보기</button><button class="go sec" id="hlShare" style="display:none">📤 영상 공유·저장</button></div>
     <button class="go" id="againBtn">다시 하기</button>
     <button class="go sec" id="lobbyBtn">로비로</button>
@@ -1444,11 +1447,11 @@ function scorePoint(shi,pts){
     if(!G.silent){G.slowT=1.4;G.zoomT=1.1;}if(sh===0)vib([60,50,120]);
     if(G.rp){G.state='over';return;}
     G.arMsg=autoEnd();hlMark('win',{i:shi});if(REC&&G.mode!=='net'&&G.mode!=='practice'){REC.end=G.stepN;HLREC=REC;}
-    G.state='over';if(G.mode==='ai'&&stats[G.diff]){stats[G.diff][sh===0?0:1]++;store.set('stats',stats);}$('exitBtn').style.display='none';
+    G.state='over';if(G.mode==='ai'&&!G.daily&&stats[G.diff]){stats[G.diff][sh===0?0:1]++;store.set('stats',stats);}$('exitBtn').style.display='none';
     setTimeout(()=>{SFX.buzz();
       if(G.mode==='net'){$('overT').textContent=sh===ME?'승리! 🏆':'패배…';$('overS').textContent='최종 '+G.score[0]+' : '+G.score[1]+' (온라인)';if(G.net==='host')outQ.push({k:'over',w:sh,sc:G.score.slice(),box:G.box});}
       else{$('overT').textContent=G.mode==='2p'?(sh===0?'1P 승리! 🏆':'2P 승리! 🏆'):(sh===0?'승리! 🏆':'패배…');$('overS').textContent='최종 '+G.score[0]+' : '+G.score[1]+(G.mode==='2p'?' (친구 대전)':(G.mode==='2v2'?' (2대2 · AI ':' (AI ')+(G.diff==='auto'?'자동 '+G.ar.toFixed(1):{easy:'쉬움',normal:'보통',hard:'어려움',insane:'극상'}[G.diff])+')'+(G.arMsg||''));}
-      renderBox();showXP(sh);HLBLOB=null;$('hlShare').style.display='none';$('hlRow').style.display=hlCan()?'flex':'none';$('over').classList.remove('hidden');},1200);
+      renderBox();showXP(sh);dailyOver(sh);HLBLOB=null;$('hlShare').style.display='none';$('hlRow').style.display=hlCan()?'flex':'none';$('over').classList.remove('hidden');},1200);
   }
 }
 function showXP(winner){
@@ -2111,6 +2114,35 @@ function tutHit(k){const T=G.tut;if(!T||!TUT[T.i]||TUT[T.i][0]!==k)return;
 }
 function tutEnd(){const nx=G.tutNext;G.tut=null;$('tut').style.display='none';store.set('tut30',1);
   G.mode=nx&&nx.mode||'ai';if(nx&&nx.diff)G.diff=nx.diff;if(G.mode==='practice')pracDraw();else{toast('실전 시작!','good');newGame();}}
+
+/* ---------- 오늘의 챌린지 ----------
+   날짜로 시드·선수·상대·맵·난이도를 정함 → 누구나 같은 조건(결정적 시뮬레이션이라 AI도 같은 판단).
+   점수 = 승리 1000 + 내 득점×100 + (목표-상대 득점)×20 + 스타일. 그날 최고 기록 저장, 결과 문구 공유 */
+function dayKey(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+function dailyCfg(k){let s=Math.imul(k,2654435761)>>>0;
+  const r=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
+  const ids=CHAR_IDS,me=ids[Math.floor(r()*ids.length)];let op=me;while(op===me)op=ids[Math.floor(r()*ids.length)];
+  return {seed:((Math.imul(k,2246822519)^0x5bd1e995)>>>0)||1,chars:[me,op],map:MAPS[Math.floor(r()*MAPS.length)].id,diff:['normal','hard','hard','insane'][Math.floor(r()*4)]};}
+const DNAME={normal:'보통',hard:'어려움',insane:'극상'};
+function dailyStart(){const k=dayKey(),c=dailyCfg(k);
+  if(!G.daily)G.dailyBack={diff:G.diff,target:G.target};
+  G.daily={k,c};G.mode='ai';G.diff=c.diff;G.target=11;$('overDaily').innerHTML='';
+  newGame({seed:c.seed,chars:c.chars,map:c.map,t0:0});
+  setTimeout(()=>toast('📅 오늘의 챌린지 · '+P[0].ch.name+' vs '+P[1].ch.name+' ('+DNAME[c.diff]+')','warn'),900);}
+function dailyBest(){const b=store.get('daily',null);return b&&b.k===dayKey()?b:null;}
+function dailyInfo(){const el=$('dailyInfo');if(!el)return;const b=dailyBest(),c=dailyCfg(dayKey());
+  el.textContent=(CHARS[c.chars[0]]?CHARS[c.chars[0]].name:'')+' vs '+(CHARS[c.chars[1]]?CHARS[c.chars[1]].name:'')+' · '+DNAME[c.diff]+(b?' · 오늘 최고 '+b.best+'점':' · 아직 도전 안 함');}
+function dailyOver(winner){const el=$('overDaily');if(!el)return;if(!G.daily){el.innerHTML='';return;}
+  const sv=G.style?G.style[0]:0,pts=(winner===0?1000:0)+G.score[0]*100+Math.max(0,G.target-G.score[1])*20+sv;
+  const prev=dailyBest(),best=Math.max(pts,prev?prev.best:-1e9),tries=(prev?prev.n:0)+1;
+  store.set('daily',{k:G.daily.k,best,n:tries});
+  const d=String(G.daily.k),date=+d.slice(4,6)+'/'+ +d.slice(6,8);
+  const txt='🏀 ANKLE BREAKERS 오늘의 챌린지 '+date+'\n'+P[0].ch.name+' vs '+P[1].ch.name+' ('+DNAME[G.daily.c.diff]+')\n'+(winner===0?'승리 ':'패배 ')+G.score[0]+':'+G.score[1]+' · 스타일 '+sv+' ('+styleGrade(sv)+')\n챌린지 점수 '+pts+(tries>1?' · '+tries+'번째 도전':'');
+  G.dailyTxt=txt;
+  el.innerHTML='<div class="dly">📅 챌린지 점수 <b>'+pts+'</b>'+(pts>=best&&prev&&pts>prev.best?' <i>최고 기록!</i>':'')+' · 오늘 최고 '+best+'</div><button class="go sec" id="dailyShare">📋 결과 공유</button>';
+  $('dailyShare').onclick=async()=>{try{if(navigator.share){await navigator.share({text:G.dailyTxt+'\n'+location.href.split('#')[0]});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(G.dailyTxt+'\n'+location.href.split('#')[0]);toast('결과를 복사했어요','good');}catch(e){toast('복사 실패','warn');}};
+}
 /* ---------- 하이라이트 리플레이 ----------
    경기 중엔 명장면 단계 번호만 기록(REC.hl). 경기 뒤 같은 시드·입력으로 처음부터 재계산하면서
    명장면 앞까지는 소리 없이 빨리감기, 장면 구간만 화면에 재생(장면 순간은 슬로모션) */
@@ -2890,7 +2922,8 @@ $('startBtn').addEventListener('click',()=>{tone(300,300,.01,'sine',.001);if(G.m
   if(!store.get('tut30',0)&&PROG.lv<=1&&(G.mode==='ai'||G.mode==='2v2')){tutStart({mode:G.mode,diff:G.diff});return;}
   newGame();});
 $('tutSkip').addEventListener('click',()=>tutEnd());
-$('againBtn').addEventListener('click',()=>newGame());
+$('againBtn').addEventListener('click',()=>{if(G.daily)dailyStart();else newGame();});
+$('dailyBtn').addEventListener('click',()=>{tone(300,300,.01,'sine',.001);if(net.open||net.role)netClose();dailyStart();});
 $('hlBtn').addEventListener('click',()=>hlStart());$('hlShare').addEventListener('click',()=>hlShare());
 $('hlSkip').addEventListener('click',()=>{if(!HL)return;const g=HL.segs[HL.i];if(g&&G.stepN<g.a)return;HL.i++;hlShow();if(HL.i>=HL.segs.length)hlEnd();});$('hlClose').addEventListener('click',()=>hlEnd());
 $('lobbyBtn').addEventListener('click',()=>showLobby());
@@ -2915,6 +2948,7 @@ function renderStats(){
   $('stats').innerHTML=['easy','normal','hard','insane'].map(k=>'<div><b>'+n[k]+'</b>'+stats[k][0]+'승 '+stats[k][1]+'패</div>').join('');
 }
 function showLobby(fromNet){
+  if(G.daily){G.daily=null;if(G.dailyBack){G.diff=G.dailyBack.diff;G.target=G.dailyBack.target;G.dailyBack=null;}}dailyInfo();
   if(G.tut){G.tut=null;$('tut').style.display='none';}
   G._pd=0;if($('prac'))$('prac').style.display='none';
   G.paused=false;$('pauseOv').classList.add('hidden');
@@ -3188,7 +3222,7 @@ function updSkills(){
   }
 }
 applyChars();
-applyGfx(gfxLv);ui();
+applyGfx(gfxLv);ui();dailyInfo();
 // 메뉴 배경용 초기 배치
 P[0].x=0;P[0].z=1.3;P[1].x=0;P[1].z=-.3;P[0].ang=Math.PI;P[1].ang=0;
 P[0].hasBall=true;ball.holder=0;
@@ -3223,7 +3257,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__g={get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__g={dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
