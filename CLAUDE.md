@@ -23,3 +23,4 @@
 - 업적: ACH 20개(저장 'ach'), hlMark→achEvent, 경기 끝 achEnd, 기타(tut·daily·tour·share·lv5). 내 전적 화면에 목록. 재생·빨리감기 중엔 무시
 - 배경음악: MUS(92BPM 실시간 합성, 4마디·스윙), musTick()이 매 프레임 0.3초 앞까지 예약. 설정 🎵 음악(#musChk, 'music'). hype 가득이면 하이햇 16비트. dst(a) 경유라 하이라이트 녹화에도 들어감
 - 비교 문서: docs/steam-compare.md
+- 캐릭터 12명: 신규 nova(스카이 워크 airT: 블록×1.35·덩크+.12, Lv3) · pulse(비트 드롭 beatAllT: 기술 자동 ON BEAT, Lv2) · iron(락다운 lockT: 2.5m 방해+.25·꺾기 면역·수비속도+12%, Lv4) · ember(클러치 clutchT: 다음 슛 +22%, 3점이면 4점, Lv6). ch.lv = 선택 해금 레벨(AI·투어·챌린지는 제한 없음). 밸런스 tools/balance.js(쌍당 10판이라 ±10% 흔들림)
