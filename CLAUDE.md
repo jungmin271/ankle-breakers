@@ -24,3 +24,4 @@
 - 배경음악: MUS(92BPM 실시간 합성, 4마디·스윙), musTick()이 매 프레임 0.3초 앞까지 예약. 설정 🎵 음악(#musChk, 'music'). hype 가득이면 하이햇 16비트. dst(a) 경유라 하이라이트 녹화에도 들어감
 - 비교 문서: docs/steam-compare.md
 - 캐릭터 12명: 신규 nova(스카이 워크 airT: 블록×1.35·덩크+.12, Lv3) · pulse(비트 드롭 beatAllT: 기술 자동 ON BEAT, Lv2) · iron(락다운 lockT: 2.5m 방해+.25·꺾기 면역·수비속도+12%, Lv4) · ember(클러치 clutchT: 다음 슛 +22%, 3점이면 4점, Lv6). ch.lv = 선택 해금 레벨(AI·투어·챌린지는 제한 없음). 밸런스 tools/balance.js(쌍당 10판이라 ±10% 흔들림)
+- 커리어: 나만의 선수(기본 캐릭터 선택) + 성장 포인트 6능력치(CAT, applyBoost → ch 사본, REC.boost로 재생 일치) · 8팀 리그 7주 라운드로빈(carPairs, 다른 경기는 carSim 평점 로지스틱) → 상위 4팀 플레이오프(준결승·결승) → 다음 시즌 라이벌 강화. 저장 'career'. 승 +3·패 +1·스타일 A↑ +1·우승 보너스. 화면 carHub(#career). 검사 tools/e2e/career.js(Playwright, THREE=three.min.js 경로)

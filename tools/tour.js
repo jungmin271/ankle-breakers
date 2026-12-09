@@ -39,15 +39,15 @@ function replay(B,tape,steps){
 
 // 투어 강화(perks) 적용 경기도 기록→재생이 일치하는지 + 강화가 실제로 능력치에 들어갔는지
 let bad=0;
-for(const pk of [['spd','shot','lead'],['beat','hnd','sig','three'],['dunk','blk','stl','lead','lead']]){
-  const A=inst();A.G.mode='ai';A.G.diff='auto';A.G.target=7;A.newGame({chars:['jet','rock'],map:'park',ar:1.7,perks:pk});
+for(const pk of [['spd','shot','lead'],['beat','hnd','sig','three'],['dunk','blk','stl','lead','lead'],{boost:{spd:10,shot:5,three:8,hnd:20,def:12,dunk:3}}]){
+  const A=inst();A.G.mode='ai';A.G.diff='auto';A.G.target=7;A.newGame(Array.isArray(pk)?{chars:['jet','rock'],map:'park',ar:1.7,perks:pk}:{chars:['pulse','iron'],map:'gym',ar:1.2,boost:pk.boost});
   const s0=A.G.score.slice(),me=A.PL[0];const info=`spd ${me.ch.spd.toFixed(3)} shot ${me.ch.shot.toFixed(3)} hnd ${me.ch.hnd.toFixed(3)} beatW ${me.beatW} 시작점수 ${s0}`;
   let n=0;while(n<60*120&&A.G.state==='playing'){human(A);A.step(FIX);n++;}
   const tape=JSON.parse(JSON.stringify(A.REC)),steps=A.G.stepN,end=A.simHash();
   const B=inst();B.G.mode=tape.mode;B.G.diff=tape.diff;B.G.target=tape.target;B.newGame({seed:tape.seed,chars:tape.chars,map:tape.map,t0:tape.t0,tape});
-  while(B.G.stepN<steps)B.step(FIX);const ok=B.simHash()===end&&JSON.stringify(tape.perks)===JSON.stringify(pk);if(!ok)bad++;
+  while(B.G.stepN<steps)B.step(FIX);const ok=B.simHash()===end&&(Array.isArray(pk)?JSON.stringify(tape.perks)===JSON.stringify(pk):JSON.stringify(tape.boost)===JSON.stringify(pk.boost));if(!ok)bad++;
   // 다음 일반 경기에서 강화가 남지 않는지
   A.G.target=7;A.newGame();const clean=A.PL[0].beatW===1&&A.PL[0].ch===undefined?false:(A.PL[0].ch.spd===A.CHARS[A.PL[0].ch.id].spd);if(!clean)bad++;
-  console.log((ok&&clean?'OK  ':'FAIL')+' '+pk.join('+')+' · '+info+' · 점수 '+A.G.score+' 재생일치 '+ok+' 다음판 초기화 '+clean);
+  console.log((ok&&clean?'OK  ':'FAIL')+' '+(Array.isArray(pk)?pk.join('+'):'커리어 '+JSON.stringify(pk.boost))+' · '+info+' · 점수 '+A.G.score+' 재생일치 '+ok+' 다음판 초기화 '+clean);
 }
 console.log(bad?'불일치 '+bad:'투어 강화 일치');process.exit(bad?1:0);
