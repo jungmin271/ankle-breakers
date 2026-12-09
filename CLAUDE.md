@@ -19,3 +19,5 @@
 - 그래픽 품질: GFXQ 0~2(해상도·그림자). 설정 '자동'이면 경기 중 4초 평균 FPS<42면 한 단계 낮추고 저장(gfxLv). 수동 선택 가능(#gfxSel)
 - 오늘의 챌린지: 날짜(dayKey)로 시드·선수·상대·맵·난이도 고정(dailyCfg) → 모두 같은 조건. 점수=승1000+득점×100+(목표-실점)×20+스타일, 그날 최고 저장('daily'), 결과 문구 공유. G.daily 동안 전적 미기록, 로비 가면 난이도·목표 복구
 - 게임패드: padPoll()이 매 프레임 표준 배치 읽어 hin()으로(A 슛·B 페이크·X/Y/LB/RB/LT/RT 기술·십자 패스/스크린·START 일시정지), 스틱은 humanInp에 padMv 더함. 2p는 패드 2개
+- 투어: 5라운드(G.tour, AR .5→2.9 고정, 목표 7), 이기면 PERKS 3개 중 1개(중첩 가능) → applyPerks가 선수 ch 사본에 적용, REC.perks로 재생 일치. 지면 끝, 최고 'tourBest'. 검사 tools/tour.js
+- 업적: ACH 20개(저장 'ach'), hlMark→achEvent, 경기 끝 achEnd, 기타(tut·daily·tour·share·lv5). 내 전적 화면에 목록. 재생·빨리감기 중엔 무시
