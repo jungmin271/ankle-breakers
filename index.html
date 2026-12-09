@@ -322,6 +322,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
         <button class="pill" data-go="stats">🏆 내 전적</button>
         <button class="pill" data-go="help">📖 조작법·기술</button>
         <label class="pill"><input type="checkbox" id="sndChk" checked> 🔔 효과음</label>
+        <label class="pill"><input type="checkbox" id="musChk" checked> 🎵 음악</label>
         <label class="pill"><input type="checkbox" id="zoomChk"> 🎥 확대 연출</label>
         <label class="pill">🖥 그래픽 <select id="gfxSel"><option value="auto">자동</option><option value="2">높음</option><option value="1">보통</option><option value="0">낮음</option></select></label>
       </div>
@@ -720,6 +721,35 @@ const SFX={
 };
 
 for(const k of Object.keys(SFX)){const f=SFX[k];SFX[k]=function(){if(G.silent)return;return f.apply(SFX,arguments);};}
+/* ---------- 배경음악: 92BPM 붐뱁 비트를 실시간 합성(파일 없음) ----------
+   킥·스네어·하이햇·베이스·코드 4마디 반복, 스윙. 경기 중엔 크게, 메뉴·일시정지는 작게.
+   관중이 열광(hype 가득)하면 하이햇이 16비트로 촘촘해짐. 소리 전용이라 Math.random 사용 가능 */
+const MUS={on:store.get('music',true)!==false,g:null,next:0,step:0};
+const MCH=[[57,60,64,67],[53,57,60,64],[50,53,57,62],[52,56,59,62]];
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function mOsc(a,t,f1,f2,dur,type,vol,att){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||.005));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+dur+.05);}
+function mNoise(a,t,dur,type,f,vol){const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf(a);fl.type=type;fl.frequency.value=f;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(MUS.g);s.start(t,Math.random()*.5);s.stop(t+dur+.02);}
+function musStep(a,t,s){const bar=s>>4,i=s&15,ch=MCH[bar],hot=G.hypeOn&&G.hypeOn[0];
+  if(i===0||i===7||i===10||(bar===3&&i===14))mOsc(a,t,130,42,.32,'sine',.9);
+  if(i===4||i===12){mNoise(a,t,.2,'bandpass',1900,.55);mOsc(a,t,210,150,.09,'triangle',.25);}
+  if(i%2===0||hot)mNoise(a,t,i%4===2?.06:.035,'highpass',7500,i%4===2?.22:.12);
+  if(i===0||i===10)mOsc(a,t,mtof(ch[0]-24),mtof(ch[0]-24),i===0?.55:.3,'triangle',.5,.01);
+  if(i===14&&bar%2===1)mOsc(a,t,mtof(ch[2]-24),mtof(ch[2]-24),.2,'triangle',.35,.01);
+  if(i===0)for(const n of ch)mOsc(a,t,mtof(n),mtof(n),2.4,'sine',.05,.25);
+  if(i===8&&bar!==3)mOsc(a,t,mtof(ch[3]+12),mtof(ch[3]+12),.5,'sine',.035,.02);
+}
+function musTick(){
+  if(!profile.snd||!MUS.on){if(MUS.g)MUS.g.gain.value=0;return;}
+  if(!AC)return;const a=AC;if(a.state!=='running')return;
+  if(!MUS.g||MUS.g.context!==a){MUS.g=a.createGain();MUS.g.gain.value=0;MUS.g.connect(dst(a));MUS.next=a.currentTime+.1;MUS.step=0;}
+  const tg=HL?.13:(G.state==='playing'&&!G.paused?.15:.07);MUS.g.gain.setTargetAtTime(tg,a.currentTime,.5);
+  if(MUS.next<a.currentTime)MUS.next=a.currentTime+.05;
+  const sx=60/92/4;
+  while(MUS.next<a.currentTime+.3){musStep(a,MUS.next,MUS.step);MUS.next+=sx*(MUS.step%2?.84:1.16);MUS.step=(MUS.step+1)&63;}
+}
+
 /* ---------- three.js 장면 ---------- */
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -3230,6 +3260,7 @@ function showLobby(fromNet){
   {const zc=$('zoomChk');if(zc){zc.checked=zoomFx;zc.addEventListener('change',()=>{zoomFx=zc.checked;store.set('zoomFx',zoomFx);});}}
   const chk=$('sndChk');chk.checked=!!profile.snd;
   chk.addEventListener('change',()=>{profile.snd=chk.checked;store.set('snd',profile.snd);});
+  {const mc=$('musChk');if(mc){mc.checked=MUS.on;mc.addEventListener('change',()=>{MUS.on=mc.checked;store.set('music',MUS.on);if(MUS.on)ctx();});}}
   $('resetStats').addEventListener('click',()=>{stats={easy:[0,0],normal:[0,0],hard:[0,0],insane:[0,0]};store.set('stats',stats);renderStats();});
   renderStats();
 })();
@@ -3354,7 +3385,7 @@ function loop(now){
   let dt=(now-last)/1000;last=now;if(dt>.1)dt=.1;
   if(G.slowT>0)G.slowT=Math.max(0,G.slowT-dt);
   if(G.zoomT>0)G.zoomT=Math.max(0,G.zoomT-dt);
-  gfxTick(dt);padPoll();
+  gfxTick(dt);padPoll();try{musTick();}catch(e){}
   if(HL)hlFrame(dt);
   else if(G.paused){}
   else if(G.net==='guest'&&(G.state==='playing'||G.state==='over')){guestFrame(dt);}
@@ -3378,7 +3409,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__g={tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__AC=()=>ctx();window.__g={tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
