@@ -18,3 +18,4 @@
 - PWA: manifest.webmanifest + sw.js(index 네트워크 먼저·three.js/아이콘 저장본 먼저) + icons/. https·localhost에서만 등록. 홈 화면 추가 시 전체화면·오프라인 실행
 - 그래픽 품질: GFXQ 0~2(해상도·그림자). 설정 '자동'이면 경기 중 4초 평균 FPS<42면 한 단계 낮추고 저장(gfxLv). 수동 선택 가능(#gfxSel)
 - 오늘의 챌린지: 날짜(dayKey)로 시드·선수·상대·맵·난이도 고정(dailyCfg) → 모두 같은 조건. 점수=승1000+득점×100+(목표-실점)×20+스타일, 그날 최고 저장('daily'), 결과 문구 공유. G.daily 동안 전적 미기록, 로비 가면 난이도·목표 복구
+- 게임패드: padPoll()이 매 프레임 표준 배치 읽어 hin()으로(A 슛·B 페이크·X/Y/LB/RB/LT/RT 기술·십자 패스/스크린·START 일시정지), 스틱은 humanInp에 padMv 더함. 2p는 패드 2개

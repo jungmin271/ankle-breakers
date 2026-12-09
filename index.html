@@ -382,7 +382,9 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
         <b>페이크</b> K / L / Shift &nbsp;·&nbsp; <b>수비</b> Space = 블록 점프, K = 스틸<br>
         <b>기술</b> 1 크로스오버 · 2 스텝백 · 3 덩크 · 4 페이드어웨이 · 5 대시 · 6 레그스루 · <b>7 / Q 고유능력</b><br>
         <b>2대2</b> E = 패스(공격) / 수비 선수 전환(수비) · R = 스크린 요청(픽앤롤)<br>
-        <b>나가기</b> Esc (로비로) &nbsp;·&nbsp; <b>터치</b> 왼쪽 조이스틱 + 오른쪽 버튼
+        <b>나가기</b> Esc (로비로) &nbsp;·&nbsp; <b>터치</b> 왼쪽 조이스틱 + 오른쪽 버튼<br>
+        <b>🎮 게임패드</b> 왼쪽 스틱 이동 · A 슛 · B 페이크/스틸 · X 크로스 · Y 스텝백 · LB 레그스루 · RB 대시 · LT 덩크 · RT 페이드 · 십자↑/R3 고유능력 · 십자→ 패스 · 십자← 스크린 · START 일시정지 (2인 모드는 패드 2개)<br>
+        <b>🥁 리듬 드리블</b> 공이 바닥에 튀는 소리(아래 링이 줄어드는 순간)에 맞춰 기술 → ON BEAT 보너스
       </div>
       <div class="rps">
         <b>규칙</b>: 득점하면 공은 상대에게. 리바운드·블록으로 공을 잡으면 <b>3점선 밖으로 나가야</b> 슛 가능(스틸은 예외).<br>
@@ -2092,6 +2094,38 @@ window.addEventListener('keyup',e=>{keys[e.code]=false;if(G.mode==='2p'){if(e.co
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;hin('releaseA',0);if(G.mode==='2p')hin('releaseA',1);});
 
 
+/* ---------- 게임패드(엑스박스·플스 표준 배치) ----------
+   왼쪽 스틱 이동 · A 슛(꾹→떼기) · B 페이크/스틸 · X 크로스 · Y 스텝백 · LB 레그스루 · RB 대시 · LT 덩크 · RT 페이드
+   오른쪽 스틱 누르기/십자 위 고유능력 · 십자 오른쪽 패스 · 십자 왼쪽 스크린 · START 일시정지. 2인 모드는 패드 2개 */
+const PADK={2:'cross',3:'step',4:'leg',5:'dash',6:'dunk',7:'fade',11:'sig',12:'sig'};
+const padPrev=[[],[]],padMv=[{x:0,y:0},{x:0,y:0}];let padSeen=false;
+function padPoll(){
+  let gps;try{gps=navigator.getGamepads?navigator.getGamepads():null;}catch(e){gps=null;}
+  padMv[0].x=padMv[0].y=padMv[1].x=padMv[1].y=0;if(!gps)return;
+  let slot=0;
+  for(const gp of gps){if(!gp||!gp.connected||slot>1)continue;const pi=slot++;
+    if(!padSeen){padSeen=true;toast('🎮 게임패드 연결됨','good');}
+    const ax=gp.axes||[],dz=v=>Math.abs(v)<.2?0:(v-Math.sign(v)*.2)/.8;
+    padMv[pi].x=dz(ax[0]||0);padMv[pi].y=dz(ax[1]||0);
+    const B=(gp.buttons||[]).map(b=>!!(b&&(b.pressed||b.value>.5))),pv=padPrev[pi];
+    const down=i=>B[i]&&!pv[i],up=i=>!B[i]&&pv[i];
+    const who=G.mode==='2p'?pi:(pi===0?ME:-1);
+    if(who>=0){
+      if(down(9)){if(HL)hlEnd();else if(G.state==='playing')togglePause();}
+      if(!$('over').classList.contains('hidden')&&down(0)){$('againBtn').click();}
+      else if(G.paused){if(down(0))$('resumeBtn').click();}
+      else{
+        const a=G.mode==='2p'?pi:0;
+        if(down(0))hin('pressA',a);if(up(0))hin('releaseA',a);
+        if(down(1))hin('pressB',a);
+        for(const k in PADK)if(down(+k))hin('sk',who,PADK[k]);
+        if(G.mode!=='2p'){if(down(15))hin('pass');if(down(14))hin('screen');}
+      }
+    }
+    padPrev[pi]=B;
+  }
+}
+
 /* ---------- 30초 튜토리얼(첫 실행) ----------
    처음 '매치 시작'을 누르면 허수아비 상대로 4단계만 빠르게: 이동 → 크로스오버 → 슛 → 골. 언제든 건너뛰기 */
 const TUT=[['move','움직여 보기','WASD / 방향키','왼쪽 아래 조이스틱 드래그'],
@@ -2257,11 +2291,11 @@ function humanInp(i){
   if(G.state!=='playing'||G.pause>0)return {mx:0,mz:0};
   let mx,mz;
   if(G.mode==='2p'){
-    if(i===1){mx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);mz=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);}
-    else{mx=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;mz=(keys.KeyS?1:0)-(keys.KeyW?1:0)+joy.y;}
+    if(i===1){mx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)+padMv[1].x;mz=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0)+padMv[1].y;}
+    else{mx=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x+padMv[0].x;mz=(keys.KeyS?1:0)-(keys.KeyW?1:0)+joy.y+padMv[0].y;}
   }else{
-    mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
-    mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+joy.y;
+    mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x+padMv[0].x;
+    mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+joy.y+padMv[0].y;
   }
   const m=DM.hypot(mx,mz);if(m>1){mx/=m;mz/=m;}
   return {mx,mz};
@@ -3233,7 +3267,7 @@ function loop(now){
   let dt=(now-last)/1000;last=now;if(dt>.1)dt=.1;
   if(G.slowT>0)G.slowT=Math.max(0,G.slowT-dt);
   if(G.zoomT>0)G.zoomT=Math.max(0,G.zoomT-dt);
-  gfxTick(dt);
+  gfxTick(dt);padPoll();
   if(HL)hlFrame(dt);
   else if(G.paused){}
   else if(G.net==='guest'&&(G.state==='playing'||G.state==='over')){guestFrame(dt);}
