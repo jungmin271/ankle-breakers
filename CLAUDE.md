@@ -15,3 +15,4 @@
 - 스타일·관중: hlMark/ON BEAT 때 styleAdd(팀,점수) → G.style(4초 안 연속 ×최대2), G.hype 0~100(가득 차면 함성). 결과에 스타일·등급(S≥2200,A≥1400,B≥800,C≥350), XP +style/40. 검사 tools/style.js
 - 30초 튜토리얼: 첫 '매치 시작'(tut30 없음·Lv1, ai/2v2) → practice로 4단계(move→sk_cross→shot→score, pracHit 경유) → 끝나면 원래 모드 시작. 건너뛰기 가능
 - 자동 난이도(기본값 'auto'): AR 0~3(저장 'arate') 사이 DIFF 보간(diffAt), 경기 중 점수 차 고무줄 ±0.35(autoUpd), 경기 뒤 승패·점수차로 AR 갱신(autoEnd). 테이프에 ar 저장(재생 일치). 검사 tools/auto.js
+- PWA: manifest.webmanifest + sw.js(index 네트워크 먼저·three.js/아이콘 저장본 먼저) + icons/. https·localhost에서만 등록. 홈 화면 추가 시 전체화면·오프라인 실행
