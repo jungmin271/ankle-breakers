@@ -518,44 +518,44 @@ DIFF.auto=diffAt(1);
 const CHARS={
   jet:{id:'jet',name:'제트',en:'JET',role:'속공 가드',desc:'코트를 가르는 스피드스터. 빠른 발로 수비를 따돌린다.',
     spd:1.12,shot:0.015,three:0,blk:.85,stl:0,def:.95,dunk:0,hnd:.9,scale:[.95,.99],band:0x06b6d4,bars:[5,3,3,4],
-    sig:{name:'터보 러시',cd:8,star:3,desc:'3초간 이동속도 +35%. 돌파와 추격에 모두 쓴다(공수 어디서나).'}},
+    sig:{name:'터보 러시',cd:22,star:3,desc:'3초간 이동속도 +35%. 돌파와 추격에 모두 쓴다(공수 어디서나).'}},
   ray:{id:'ray',name:'레이',en:'RAY',role:'3점 스나이퍼',desc:'장거리 슈터. 외곽에서 한 방이 있다.',
     spd:1.0,shot:0.04,three:0.1,blk:.9,stl:-.05,def:1,dunk:-.08,hnd:1,scale:[.98,1.09],band:0xfbbf24,bars:[3,5,2,3],
-    sig:{name:'히트 업',cd:18,star:5,desc:'8초간 슛 퍼펙트 구간이 2배로 넓어지고 수비 방해가 절반이 된다.'}},
+    sig:{name:'히트 업',cd:40,star:5,desc:'8초간 슛 퍼펙트 구간이 2배로 넓어지고 수비 방해가 절반이 된다.'}},
   rock:{id:'rock',name:'락',en:'ROCK',role:'인사이드 센터',desc:'골밑의 벽. 느리지만 막고 찍는다.',
     spd:0.95,shot:0.01,three:-0.05,blk:1.3,stl:0,def:1.25,dunk:.07,hnd:1.2,scale:[1.12,1.08],band:0xa855f7,bars:[2,2,5,1],
-    sig:{name:'철벽 오라',cd:12,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
+    sig:{name:'철벽 오라',cd:30,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
   mirage:{id:'mirage',name:'미라지',en:'MIRAGE',role:'테크니션 핸들러',desc:'신기루 같은 핸들링. 스틸에 강하고 제치기에 능하다.',
     spd:1.04,shot:0,three:0,blk:.8,stl:0.03,def:.9,dunk:0,hnd:1.0,scale:[.94,.94],band:0xf472b6,bars:[4,3,3,5],
-    sig:{name:'고스트 스핀',cd:11,star:2,desc:'스핀무브로 순간 돌파, 1초간 공 보호(스틸 불가). 완벽하면 상대가 멈춘다.'}}
+    sig:{name:'고스트 스핀',cd:26,star:2,desc:'스핀무브로 순간 돌파, 1초간 공 보호(스틸 불가). 완벽하면 상대가 멈춘다.'}}
 };
 Object.assign(CHARS,{
   blade:{id:'blade',name:'블레이드',en:'BLADE',role:'스틸러 수비수',desc:'손이 빠른 수비 전문가. 공을 뺏는 데 특화됐다.',
     spd:1.03,shot:-.02,three:-.04,blk:.95,stl:0.02,def:1.0,dunk:-.03,hnd:.85,scale:[.98,1.0],band:0x22c55e,bars:[4,2,4,4],
-    sig:{name:'스틸 라이트닝',cd:12,star:3,desc:'4초간 스틸 사거리 +30%, 스틸 성공률 +15%, 스틸 쿨타임 단축.'}},
+    sig:{name:'스틸 라이트닝',cd:28,star:3,desc:'4초간 스틸 사거리 +30%, 스틸 성공률 +15%, 스틸 쿨타임 단축.'}},
   titan:{id:'titan',name:'타이탄',en:'TITAN',role:'파워 덩커',desc:'골밑을 부수는 파워 포워드. 외곽은 약하지만 덩크는 최강.',
     spd:0.94,shot:-.02,three:-0.08,blk:1.15,stl:-.03,def:1.18,dunk:0.12,hnd:1.3,scale:[1.16,1.12],band:0xef4444,bars:[2,2,4,1],
-    sig:{name:'파워 슬램',cd:12,star:4,desc:'4초간 먼 거리(6m)에서도 덩크 가능, 덩크가 블록되지 않고 성공률 대폭↑.'}},
+    sig:{name:'파워 슬램',cd:32,star:4,desc:'4초간 먼 거리(6m)에서도 덩크 가능, 덩크가 블록되지 않고 성공률 대폭↑.'}},
   orion:{id:'orion',name:'오리온',en:'ORION',role:'블링크 슈터',desc:'순간 이동하듯 자리를 바꾸는 슈터.',
     spd:1.02,shot:0.025,three:.03,blk:.85,stl:.02,def:.95,dunk:-.04,hnd:.8,scale:[.96,1.07],band:0x60a5fa,bars:[4,4,2,4],
-    sig:{name:'블링크',cd:8,star:2,desc:'입력 방향으로 3m 순간 이동(수비 중에도 사용). 0.6초간 공 보호, 완벽하면 상대가 멈춘다.'}},
+    sig:{name:'블링크',cd:20,star:2,desc:'입력 방향으로 3m 순간 이동(수비 중에도 사용). 0.6초간 공 보호, 완벽하면 상대가 멈춘다.'}},
   vex:{id:'vex',name:'벡스',en:'VEX',role:'트릭스터',desc:'상대를 헷갈리게 만드는 광대 같은 포인트가드.',
     spd:.98,shot:0,three:.02,blk:.9,stl:.05,def:1,dunk:-.02,hnd:.85,scale:[.93,.92],band:0x84cc16,bars:[3,3,3,4],
-    sig:{name:'카오스',cd:26,star:5,desc:'1.3초간 상대의 이동 조작이 반대로 뒤집힌다. 사거리 3m 안에서만 통한다. (점프·슛·스틸은 그대로)'}}
+    sig:{name:'카오스',cd:45,star:5,desc:'1.3초간 상대의 이동 조작이 반대로 뒤집힌다. 사거리 3m 안에서만 통한다. (점프·슛·스틸은 그대로)'}}
 });
 Object.assign(CHARS,{
   nova:{id:'nova',name:'노바',en:'NOVA',role:'에어 윙',desc:'하늘을 걷는 듯한 점프력. 블록과 덩크로 림을 지배한다.',
     spd:1.045,shot:.01,three:-.015,blk:1.13,stl:.005,def:1.03,dunk:.08,hnd:1.0,scale:[1.0,1.1],band:0xe0f2fe,bars:[4,3,4,3],lv:3,
-    sig:{name:'스카이 워크',cd:12,star:4,desc:'4초간 블록 확률 +35%·블록 타이밍 여유↑, 덩크 성공률 +12%.'}},
+    sig:{name:'스카이 워크',cd:30,star:4,desc:'4초간 블록 확률 +35%·블록 타이밍 여유↑, 덩크 성공률 +12%.'}},
   pulse:{id:'pulse',name:'펄스',en:'PULSE',role:'리듬 가드',desc:'공 튀는 소리가 곧 박자. 드리블로 수비를 춤추게 한다.',
     spd:1.05,shot:.01,three:0,blk:.82,stl:.01,def:.92,dunk:-.03,hnd:.82,scale:[.93,.96],band:0xc084fc,bars:[4,3,2,5],lv:2,
-    sig:{name:'비트 드롭',cd:14,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
+    sig:{name:'비트 드롭',cd:32,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
   iron:{id:'iron',name:'아이언',en:'IRON',role:'락다운 수비수',desc:'한 번 붙으면 놓치지 않는 수비 장인.',
     spd:1.0,shot:-.02,three:-.03,blk:1.05,stl:.02,def:1.3,dunk:-.02,hnd:1.15,scale:[1.06,1.04],band:0x94a3b8,bars:[3,2,5,2],lv:4,
-    sig:{name:'락다운',cd:12,star:4,desc:'3.5초간 붙은 상대(2.5m) 슛 방해 대폭↑, 발목 꺾기 면역, 수비 이동속도 +12%.'}},
+    sig:{name:'락다운',cd:30,star:4,desc:'3.5초간 붙은 상대(2.5m) 슛 방해 대폭↑, 발목 꺾기 면역, 수비 이동속도 +12%.'}},
   ember:{id:'ember',name:'엠버',en:'EMBER',role:'클러치 슈터',desc:'승부처에 강한 냉정한 슈터. 결정적인 한 방이 있다.',
     spd:.99,shot:.03,three:.06,blk:.88,stl:-.02,def:.96,dunk:-.06,hnd:1,scale:[.97,1.05],band:0xfb923c,bars:[3,5,2,3],lv:6,
-    sig:{name:'클러치 타임',cd:20,star:5,desc:'6초 안의 다음 슛 1번: 성공률 +22%, 3점슛이 들어가면 4점.'}}
+    sig:{name:'클러치 타임',cd:45,star:5,desc:'6초 안의 다음 슛 1번: 성공률 +22%, 3점슛이 들어가면 4점.'}}
 });
 const CHAR_IDS=Object.keys(CHARS);
 
@@ -1617,8 +1617,8 @@ function newGame(opt){
   }
   applyMap(opt.map||pickMap());
   seedRng((G.seed^0x9E3779B9)>>>0);   // 캐릭터·맵 뽑기(기록에서 가져오면 생략됨)와 상관없이 경기용 난수 순서를 고정
-  for(const p of P){p.cd.sig=0;p.turboT=p.hotT=p.wallT=p.protT=p.freezeT=0;p.stlT=p.slamT=p.invT=p.immT=0;p.airT=p.beatAllT=p.lockT=p.clutchT=0;}
-  P[1].cd.sig=dd?0:rand(4,7);if(G.n4)PA[3].cd.sig=rand(5,9);
+  for(const p of P){p.cd.sig=G.mode==='practice'?0:p.ch.sig.cd*.5;p.turboT=p.hotT=p.wallT=p.protT=p.freezeT=0;p.stlT=p.slamT=p.invT=p.immT=0;p.airT=p.beatAllT=p.lockT=p.clutchT=0;}
+  P[1].cd.sig=dd?0:P[1].ch.sig.cd*rand(.45,.6);if(G.n4)PA[3].cd.sig=PA[3].ch.sig.cd*rand(.45,.6);
   $('touch').classList.toggle('n4',!!G.n4);
   $('skills').style.display=t2?'none':'';$('touch').style.visibility=t2?'hidden':'';$('k2p').style.display=t2?'block':'none';
   applyChars();
@@ -1637,7 +1637,7 @@ function newGame(opt){
 /* ---------- 기술(스킬) 5종 ---------- */
 const SK=['cross','step','dunk','fade','dash','leg','sig'];
 const SKCD={cross:3,step:4,dunk:5,fade:4,dash:2.5,leg:3.5,sig:10};
-function cdOf(p,k){return k==='sig'?p.ch.sig.cd:SKCD[k]*((k==='cross'||k==='step'||k==='fade'||k==='leg')?p.ch.hnd:1);}
+function cdOf(p,k){return k==='sig'?p.ch.sig.cd*(G.mode==='practice'?.35:1):SKCD[k]*((k==='cross'||k==='step'||k==='fade'||k==='leg')?p.ch.hnd:1);}
 const SKNAME={cross:'크로스오버',step:'스텝백',dunk:'덩크',fade:'페이드',dash:'대시',leg:'레그스루',sig:'고유능력'};
 function burst(p,dx,dz,sp,dur){const l=DM.hypot(dx,dz)||1;p.bvx=dx/l*sp;p.bvz=dz/l*sp;p.burstT=dur;}
 function skillOK(p,k){
@@ -2106,7 +2106,7 @@ function startGuest(m){
   applyMap(m.map);setChar(P[0],m.c[0]);setChar(P[1],m.c[1]);
   P[0].body.material.color.setHex(m.col[0]);P[1].body.material.color.setHex(m.col[1]);
   G.score=[0,0];G.target=m.tg;G.state='playing';G.pause=.8;G.phase='ready';G.off=0;G.cleared=true;
-  for(const p of P){p.cd.sig=0;}
+  for(const p of P){p.cd.sig=p.ch.sig.cd*.5;}
   $('exitBtn').style.display='block';$('menu').classList.add('hidden');$('over').classList.add('hidden');
   $('againBtn').style.display='none';$('skills').style.display='';$('touch').style.visibility='';$('k2p').style.display='none';
   applyChars();resize();ui();
