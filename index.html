@@ -332,6 +332,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
         <label class="pill"><input type="checkbox" id="sndChk" checked> 🔔 효과음</label>
         <label class="pill"><input type="checkbox" id="musChk" checked> 🎵 음악</label>
         <label class="pill"><input type="checkbox" id="zoomChk"> 🎥 확대 연출</label>
+        <button class="pill" id="keyBtn">⌨️ 키 설정</button>
         <label class="pill">🖥 그래픽 <select id="gfxSel"><option value="auto">자동</option><option value="2">높음</option><option value="1">보통</option><option value="0">낮음</option></select></label>
       </div>
     </div>
@@ -424,6 +425,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
   </div>
 </div>
 <div id="hlBar" style="display:none"><span id="hlTag">HIGHLIGHT</span><b id="hlName"></b><span id="hlRec"></span><button id="hlSkip">다음 ▶</button><button id="hlClose">✕</button></div>
+<div class="ov hidden" id="keyOv"><div class="card car" id="keyCard" style="max-height:92vh;overflow:auto"></div></div>
 <div class="ov hidden" id="career"><div class="card car" id="carCard"></div></div>
 <div class="ov hidden" id="over">
   <div class="card" style="text-align:center">
@@ -2150,7 +2152,27 @@ function pressB(i){
 }
 const P1S={KeyQ:'cross',KeyE:'step',KeyR:'dunk',KeyT:'fade',KeyZ:'dash',KeyX:'leg',KeyC:'sig'};
 const P2S={KeyK:'cross',KeyL:'step',Semicolon:'dunk',Quote:'fade',Comma:'dash',KeyM:'leg',KeyN:'sig'};
-window.addEventListener('keydown',e=>{
+// 키 변경(1인·2대2 키보드): 사용자 키 → 기본 키로 바꿔서 기존 처리 그대로 사용
+const KDEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',shoot:'Space',fake:'KeyK',pass:'KeyE',screen:'KeyR',sig:'KeyQ',s1:'Digit1',s2:'Digit2',s3:'Digit3',s4:'Digit4',s5:'Digit5',s6:'Digit6',s7:'Digit7'};
+const KNAME={up:'위',down:'아래',left:'왼쪽',right:'오른쪽',shoot:'슛(누르고 떼기)',fake:'페이크',pass:'패스',screen:'스크린',sig:'필살기',s1:'기술 1',s2:'기술 2',s3:'기술 3',s4:'기술 4',s5:'기술 5',s6:'기술 6',s7:'기술 7'};
+let KM=Object.assign({},KDEF,store.get('keys',{}));let KRV={};let keyWait=null;
+function keyBuild(){KRV={};for(const a in KDEF)if(KM[a]!==KDEF[a])KRV[KDEF[a]]='_';for(const a in KDEF)if(KM[a]!==KDEF[a])KRV[KM[a]]=KDEF[a];}
+keyBuild();
+function keyMap(c){return G.mode==='2p'?c:(KRV[c]||c);}
+function keyLabel(c){return c.replace(/^Key/,'').replace(/^Digit/,'').replace(/^Numpad/,'숫자패드 ').replace('ArrowUp','↑').replace('ArrowDown','↓').replace('ArrowLeft','←').replace('ArrowRight','→').replace('Space','스페이스').replace('ShiftLeft','왼쪽 Shift').replace('ShiftRight','오른쪽 Shift');}
+function keyRender(){const c=$('keyCard');if(!c)return;
+  c.innerHTML='<h2 style="margin:0 0 4px">⌨️ 키 설정</h2><div class="mut" style="margin-bottom:10px">바꿀 항목을 누른 뒤 원하는 키를 누르세요 (Esc 취소). 2인 대전은 기본 키 사용</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 14px">'+Object.keys(KDEF).map(a=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #222b3d"><span>'+KNAME[a]+'</span><button class="pill" data-k="'+a+'" style="min-width:78px;justify-content:center'+(keyWait===a?';border-color:#3ddc97;color:#3ddc97':'')+'">'+(keyWait===a?'누르세요…':keyLabel(KM[a]))+'</button></div>').join('')+'</div>'+
+  '<div style="display:flex;gap:8px;margin-top:12px"><button class="pill" id="keyReset">기본값</button><button class="go" id="keyClose" style="flex:1">닫기</button></div>';
+  c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{keyWait=b.dataset.k;keyRender();});
+  $('keyReset').onclick=()=>{KM=Object.assign({},KDEF);store.set('keys',{});keyBuild();keyWait=null;keyRender();};
+  $('keyClose').onclick=()=>{keyWait=null;$('keyOv').classList.add('hidden');};}
+function keyCapture(e){if(!keyWait)return false;e.preventDefault();e.stopImmediatePropagation();
+  if(e.code!=='Escape'){const old=KM[keyWait];for(const a in KM)if(a!==keyWait&&KM[a]===e.code)KM[a]=old;KM[keyWait]=e.code;
+    const d={};for(const a in KM)if(KM[a]!==KDEF[a])d[a]=KM[a];store.set('keys',d);keyBuild();}
+  keyWait=null;keyRender();return true;}
+window.addEventListener('keydown',e=>{if(keyCapture(e))return;
+  if(G.mode!=='2p'&&KRV[e.code]){const c=KRV[e.code];if(c==='_'){e.preventDefault();return;}Object.defineProperty(e,'code',{value:c});}
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
   if(G.mode==='2p'&&G.state==='playing'&&['Slash','Quote','Period','Comma','Semicolon'].includes(e.code))e.preventDefault();
   if(e.repeat)return;
@@ -2171,7 +2193,7 @@ window.addEventListener('keydown',e=>{
   if(e.code==='Space'||e.code==='KeyJ')hin('pressA',0);
   if(['KeyK','KeyL','ShiftLeft','ShiftRight'].includes(e.code))hin('pressB',0);
 });
-window.addEventListener('keyup',e=>{keys[e.code]=false;if(G.mode==='2p'){if(e.code==='KeyF')hin('releaseA',0);if(e.code==='Slash')hin('releaseA',1);return;}if(e.code==='Space'||e.code==='KeyJ')hin('releaseA',0);});
+window.addEventListener('keyup',e=>{if(G.mode!=='2p'&&KRV[e.code]){const c=KRV[e.code];if(c==='_')return;Object.defineProperty(e,'code',{value:c});}keys[e.code]=false;if(G.mode==='2p'){if(e.code==='KeyF')hin('releaseA',0);if(e.code==='Slash')hin('releaseA',1);return;}if(e.code==='Space'||e.code==='KeyJ')hin('releaseA',0);});
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;hin('releaseA',0);if(G.mode==='2p')hin('releaseA',1);});
 
 
@@ -3404,6 +3426,7 @@ function showLobby(fromNet){
   {const zc=$('zoomChk');if(zc){zc.checked=zoomFx;zc.addEventListener('change',()=>{zoomFx=zc.checked;store.set('zoomFx',zoomFx);});}}
   const chk=$('sndChk');chk.checked=!!profile.snd;
   chk.addEventListener('change',()=>{profile.snd=chk.checked;store.set('snd',profile.snd);});
+  {const kb=$('keyBtn');if(kb)kb.onclick=e=>{e.preventDefault();keyWait=null;keyRender();$('keyOv').classList.remove('hidden');};}
   {const mc=$('musChk');if(mc){mc.checked=MUS.on;mc.addEventListener('change',()=>{MUS.on=mc.checked;store.set('music',MUS.on);if(MUS.on)ctx();});}}
   $('resetStats').addEventListener('click',()=>{stats={easy:[0,0],normal:[0,0],hard:[0,0],insane:[0,0]};store.set('stats',stats);renderStats();});
   renderStats();
@@ -3553,7 +3576,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__AC=()=>ctx();window.__g={scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__AC=()=>ctx();window.__g={get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
