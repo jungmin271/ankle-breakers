@@ -11,3 +11,4 @@
 - 미해결: 직접 연결 실기기 핑 미검증(TURN 없음 → 대칭 NAT면 연결 실패 가능), 레그스루 상체 기울기, 친구와 2v2, 하이라이트 리플레이, AI 난이도 자동 조절.
 - 하이라이트: 경기 중 REC.hl에 명장면 단계만 기록(hlMark) → 경기 뒤 같은 테이프로 재계산, 장면 앞은 G.silent 빨리감기, 장면 순간 슬로모션. canvas.captureStream+MediaRecorder로 영상 저장·공유. 검사 tools/hl.js
 - 리듬 드리블: 공이 바닥에 튀는 순간(ball.dr.td) ±0.085초에 기술 → ON BEAT(쿨 30%↓, 꺾기 판정 완화·거리 +0.35, 연속 3회↑ 돌파 속도 +12%). 사람 쪽만(beatHum). 화면 링 #beat. 검사 tools/beat.js
+- 스타일·관중: hlMark/ON BEAT 때 styleAdd(팀,점수) → G.style(4초 안 연속 ×최대2), G.hype 0~100(가득 차면 함성). 결과에 스타일·등급(S≥2200,A≥1400,B≥800,C≥350), XP +style/40. 검사 tools/style.js
