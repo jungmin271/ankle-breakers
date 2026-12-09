@@ -315,6 +315,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
         <button class="pill" data-go="help">📖 조작법·기술</button>
         <label class="pill"><input type="checkbox" id="sndChk" checked> 🔔 효과음</label>
         <label class="pill"><input type="checkbox" id="zoomChk"> 🎥 확대 연출</label>
+        <label class="pill">🖥 그래픽 <select id="gfxSel"><option value="auto">자동</option><option value="2">높음</option><option value="1">보통</option><option value="0">낮음</option></select></label>
       </div>
     </div>
 
@@ -714,6 +715,20 @@ scene.background=new THREE.Color(0x141b2b);
 const camera=new THREE.PerspectiveCamera(50,1,.1,120);
 const CAM_T=new THREE.Vector3(0,1,-2.2), CAM_O=new THREE.Vector3(0,8.5,12.7);
 const camBase=new THREE.Vector3();
+/* 그래픽 품질: 2 높음(해상도 ×2·그림자) 1 보통(×1.5·그림자) 0 낮음(×1·그림자 없음).
+   '자동'이면 경기 중 4초마다 평균 FPS를 재서 42 미만이면 한 단계 낮추고 저장 */
+const GFXQ=[{pr:1,sh:false},{pr:1.5,sh:true},{pr:2,sh:true}];
+let gfxMode=String(store.get('gfx','auto')),gfxLv=gfxMode==='auto'?+store.get('gfxLv',2):+gfxMode;if(!(gfxLv>=0&&gfxLv<=2))gfxLv=2;
+const gfxM={t:0,n:0};
+function applyGfx(lv){gfxLv=lv;const q=GFXQ[lv];
+  try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr));
+    if(renderer.shadowMap.enabled!==q.sh){renderer.shadowMap.enabled=q.sh;sun.castShadow=q.sh;scene.traverse(o=>{const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>x.needsUpdate=true);});}}catch(e){}
+  resize();}
+function gfxTick(dt){
+  if(gfxMode!=='auto'||G.state!=='playing'||G.paused||HL||dt<=0)return;
+  gfxM.t+=dt;gfxM.n++;if(gfxM.t<4)return;const fps=gfxM.n/gfxM.t;gfxM.t=0;gfxM.n=0;
+  if(fps<42&&gfxLv>0){applyGfx(gfxLv-1);store.set('gfxLv',gfxLv);}
+}
 function resize(){
   const w=window.innerWidth,h=window.innerHeight;
   renderer.setSize(w,h,false);
@@ -3056,6 +3071,7 @@ function showLobby(fromNet){
     ['auto'].concat(CHAR_IDS).forEach(id=>{const b=document.createElement('button');b.className='chip'+(cur===id?' sel':'');b.textContent=id==='auto'?'🎲 랜덤':CHARS[id].name;
       b.onclick=()=>{store.set('mate',id);row.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};row.appendChild(b);});})();
   setMode(G.mode);
+  {const gs=$('gfxSel');if(gs){gs.value=gfxMode;gs.addEventListener('change',()=>{gfxMode=gs.value;store.set('gfx',gfxMode);if(gfxMode==='auto'){store.set('gfxLv',2);applyGfx(2);}else applyGfx(+gfxMode);});}}
   {const zc=$('zoomChk');if(zc){zc.checked=zoomFx;zc.addEventListener('change',()=>{zoomFx=zc.checked;store.set('zoomFx',zoomFx);});}}
   const chk=$('sndChk');chk.checked=!!profile.snd;
   chk.addEventListener('change',()=>{profile.snd=chk.checked;store.set('snd',profile.snd);});
@@ -3172,7 +3188,7 @@ function updSkills(){
   }
 }
 applyChars();
-resize();ui();
+applyGfx(gfxLv);ui();
 // 메뉴 배경용 초기 배치
 P[0].x=0;P[0].z=1.3;P[1].x=0;P[1].z=-.3;P[0].ang=Math.PI;P[1].ang=0;
 P[0].hasBall=true;ball.holder=0;
@@ -3183,6 +3199,7 @@ function loop(now){
   let dt=(now-last)/1000;last=now;if(dt>.1)dt=.1;
   if(G.slowT>0)G.slowT=Math.max(0,G.slowT-dt);
   if(G.zoomT>0)G.zoomT=Math.max(0,G.zoomT-dt);
+  gfxTick(dt);
   if(HL)hlFrame(dt);
   else if(G.paused){}
   else if(G.net==='guest'&&(G.state==='playing'||G.state==='over')){guestFrame(dt);}
