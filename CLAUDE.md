@@ -26,4 +26,4 @@
 - 캐릭터 12명: 신규 nova(스카이 워크 airT: 블록×1.35·덩크+.12, Lv3) · pulse(비트 드롭 beatAllT: 기술 자동 ON BEAT, Lv2) · iron(락다운 lockT: 2.5m 방해+.25·꺾기 면역·수비속도+12%, Lv4) · ember(클러치 clutchT: 다음 슛 +22%, 3점이면 4점, Lv6). ch.lv = 선택 해금 레벨(AI·투어·챌린지는 제한 없음). 밸런스 tools/balance.js(쌍당 10판이라 ±10% 흔들림)
 - 커리어: 나만의 선수(기본 캐릭터 선택) + 성장 포인트 6능력치(CAT, applyBoost → ch 사본, REC.boost로 재생 일치) · 8팀 리그 7주 라운드로빈(carPairs, 다른 경기는 carSim 평점 로지스틱) → 상위 4팀 플레이오프(준결승·결승) → 다음 시즌 라이벌 강화. 저장 'career'. 승 +3·패 +1·스타일 A↑ +1·우승 보너스. 화면 carHub(#career). 검사 tools/e2e/career.js(Playwright, THREE=three.min.js 경로)
 - 키 변경: KM(저장 'keys') → KRV(사용자 키→기본 키, 빠진 기본 키는 '_' 무시). keydown/keyup 맨 앞에서 e.code 바꿔 기존 처리 재사용. 2p는 기본 키. 화면 #keyOv(⌨️ 키 설정)
-- 고유스킬 쿨: 20~45초(기본기 2.5~5초와 차별), 경기 시작 시 절반 충전(cd.sig=cd*.5), 연습 모드는 쿨×0.35·즉시 사용. 경기당 사용 횟수 검사 tools/sigcnt.js(목표 1~2회)
+- 고유스킬 쿨: 13~34초(기본기 2.5~5초와 차별, 경기당 2~3회 목표), 경기 시작 시 절반 충전(cd.sig=cd*.5), 연습 모드는 쿨×0.35·즉시 사용. 검사 tools/sigcnt.js. 오리온 AI는 꺾기 확실하지 않아도 낮은 확률로 블링크
