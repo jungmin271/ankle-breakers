@@ -3,8 +3,26 @@
 - 모드: ai / 2v2 / 2p / net(온라인) / practice. 온라인은 Claude artifact `room`(Claude 안에서만) + "직접 연결 모드"(WebRTC 수동 코드, GitHub Pages용).
 - 구조: CHARS(능력치) · LOOKS(체형·장비) · ST(움직임 스타일) · poseP(관절 포즈) · SYN/SFX(소리, REALB=실제 공 소리 4개 혼합) · DMV/drStep(드리블 물리).
 - 사용자 선호: 한국어, 핵심 먼저, 짧게. 시뮬레이션/오류 검사를 계속 돌리기. 기능 추가 전후로 fuzz.js 위반 0건 확인.
-- 검사: `sh tools/setup.sh` 후 /tmp/t에서 fuzz.js(SEED, GAMES), lat(직접 연결 지연: LAT JIT FPS LOSS), run, bot, lobby, twop, net, room, maps, combo, dunk, audio, team, prac, xp, drib 실행.
+- 검사: `sh tools/setup.sh` 후 /tmp/t에서 fuzz.js(SEED, GAMES), det(결정성·재생 일치), lat(직접 연결 지연: LAT JIT FPS LOSS), run, bot, lobby, twop, net, room, maps, combo, dunk, audio, team, prac, xp, drib 실행.
 - 포즈 확인: pose.js(미니 THREE로 관절 좌표 덤프) → pose.py(간이 그림). 실제 3D 렌더는 샌드박스에서 불가, 실기기 확인 필요.
 - 직접 연결 지연: 60Hz 전송, 진짜 핑퐁, 도착 흔들림 기반 버퍼(고정 0.1초 제거). 시뮬 왕복 60ms에서 상대 지연 170→70ms.
 - 4자리 코드(GitHub Pages): PeerJS 공개 서버(0.peerjs.com)는 짝짓기만, 연결 후 끊음. 실패 시 수동 코드 연결 예비. 검사 tools/sig.js
-- 미해결: 직접 연결 실기기 핑 미검증(TURN 없음 → 대칭 NAT면 연결 실패 가능), 레그스루 상체 기울기, 친구와 2v2, 하이라이트 리플레이, AI 난이도 자동 조절.
+- 결정적 시뮬레이션: 경기용 무작위는 시드 난수 R()(Math.random 금지, 연출·소리만 Math.random). 삼각·지수 함수는 DM.*(사칙연산+sqrt, 엔진 간 동일). 사람 입력은 hin()→다음 step 시작에 실행, REC(seed·설정·입력·1초마다 지문)로 기록, newGame({seed,chars,map,t0,tape})로 재생. newGame에서 선수·공·AI·G 진행값 초기화. 새 sim 코드에 Math.sin 등·Math.random 쓰지 말 것 → det.js로 확인.
+- 미해결: 직접 연결 실기기 핑 미검증(TURN 없음 → 대칭 NAT면 연결 실패 가능), 친구와 2v2.
+- 레그스루 기울기: 몸 전체·상체가 이동 방향(burst 좌우 성분 → p.legSide) 쪽으로. 검사 tools/legpose.js
+- 하이라이트: 경기 중 REC.hl에 명장면 단계만 기록(hlMark) → 경기 뒤 같은 테이프로 재계산, 장면 앞은 G.silent 빨리감기, 장면 순간 슬로모션. canvas.captureStream+MediaRecorder로 영상 저장·공유. 검사 tools/hl.js
+- 리듬 드리블: 공이 바닥에 튀는 순간(ball.dr.td) ±0.085초에 기술 → ON BEAT(쿨 30%↓, 꺾기 판정 완화·거리 +0.35, 연속 3회↑ 돌파 속도 +12%). 사람 쪽만(beatHum). 화면 링 #beat. 검사 tools/beat.js
+- 스타일·관중: hlMark/ON BEAT 때 styleAdd(팀,점수) → G.style(4초 안 연속 ×최대2), G.hype 0~100(가득 차면 함성). 결과에 스타일·등급(S≥2200,A≥1400,B≥800,C≥350), XP +style/40. 검사 tools/style.js
+- 30초 튜토리얼: 첫 '매치 시작'(tut30 없음·Lv1, ai/2v2) → practice로 4단계(move→sk_cross→shot→score, pracHit 경유) → 끝나면 원래 모드 시작. 건너뛰기 가능
+- 자동 난이도(기본값 'auto'): AR 0~3(저장 'arate') 사이 DIFF 보간(diffAt), 경기 중 점수 차 고무줄 ±0.35(autoUpd), 경기 뒤 승패·점수차로 AR 갱신(autoEnd). 테이프에 ar 저장(재생 일치). 검사 tools/auto.js
+- PWA: manifest.webmanifest + sw.js(index 네트워크 먼저·three.js/아이콘 저장본 먼저) + icons/. https·localhost에서만 등록. 홈 화면 추가 시 전체화면·오프라인 실행
+- 그래픽 품질: GFXQ 0~2(해상도·그림자). 설정 '자동'이면 경기 중 4초 평균 FPS<42면 한 단계 낮추고 저장(gfxLv). 수동 선택 가능(#gfxSel)
+- 오늘의 챌린지: 날짜(dayKey)로 시드·선수·상대·맵·난이도 고정(dailyCfg) → 모두 같은 조건. 점수=승1000+득점×100+(목표-실점)×20+스타일, 그날 최고 저장('daily'), 결과 문구 공유. G.daily 동안 전적 미기록, 로비 가면 난이도·목표 복구
+- 게임패드: padPoll()이 매 프레임 표준 배치 읽어 hin()으로(A 슛·B 페이크·X/Y/LB/RB/LT/RT 기술·십자 패스/스크린·START 일시정지), 스틱은 humanInp에 padMv 더함. 2p는 패드 2개
+- 투어: 5라운드(G.tour, AR .5→2.9 고정, 목표 7), 이기면 PERKS 3개 중 1개(중첩 가능) → applyPerks가 선수 ch 사본에 적용, REC.perks로 재생 일치. 지면 끝, 최고 'tourBest'. 검사 tools/tour.js
+- 업적: ACH 20개(저장 'ach'), hlMark→achEvent, 경기 끝 achEnd, 기타(tut·daily·tour·share·lv5). 내 전적 화면에 목록. 재생·빨리감기 중엔 무시
+- 배경음악: MUS(92BPM 실시간 합성, 4마디·스윙), musTick()이 매 프레임 0.3초 앞까지 예약. 설정 🎵 음악(#musChk, 'music'). hype 가득이면 하이햇 16비트. dst(a) 경유라 하이라이트 녹화에도 들어감
+- 비교 문서: docs/steam-compare.md
+- 캐릭터 12명: 신규 nova(스카이 워크 airT: 블록×1.35·덩크+.12, Lv3) · pulse(비트 드롭 beatAllT: 기술 자동 ON BEAT, Lv2) · iron(락다운 lockT: 2.5m 방해+.25·꺾기 면역·수비속도+12%, Lv4) · ember(클러치 clutchT: 다음 슛 +22%, 3점이면 4점, Lv6). ch.lv = 선택 해금 레벨(AI·투어·챌린지는 제한 없음). 밸런스 tools/balance.js(쌍당 10판이라 ±10% 흔들림)
+- 커리어: 나만의 선수(기본 캐릭터 선택) + 성장 포인트 6능력치(CAT, applyBoost → ch 사본, REC.boost로 재생 일치) · 8팀 리그 7주 라운드로빈(carPairs, 다른 경기는 carSim 평점 로지스틱) → 상위 4팀 플레이오프(준결승·결승) → 다음 시즌 라이벌 강화. 저장 'career'. 승 +3·패 +1·스타일 A↑ +1·우승 보너스. 화면 carHub(#career). 검사 tools/e2e/career.js(Playwright, THREE=three.min.js 경로)
+- 키 변경: KM(저장 'keys') → KRV(사용자 키→기본 키, 빠진 기본 키는 '_' 무시). keydown/keyup 맨 앞에서 e.code 바꿔 기존 처리 재사용. 2p는 기본 키. 화면 #keyOv(⌨️ 키 설정)
