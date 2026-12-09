@@ -10,3 +10,4 @@
 - 결정적 시뮬레이션: 경기용 무작위는 시드 난수 R()(Math.random 금지, 연출·소리만 Math.random). 삼각·지수 함수는 DM.*(사칙연산+sqrt, 엔진 간 동일). 사람 입력은 hin()→다음 step 시작에 실행, REC(seed·설정·입력·1초마다 지문)로 기록, newGame({seed,chars,map,t0,tape})로 재생. newGame에서 선수·공·AI·G 진행값 초기화. 새 sim 코드에 Math.sin 등·Math.random 쓰지 말 것 → det.js로 확인.
 - 미해결: 직접 연결 실기기 핑 미검증(TURN 없음 → 대칭 NAT면 연결 실패 가능), 레그스루 상체 기울기, 친구와 2v2, 하이라이트 리플레이, AI 난이도 자동 조절.
 - 하이라이트: 경기 중 REC.hl에 명장면 단계만 기록(hlMark) → 경기 뒤 같은 테이프로 재계산, 장면 앞은 G.silent 빨리감기, 장면 순간 슬로모션. canvas.captureStream+MediaRecorder로 영상 저장·공유. 검사 tools/hl.js
+- 리듬 드리블: 공이 바닥에 튀는 순간(ball.dr.td) ±0.085초에 기술 → ON BEAT(쿨 30%↓, 꺾기 판정 완화·거리 +0.35, 연속 3회↑ 돌파 속도 +12%). 사람 쪽만(beatHum). 화면 링 #beat. 검사 tools/beat.js

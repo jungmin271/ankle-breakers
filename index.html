@@ -208,7 +208,14 @@ body.inmenu #hud,body.inmenu #touch{visibility:hidden}
 #hlBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;gap:8px;align-items:center;background:rgba(8,12,22,.82);border:1px solid #f59e0b;border-radius:999px;padding:6px 8px 6px 14px;color:#fff;font:600 14px system-ui;pointer-events:auto}
 #hlBar #hlTag{color:#f59e0b;font-weight:900;letter-spacing:1px}#hlBar #hlRec{color:#f87171;font-size:12px}
 #hlBar button{background:#1f2937;color:#fff;border:0;border-radius:999px;padding:6px 10px;font:600 13px system-ui}
-body.hlm #skills,body.hlm #touch,body.hlm #tip,body.hlm #shotc{display:none!important}
+#beat{position:fixed;left:50%;bottom:118px;width:0;height:0;pointer-events:none;display:none}
+#beat i,#beat b{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;box-sizing:border-box}
+#beat i{border:3px solid rgba(255,255,255,.55)}
+#beat b{border:3px solid #fbbf24;transform:scale(2)}
+#beat.on i{border-color:#34d399;box-shadow:0 0 12px #34d399}
+#beat span{position:absolute;left:-80px;width:160px;top:-48px;text-align:center;font:900 16px system-ui;color:#fbbf24;text-shadow:0 2px 4px #000;opacity:0;transition:opacity .2s}
+#beat span.show{opacity:1;transition:none}
+body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,body.hlm #shotc{display:none!important}
 #hlRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
@@ -224,6 +231,7 @@ body.hlm #skills,body.hlm #touch,body.hlm #tip,body.hlm #shotc{display:none!impo
   <div id="prac"></div>
   <button id="exitBtn">⏸ 일시정지</button>
   <div id="toast"></div>
+  <div id="beat"><i></i><b></b><span></span></div>
   <div id="tip"></div>
   <div id="k2p"><b>1P</b> WASD 이동 · F 슛(꾹) · G 페이크/스틸 · Q 크로스 E 스텝백 R 덩크 T 페이드 Z 대시 X 레그스루 C 고유능력<br><b>2P</b> 방향키 이동 · / 슛(꾹) · . 페이크/스틸 · K 크로스 L 스텝백 ; 덩크 ' 페이드 , 대시 M 레그스루 N 고유능력</div>
   <div id="meter"><div class="zone"></div><div class="perf"></div><div class="fill"></div><div class="mk"></div><div id="mlabel"></div></div>
@@ -1175,7 +1183,7 @@ let ME=0;const outQ=[];
 (function(){for(const k in SFX){const f=SFX[k];if(typeof f!=='function')continue;SFX[k]=function(){if(G.net==='host')outQ.push({k:'s',n:k,a:Array.prototype.slice.call(arguments)});return f.apply(SFX,arguments);};}})();
 const ball={mode:'held',holder:0,x:0,y:1,z:0,vx:0,vy:0,vz:0,F:null,pickCd:0,ph:0,lastBounce:0};
 // 선수 경기 상태 기본값(새 경기마다 이 값으로 초기화 → 앞 경기 흔적이 결과에 영향 X)
-const pDef=()=>({x:0,z:0,y:0,vx:0,vz:0,ang:0,dx:0,dz:-1,hasBall:false,
+const pDef=()=>({beatN:0,beatOn:false,x:0,z:0,y:0,vx:0,vz:0,ang:0,dx:0,dz:-1,hasBall:false,
     shootPhase:null,phT:0,charge:0,aHeld:false,shot:null,released:false,
     fakeT:0,jumpT:0,landT:0,bitten:false,stealT:0,stealRes:true,stealCd:0,whiffT:0,stunT:0,xCd:0,spd:1,run:0,cd:{cross:0,step:0,dunk:0,fade:0,dash:0,leg:0,sig:0},burstT:0,bvx:0,bvz:0,openT:0,fadeT:0,freezeT:0,protT:0,turboT:0,hotT:0,wallT:0,fv:0,ch:null,lastK:'',lastT:99,cbBoost:0,cbPerf:0,cbT:0,wm:0,legT:0,stlT:0,slamT:0,invT:0,immT:0});
 function mkPlayer(i,color){
@@ -1362,7 +1370,7 @@ function launchShot(p){
 }
 const PRAC=[
   ['move','조이스틱/WASD로 움직이기'],['clear','3점선 밖으로 나가기 (체크)'],['shot','슛 쏘기 — Space/슛 꾹 눌렀다 떼기'],
-  ['perfect','PERFECT 슛 — 게이지가 진한 초록일 때 떼기'],['three','3점슛 넣기'],['sk_cross','크로스오버 (1)'],['sk_step','스텝백 (2)'],
+  ['perfect','PERFECT 슛 — 게이지가 진한 초록일 때 떼기'],['three','3점슛 넣기'],['beat','ON BEAT — 공 튀는 소리에 맞춰 기술 쓰기'],['sk_cross','크로스오버 (1)'],['sk_step','스텝백 (2)'],
   ['dunk','덩크 성공 — 골대 근처에서 덩크(3)'],['ankle','발목 꺾기 — 수비가 쏠릴 때 반대로 크로스'],['combo','콤보 — 레그스루(6) → 스텝백(2)']];
 function pracReset(){G.prac={};G.pracMv=0;pracDraw();}
 function pracHit(k){if(G.mode!=='practice'||!G.prac||G.prac[k]||!PRAC.some(q=>q[0]===k))return;G.prac[k]=1;pracDraw();
@@ -1539,7 +1547,14 @@ function applyCombo(p,c){
   else if(c==='spin360')p.wm=2;
   comboMsg(p,COMBO_NAME[c]+(p.cbBoost>0?' · 슛 보정':(p.wm?' · 성공률↑':(c==='double'?' · 제치기 쉬워짐':''))));
 }
-function useSkill(p,k,dx,dz){
+/* 리듬 드리블: 공이 바닥에 튀는 소리 박자에 맞춰 기술을 쓰면 ON BEAT
+   → 쿨다운 30% 감소, 발목 꺾기 조건 완화(콤보와 같은 판정). 연속 성공(×3 이상)이면 돌파 속도도 증가 */
+const BEAT_W=.085,BEAT_K=['cross','step','leg','dash','sig'];
+function beatErr(p){const d=ball.dr;if(!d||d.td==null||ball.drOwner!==p.i||ball.mode!=='held'||ball.holder!==p.i)return 9;
+  return Math.min(Math.abs(d.t-d.td),d.td+d.tu-d.t+d.td);}
+function beatHum(p){return VS()?p.i<2:tm(p.i)===0;}
+function useSkill(p,k,dx,dz){const r=useSkill0(p,k,dx,dz);p.beatOn=false;return r;}
+function useSkill0(p,k,dx,dz){
   if(G.net==='guest'){if(G.state==='playing')sendR({t:'act',e:'S',k:k});return false;}
   if(!skillOK(p,k))return false;
   const o=nearFoe(p);
@@ -1547,27 +1562,34 @@ function useSkill(p,k,dx,dz){
   const has=DM.hypot(dx,dz)>.3;
   p.cd[k]=cdOf(p,k);
   const combo=detectCombo(p,k);
+  let beat=false;
+  if(BEAT_K.includes(k)&&p.hasBall&&beatHum(p)){
+    beat=beatErr(p)<=BEAT_W;
+    if(beat){p.beatN++;if(p.i===0)pracHit('beat');p.cd[k]*=.7;if(!G.silent)G.beatFx={n:p.beatN,i:p.i,t:0};SFX.tick();hlBeat(p);}
+    else p.beatN=0;
+  }
+  const bsp=beat&&p.beatN>=3?1.12:1;p.beatOn=beat;
   if(k==='dash'){
     if(!has){dx=DM.sin(p.ang);dz=DM.cos(p.ang);}
-    burst(p,dx,dz,9.5,.28);SFX.whiff();
+    burst(p,dx,dz,9.5*(beat?1.1:1)*bsp,.28);SFX.whiff();
   }else if(k==='cross'){
     if(!has){dx=p.x>0?-1:1;dz=-.3;}
-    const brk=evalBreak(p,o,dx,dz,'cross',combo==='double');
-    burst(p,dx,dz,9,.25);SFX.steal();
+    const brk=evalBreak(p,o,dx,dz,'cross',combo==='double'||beat);
+    burst(p,dx,dz,9*bsp,.25);SFX.steal();
     if(brk)doBreak(p,o,combo);
-    else if(dist(o,p)<2.8&&o.jumpT<=0){o.stunT=.6;toast(HU(p)?'크로스오버!':'크로스오버 당했다!',HU(p)?'good':'bad');}
+    else if(dist(o,p)<2.8+(beat?.4:0)&&o.jumpT<=0){o.stunT=beat?.95:.6;toast(HU(p)?'크로스오버!':'크로스오버 당했다!',HU(p)?'good':'bad');}
     else if(HU(p))toast('크로스오버','warn');
   }else if(k==='step'){
-    const brk=evalBreak(p,o,p.x-HX,p.z-HZ,'step',combo==='legstep');
-    burst(p,p.x-HX,p.z-HZ,8,.22);p.openT=1.0;SFX.whiff();
+    const brk=evalBreak(p,o,p.x-HX,p.z-HZ,'step',combo==='legstep'||beat);
+    burst(p,p.x-HX,p.z-HZ,8*bsp,.22);p.openT=1.0;SFX.whiff();
     if(brk)doBreak(p,o,combo);
     if(HU(p))toast('스텝백! 지금 슛','good');
   }else if(k==='leg'){
     if(!has){dx=p.x>0?-1:1;dz=-.2;}
-    const brk=evalBreak(p,o,dx,dz,'cross',combo==='double');
-    burst(p,dx,dz,7.8,.32);p.legT=.4;p.protT=Math.max(p.protT,.5);SFX.whiff();
+    const brk=evalBreak(p,o,dx,dz,'cross',combo==='double'||beat);
+    burst(p,dx,dz,7.8*bsp,.32);p.legT=.4;p.protT=Math.max(p.protT,.5);SFX.whiff();
     if(brk)doBreak(p,o,combo);
-    else if(dist(o,p)<2.6&&o.jumpT<=0){o.stunT=.5;toast(HU(p)?'레그스루!':'레그스루 당했다!',HU(p)?'good':'bad');}
+    else if(dist(o,p)<2.6+(beat?.4:0)&&o.jumpT<=0){o.stunT=beat?.85:.5;toast(HU(p)?'레그스루!':'레그스루 당했다!',HU(p)?'good':'bad');}
     else if(HU(p))toast('레그스루','warn');
   }else if(k==='fade'){
     p.fadeT=3;
@@ -1582,7 +1604,7 @@ function useSkill(p,k,dx,dz){
     else if(id==='vex'){if(dist(p,o)>3.2){p.cd.sig=3;if(HU(p))toast('너무 멀다','warn');return false;}o.invT=1.3;SFX.buzz();toast(HU(p)?'카오스! 상대 조작 반전':'조작이 반전됐다!',HU(p)?'good':'bad');}
     else if(id==='orion'){
       if(!has){dx=p.hasBall?HX-p.x:o.x-p.x;dz=p.hasBall?HZ-p.z:o.z-p.z;}
-      const brk=evalBreak(p,o,dx,dz,'cross');
+      const brk=evalBreak(p,o,dx,dz,'cross',beat);
       burst(p,dx,dz,16,.2);p.protT=Math.max(p.protT,.6);SFX.steal();
       if(brk)doBreak(p,o,'');else if(HU(p))toast('블링크','warn');
     }
@@ -1590,7 +1612,7 @@ function useSkill(p,k,dx,dz){
       if(false){}
       let px=-(o.z-p.z),pz=(o.x-p.x);
       if(px*(HX-p.x)+pz*(HZ-p.z)<0){px=-px;pz=-pz;}
-      const brk=evalBreak(p,o,px,pz,'spin');
+      const brk=evalBreak(p,o,px,pz,'spin',beat);
       burst(p,px,pz,9.5,.3);p.protT=1.0;SFX.steal();
       if(brk)doBreak(p,o);
       else{if(dist(o,p)<2.6&&o.jumpT<=0)o.stunT=.5;toast(HU(p)?'고스트 스핀':'AI 고스트 스핀','warn');}
@@ -1611,7 +1633,7 @@ function useSkill(p,k,dx,dz){
 function evalBreak(p,o,bx,bz,kind,relax){
   if(G.possT<1.6||o.immT>0||o.freezeT>0||o.jumpT>0||o.landT>0)return false;
   const d=dist(p,o);
-  const near=kind==='spin'?2.5:(p.ch.id==='mirage'?2.4:2.1);
+  const near=(kind==='spin'?2.5:(p.ch.id==='mirage'?2.4:2.1))+(p.beatOn?.35:0);
   if(d<.7||d>near)return false;
   const bl=DM.hypot(bx,bz)||1,ux=bx/bl,uz=bz/bl;
   const ov=DM.hypot(o.vx,o.vz);
@@ -2024,7 +2046,7 @@ window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;hin('relea
    경기 중엔 명장면 단계 번호만 기록(REC.hl). 경기 뒤 같은 시드·입력으로 처음부터 재계산하면서
    명장면 앞까지는 소리 없이 빨리감기, 장면 구간만 화면에 재생(장면 순간은 슬로모션) */
 let HLREC=null,HL=null;
-const HLW={combo:[6,'COMBO BREAK'],ankle:[5,'ANKLE BREAK'],alley:[6,'ALLEY-OOP'],wdunk:[5,'POSTER DUNK'],dunk:[3,'DUNK'],dblock:[5,'DUNK BLOCK'],block:[3,'BLOCK'],pthree:[4,'PERFECT 3'],three:[2,'3점슛'],perfect:[2,'PERFECT 슛'],win:[7,'GAME WINNER']};
+const HLW={combo:[6,'COMBO BREAK'],ankle:[5,'ANKLE BREAK'],alley:[6,'ALLEY-OOP'],wdunk:[5,'POSTER DUNK'],dunk:[3,'DUNK'],dblock:[5,'DUNK BLOCK'],block:[3,'BLOCK'],pthree:[4,'PERFECT 3'],three:[2,'3점슛'],perfect:[2,'PERFECT 슛'],win:[7,'GAME WINNER'],beat:[3,'RHYTHM ×4']};
 function hlMark(type,p){if(REC&&!G.rp&&REC.hl&&p)REC.hl.push([G.stepN,type,tm(p.i)]);}
 function hlPick(rec){
   // 점수 높은 순(내 팀 가산) 최대 5개 → 시간순, 겹치면 합침
@@ -2034,6 +2056,7 @@ function hlPick(rec){
   pick.sort((a,b)=>a.s-b.s);
   return pick.map(m=>({a:Math.max(0,m.s-150),m:m.s,b:m.t==='win'?Math.min((rec.end||m.s)+150,m.s+150):m.s+100,name:HLW[m.t][1]}));
 }
+function hlBeat(p){if(p.beatN===4)hlMark('beat',p);}
 function hlCan(){return !!(HLREC&&HLREC.hl&&HLREC.hl.length&&G.net!=='guest');}
 function hlStart(){
   if(!hlCan())return;const rec=HLREC,segs=hlPick(rec);if(!segs.length)return;
@@ -3047,6 +3070,18 @@ const skEls={};
 })();
 let skME=-1,skCh='';
 let lastSc=-1;
+let beatShow=null;
+function updBeat(dt){
+  const el=$('beat');if(!el)return;const p=P[ME];
+  const on=!HL&&G.mode!=='2p'&&p.hasBall&&ball.mode==='held'&&ball.holder===p.i&&!p.shootPhase&&ball.dr&&ball.drOwner===p.i&&ball.dr.td!=null;
+  if(on!==beatShow){beatShow=on;el.style.display=on?'block':'none';}
+  const sp=el.querySelector('span');
+  if(G.beatFx){const f=G.beatFx;f.t+=dt;if(f.i===ME||VS()){if(f.t<dt*1.5){sp.textContent='ON BEAT'+(f.n>1?' ×'+f.n:'');sp.className='show';}if(f.t>.5){sp.className='';G.beatFx=null;}}else G.beatFx=null;}
+  if(!on)return;
+  const d=ball.dr,tn=d.t<d.td?d.td-d.t:d.td+d.tu-d.t+d.td;
+  el.querySelector('b').style.transform='scale('+(1+Math.min(tn,.6)*2.2).toFixed(3)+')';
+  el.classList.toggle('on',beatErr(p)<=BEAT_W);
+}
 function updShotClock(){const v=Math.ceil(G.sc),el=$('shotc');if(!el)return;el.style.display=G.mode==='practice'?'none':'';if(v!==lastSc){lastSc=v;el.textContent=v;el.className=v<=4&&G.state==='playing'?'low':'';}}
 function updSkills(){
   const h=P[ME];if(skME!==ME||skCh!==h.ch.id){skME=ME;skCh=h.ch.id;applyChars();}
@@ -3083,7 +3118,7 @@ function loop(now){
     else if(P[ME].hasBall)setTip(G.n4?'Space 슛 · E 패스(골밑 팀원 = 앨리웁) · R 스크린 요청':'Space 꾹 → 게이지 초록 구간에서 떼기 · K 페이크');
     else if(G.off!==tm(ME))setTip(G.n4?'Space 블록 · K 스틸 · E 수비 선수 전환':'Space = 블록 점프 (슛 타이밍에) · K = 스틸');
     else setTip('');
-    updButtons();updSkills();updOpp();updShotClock();
+    updButtons();updSkills();updOpp();updShotClock();updBeat(dt);
     if(G.mode==='practice'&&!G._pd){G._pd=1;pracDraw();}
   }else setTip('');
   if(G.net==='host')netHostTick(dt);
@@ -3091,7 +3126,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__g={R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__g={beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
