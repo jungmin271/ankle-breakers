@@ -126,6 +126,12 @@ body.tch #touch.n4 #btnP{right:238px;bottom:58px}body.tch #touch.n4 #btnS{right:
 .cinfo{margin-top:8px;font-size:12px;line-height:1.6;color:#c6d0e4;background:#10151f;border-radius:10px;padding:8px 10px}
 .hint{font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0;margin-left:8px}
 .sk.sigb{border-color:#fde68a;color:#fde68a}
+.cmate{margin:8px 0;padding:8px 10px;background:#10151f;border-radius:10px;font-size:13px}.cmate .cpick{margin-top:6px}.cst{margin:6px 0;font-size:13px}.cst summary{cursor:pointer;font-weight:700;padding:4px 0}.cst td,.cst th{text-align:center;font-size:12px}
+#stamp{position:fixed;top:22%;left:50%;transform:translate(-50%,-50%);font-size:min(9vw,60px);font-weight:900;font-style:italic;letter-spacing:2px;white-space:nowrap;opacity:0;pointer-events:none;z-index:4;color:#fff;-webkit-text-stroke:2px #0b0f17;text-shadow:0 4px 0 #ff7a1a,0 10px 24px rgba(0,0,0,.55)}
+#stamp.blk{text-shadow:0 4px 0 #38bdf8,0 10px 24px rgba(0,0,0,.55)}
+#stamp.ai{color:#ffd0d0}
+#stamp.on{animation:stp 1.1s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stp{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(-8deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(-4deg)}24%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1.05) rotate(-4deg)}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
 #flash.go{animation:fl .4s ease-out}
 @keyframes fl{0%{opacity:.55}100%{opacity:0}}
@@ -256,7 +262,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="flash"></div>
+<div id="stamp"></div><div id="flash"></div>
 <div id="combo"></div>
 
 <div id="hud">
@@ -290,7 +296,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v1.3</span>
+      <span class="ver">Holiday v1.4</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -426,7 +432,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 </div>
 <div id="hlBar" style="display:none"><span id="hlTag">HIGHLIGHT</span><b id="hlName"></b><span id="hlRec"></span><button id="hlSkip">다음 ▶</button><button id="hlClose">✕</button></div>
 <div class="ov hidden" id="keyOv"><div class="card car" id="keyCard" style="max-height:92vh;overflow:auto"></div></div>
-<div class="ov hidden" id="career"><div class="card car" id="carCard"></div></div>
+<div class="ov hidden" id="career"><div class="card car" id="carCard" style="max-height:94vh;overflow:auto"></div></div>
 <div class="ov hidden" id="over">
   <div class="card" style="text-align:center">
     <h1 id="overT">승리!</h1>
@@ -524,7 +530,7 @@ const CHARS={
     sig:{name:'히트 업',cd:26,star:5,desc:'8초간 슛 퍼펙트 구간이 2배로 넓어지고 수비 방해가 절반이 된다.'}},
   rock:{id:'rock',name:'락',en:'ROCK',role:'인사이드 센터',desc:'골밑의 벽. 느리지만 막고 찍는다.',
     spd:0.95,shot:0.01,three:-0.05,blk:1.3,stl:0,def:1.25,dunk:.07,hnd:1.2,scale:[1.12,1.08],band:0xa855f7,bars:[2,2,5,1],
-    sig:{name:'철벽 오라',cd:23,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
+    sig:{name:'철벽 오라',cd:20,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
   mirage:{id:'mirage',name:'미라지',en:'MIRAGE',role:'테크니션 핸들러',desc:'신기루 같은 핸들링. 스틸에 강하고 제치기에 능하다.',
     spd:1.04,shot:0,three:0,blk:.8,stl:0.03,def:.9,dunk:0,hnd:1.0,scale:[.94,.94],band:0xf472b6,bars:[4,3,3,5],
     sig:{name:'고스트 스핀',cd:13,star:2,desc:'스핀무브로 순간 돌파, 1초간 공 보호(스틸 불가). 완벽하면 상대가 멈춘다.'}}
@@ -549,7 +555,7 @@ Object.assign(CHARS,{
     sig:{name:'스카이 워크',cd:20,star:4,desc:'4초간 블록 확률 +35%·블록 타이밍 여유↑, 덩크 성공률 +12%.'}},
   pulse:{id:'pulse',name:'펄스',en:'PULSE',role:'리듬 가드',desc:'공 튀는 소리가 곧 박자. 드리블로 수비를 춤추게 한다.',
     spd:1.05,shot:.01,three:0,blk:.82,stl:.01,def:.92,dunk:-.03,hnd:.82,scale:[.93,.96],band:0xc084fc,bars:[4,3,2,5],lv:2,
-    sig:{name:'비트 드롭',cd:20,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
+    sig:{name:'비트 드롭',cd:18,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
   iron:{id:'iron',name:'아이언',en:'IRON',role:'락다운 수비수',desc:'한 번 붙으면 놓치지 않는 수비 장인.',
     spd:1.0,shot:-.02,three:-.03,blk:1.05,stl:.02,def:1.3,dunk:-.02,hnd:1.15,scale:[1.06,1.04],band:0x94a3b8,bars:[3,2,5,2],lv:4,
     sig:{name:'락다운',cd:20,star:4,desc:'3.5초간 붙은 상대(2.5m) 슛 방해 대폭↑, 발목 꺾기 면역, 수비 이동속도 +12%.'}},
@@ -1181,6 +1187,31 @@ ring.rotation.x=-Math.PI/2;ring.position.y=.04;scene.add(ring);
 const fxRing=new THREE.Mesh(new THREE.RingGeometry(.3,.45,28),new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));
 fxRing.rotation.x=-Math.PI/2;fxRing.position.y=.06;fxRing.visible=false;scene.add(fxRing);
 const fx={on:false,t:0,x:0,z:0};
+// 덩크·블록 연출(화면만, 경기 계산 영향 없음): 화면 흔들림·림 출렁임·파편·큰 글자
+const CINE={sh:0,rimT:9,rimA:0,parts:[]};
+{const g=new THREE.BoxGeometry(.06,.06,.06);for(let i=0;i<36;i++){const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));m.visible=false;scene.add(m);CINE.parts.push({m,t:9,vx:0,vy:0,vz:0});}}
+function cine(kind,x,y,z,team,big,txt,remote){
+  if(G.silent&&!remote)return;
+  if(G.net==='host'&&!remote)outQ.push({k:'cine',kind,x,y,z,team,big,txt});
+  const mine=G.mode==='2p'||team===tm(ME);
+  const dunk=kind==='dunk';
+  CINE.sh=Math.max(CINE.sh,dunk?(big?.55:.38):(big?.45:.3));
+  if(dunk){CINE.rimT=0;CINE.rimA=big?1:.7;}
+  const col=dunk?[0xff7a1a,0xfde047,0xffffff]:[0x38bdf8,0xe0f2fe,0xffffff];let n=dunk?(big?30:20):(big?26:16);
+  for(const q of CINE.parts){if(n<=0)break;if(q.t<.7)continue;n--;q.t=0;q.m.visible=true;q.m.position.set(x,y,z);
+    const a=Math.random()*Math.PI*2,sp=2+Math.random()*(big?5:3.5);q.vx=Math.cos(a)*sp;q.vz=Math.sin(a)*sp;q.vy=(dunk?-1:1)*Math.random()*3+2;
+    q.m.material.color.setHex(col[(Math.random()*3)|0]);q.m.scale.setScalar(.7+Math.random()*1.2);}
+  const st=$('stamp');if(st){st.textContent=txt;st.className=(dunk?'':'blk ')+(mine?'':'ai');void st.offsetWidth;st.className+=' on';}
+  if(big&&!G.slowT)G.slowT=.35;
+}
+function cineTick(dt){
+  CINE.sh=Math.max(0,CINE.sh-dt*1.6);
+  if(CINE.rimT<1.2){CINE.rimT+=dt;const k=Math.exp(-CINE.rimT*5)*CINE.rimA;rim.position.y=HY-.07*k*Math.abs(Math.cos(CINE.rimT*28));rim.rotation.x=Math.PI/2+.12*k*Math.sin(CINE.rimT*28);}
+  else if(CINE.rimA){CINE.rimA=0;rim.position.y=HY;rim.rotation.x=Math.PI/2;}
+  for(const q of CINE.parts){if(q.t>=.7){if(q.m.visible)q.m.visible=false;continue;}q.t+=dt;q.vy-=12*dt;
+    q.m.position.x+=q.vx*dt;q.m.position.y=Math.max(.03,q.m.position.y+q.vy*dt);q.m.position.z+=q.vz*dt;q.m.rotation.x+=dt*9;q.m.rotation.y+=dt*7;q.m.material.opacity=1-q.t/.7;}
+}
+
 const tv1=new THREE.Vector3(),tv2=new THREE.Vector3(),tv3=new THREE.Vector3(),zoomOff=new THREE.Vector3(0,4.2,6.5);
 
 // 공
@@ -1327,6 +1358,13 @@ function foeHolder(p){if(ball.mode==='held'){const h=P[ball.holder];if(h&&tm(h.i
 function shotFoe(p){if(!G.n4)return P[1-p.i];let b=null,bd=1e9;for(const q of P){if(tm(q.i)===tm(p.i))continue;const d=dist(p,q)-(q.jumpT>0?1.2:0);if(d<bd){bd=d;b=q;}}return b;}
 function setChar(p,id){const c=CHARS[id]||CHARS.jet;p.ch=c;p.spd=c.spd;p.g.scale.set(c.scale[0],c.scale[1],c.scale[0]);applyLook(p,c.id);}
 (function(){const sv=store.get('char','jet');setChar(P[0],CHARS[sv]?sv:'jet');setChar(P[1],'ray');setChar(PA[2],'rock');setChar(PA[3],'blade');setTeamMode(false);})();
+// AI 캐릭터별 성격(jp 블록 점프 성향): dr 돌파 확률 · p3 3점 시도 확률 · r 미드레인지 거리 · sk 기술 사용 · fk 페이크 · st 스틸 · gap 수비 간격(작을수록 붙음)
+const AIP_D={dr:.5,p3:.15,r:[4.6,6.4],sk:1,fk:1,st:1,gap:1,jp:1};
+const AIP={jet:{dr:.65,p3:.15,r:[4.8,6.2],sk:1.2},ray:{dr:.35,p3:.3,r:[5.2,6.4],fk:.8},rock:{dr:.45,p3:.05,r:[4.6,6.4],jp:1.5},
+  mirage:{dr:.55,p3:.15,sk:1.5,fk:1.3},blade:{dr:.5,p3:.12,st:1.1},titan:{dr:.6,p3:.03,r:[4.5,6.2],jp:1.35},
+  orion:{dr:.4,p3:.3,r:[5,6.4]},vex:{dr:.5,p3:.15,fk:1.5},nova:{dr:.5,p3:.12,r:[4.6,6.4],jp:1.8},pulse:{dr:.55,p3:.15,sk:1.7,fk:1.2},
+  iron:{dr:.45,p3:.1,st:1.1,gap:.85},ember:{dr:.35,p3:.3,r:[5.2,6.4],fk:1.2}};
+const aip=p=>Object.assign({},AIP_D,AIP[p.ch.id]||{});
 const AI0=()=>({plan:'drive',t:0,side:1,sideT:0,faked:false,sx:0,sz:0,tgt:SWEET,jd:false,jAt:1,jWill:false,jdone:false,bitDec:false});
 const AIS=[0,1,2,3].map(AI0);
 let ai=AIS[1];
@@ -1482,7 +1520,7 @@ function launchShot(p){
   if(blocked){
     ball.mode='loose';ball.x=p.x;ball.y=2.7;ball.z=p.z;
     ball.vx=(p.x-o.x)*3+rand(-1,1);ball.vz=(p.z-o.z)*3+rand(0,2);ball.vy=2;ball.pickCd=.3;
-    bx(tm(o.i)).blk++;if(HU(o))vib(35);hlMark('block',o);
+    bx(tm(o.i)).blk++;if(HU(o))vib(35);hlMark('block',o);cine('blk',ball.x,ball.y,ball.z,tm(o.i),false,'BLOCK!');
     toast(HU(o)?'블록!':'블록당했다!',HU(o)?'good':'bad');SFX.block();
     return;
   }
@@ -1798,7 +1836,7 @@ function resolveDunk(p){
   if(p.slamT<=0&&o.jumpT>0&&od<1.9&&R()<clamp((.6*o.ch.blk*(o.airT>0?1.35:1)+(o.wallT>0?.15:0))*(p.wm?.4:1),0,.9)){
     ball.mode='loose';ball.x=p.x;ball.y=3;ball.z=p.z;
     ball.vx=rand(-2,2);ball.vz=rand(1,3);ball.vy=2;ball.pickCd=.3;
-    bx(tm(o.i)).blk++;bx(tm(p.i)).fga++;if(HU(o))vib(35);hlMark('dblock',o);
+    bx(tm(o.i)).blk++;bx(tm(p.i)).fga++;if(HU(o))vib(35);hlMark('dblock',o);cine('blk',p.x,3,p.z,tm(o.i),true,'REJECTED!');
     toast(HU(o)?'덩크 블록!':'덩크 막혔다!',HU(o)?'good':'bad');SFX.block();
     return;
   }
@@ -1807,7 +1845,7 @@ function resolveDunk(p){
   ball.mode='loose';ball.x=HX;ball.y=3.1;ball.z=HZ;
   if(make){
     ball.vx=0;ball.vz=0;ball.vy=-4;ball.pickCd=9;netPulse=.5;SFX.rim(1);SFX.swish(.05);
-    bx(tm(p.i)).dk++;if(p.i===0)pracHit('dunk');hlMark(wasAlley?'alley':(p.wm?'wdunk':'dunk'),p);scorePoint(p.i,2);
+    bx(tm(p.i)).dk++;if(p.i===0)pracHit('dunk');hlMark(wasAlley?'alley':(p.wm?'wdunk':'dunk'),p);{const bg=wasAlley||!!p.wm||p.slamT>0;cine('dunk',HX,HY,HZ,tm(p.i),bg,wasAlley?'ALLEY-OOP!':p.wm===1?'WINDMILL!':p.wm===2?'360!':p.slamT>0?'POWER SLAM!':'SLAM!');}scorePoint(p.i,2);
     toast((HU(p)?'':'AI ')+(p.alleyDunk?(p.wm===1?'ALLEY-OOP WINDMILL!':p.wm===2?'ALLEY-OOP 360!':'ALLEY-OOP!'):(p.wm===1?'WINDMILL DUNK!':p.wm===2?'360 DUNK!':(p.slamT>0?'POWER SLAM!':'DUNK!')))+' +2',HU(p)?'good':'bad');
   }else{
     ball.vx=rand(-2,2);ball.vz=rand(1.5,3.5);ball.vy=rand(3,4.5);ball.pickCd=.3;SFX.rim();
@@ -1901,60 +1939,114 @@ function sgOpen(id,tok){return new Promise((res,rej)=>{
       else if(m.type==='ID-TAKEN'||m.type==='ERROR')fail(new Error(m.type));return;}
     if(SG.on)try{SG.on(m);}catch(err){}};
   ws.onerror=()=>fail(new Error('ws'));
-  ws.onclose=()=>{if(!done)fail(new Error('ws'));else if(SG.ws===ws){SG.ws=null;nlog('서버 연결 끊김');}};
+  ws.onclose=e=>{if(!done)fail(new Error('ws'));else if(SG.ws===ws){SG.ws=null;nlog('서버 연결 끊김 ('+(e&&e.code)+(e&&e.reason?' '+String(e.reason).slice(0,30):'')+')');}};
 });}
 function sgSend(dst,type,payload){try{if(SG.ws&&SG.ws.readyState===1){SG.ws.send(JSON.stringify({type:type,dst:dst,payload:payload}));return true;}}catch(e){}return false;}
-let hostWD=0;
-function sgStop(){clearInterval(hostWD);sgClose();}
+/* 예비 짝짓기: 공개 MQTT 브로커(웹소켓). PeerJS 서버가 끊거나 방을 못 찾을 때를 대비해 같이 사용.
+   방장은 ankleb1/<코드>/h 구독, 참가자는 ankleb1/<코드>/g/<gid> 구독. 짝짓기 정보만 오가고 게임은 기존 직접 연결 */
+const MQ_URLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+let MQB=null;
+let mqE0=null,mqD0=null;const mqE={encode:t=>(mqE0=mqE0||new TextEncoder()).encode(t)},mqD={decode:b=>(mqD0=mqD0||new TextDecoder()).decode(b)};
+function mqLen(n){const a=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;a.push(b);}while(n>0);return a;}
+function mqStr(t){const b=mqE.encode(t);return [b.length>>8,b.length&255].concat(Array.from(b));}
+function mqPkt(h,body){return new Uint8Array([h].concat(mqLen(body.length),body));}
+function mqConn(url,sub,onMsg){return new Promise((res,rej)=>{
+  let ws;try{ws=new WebSocket(url,'mqtt');}catch(e){return rej(e);}
+  ws.binaryType='arraybuffer';let buf=new Uint8Array(0),ok=false,ping=0;const host=url.split('/')[2];
+  const to=setTimeout(()=>{if(!ok){try{ws.close();}catch(e){}rej(new Error('timeout'));}},8000);
+  const c={url,ws,host,pub(topic,obj){try{if(ws.readyState===1){ws.send(mqPkt(0x30,mqStr(topic).concat(Array.from(mqE.encode(JSON.stringify(obj))))));return true;}}catch(e){}return false;},
+    close(){clearInterval(ping);clearTimeout(to);try{ws.onclose=null;ws.close();}catch(e){}}};
+  ws.onopen=()=>ws.send(mqPkt(0x10,mqStr('MQTT').concat([4,2,0,60],mqStr('ab'+Math.random().toString(36).slice(2,12)))));
+  ws.onmessage=e=>{const d=new Uint8Array(e.data),nb=new Uint8Array(buf.length+d.length);nb.set(buf);nb.set(d,buf.length);buf=nb;
+    for(;;){if(buf.length<2)break;let i=1,len=0,m=1,bt;do{if(i>=buf.length)return;bt=buf[i++];len+=(bt&127)*m;m*=128;}while(bt&128);
+      if(buf.length<i+len)break;const h=buf[0],body=buf.slice(i,i+len);buf=buf.slice(i+len);const t=h>>4;
+      if(t===2){if(body[1]!==0){rej(new Error('connack '+body[1]));return;}ws.send(mqPkt(0x82,[0,1].concat(mqStr(sub),[0])));}
+      else if(t===9){if(!ok){ok=true;clearTimeout(to);ping=setInterval(()=>{try{ws.send(new Uint8Array([0xC0,0]));}catch(err){}},25000);res(c);}}
+      else if(t===3){const tl=(body[0]<<8)|body[1],qos=(h>>1)&3,st=2+tl+(qos?2:0);try{onMsg(JSON.parse(mqD.decode(body.slice(st))),c);}catch(err){}}}};
+  ws.onerror=()=>{if(!ok){clearTimeout(to);rej(new Error('ws'));}};
+  ws.onclose=()=>{clearInterval(ping);if(!ok){clearTimeout(to);rej(new Error('closed'));}else{c.dead=true;nlog('예비 서버 끊김 ('+host+')');}};
+});}
+// 여러 브로커에 동시에 붙고, 하나라도 되면 사용. 같은 메시지는 i로 중복 제거
+function mqBus(sub,onMsg){const seen=new Set(),bus={cs:[],pub(topic,obj){obj.i=obj.i||Math.random().toString(36).slice(2,10);let n=0;for(const c of bus.cs)if(!c.dead&&c.pub(topic,obj))n++;return n;},
+    close(){for(const c of bus.cs)c.close();bus.cs=[];},live(){return bus.cs.some(c=>!c.dead);}};
+  const h=(m,c)=>{if(!m||seen.has(m.i))return;seen.add(m.i);onMsg(m,c);};
+  return Promise.allSettled(MQ_URLS.map(u=>mqConn(u,sub,h).then(c=>{bus.cs.push(c);nlog('예비 서버 OK ('+c.host+')');return c;},e=>{nlog('예비 서버 실패 ('+u.split('/')[2]+')');throw e;})))
+    .then(()=>{if(!bus.cs.length)throw new Error('mq');return bus;});}
+let hostWD=0,JOIN=null;
+function sgStop(){clearInterval(hostWD);sgClose();if(MQB){MQB.close();MQB=null;}if(JOIN){JOIN.cancel();JOIN=null;}}
 async function pjHost(status){
-  clearInterval(hostWD);
-  let code='';
-  for(let t=0;t<6&&!code;t++){const c=String(1000+Math.floor(Math.random()*9000));
-    try{await sgOpen(SG_PRE+c);code=c;}catch(e){if(e.message!=='ID-TAKEN')throw e;}}
-  if(!code)throw new Error('ID-TAKEN');
-  const id=SG_PRE+code,tok=SG.tok;let peer='',sdp=null,building=false;
-  const onMsg=async m=>{const p=m.payload||{};
-    if(m.type==='OFFER'&&p.k==='join'){
-      if(m.src===peer){if(sdp)sgSend(peer,'OFFER',{k:'sdp',c:sdp});return;}   // 같은 친구가 다시 보냄 → 이미 만든 정보 다시 전달
-      if(net.open){sgSend(m.src,'OFFER',{k:'busy'});return;}
-      peer=m.src;sdp=null;building=true;status('친구가 들어왔어요 · 연결 중…');nlog('친구 신호 받음');
-      try{const c=await netHostStart();if(peer!==m.src)return;sdp=c;nlog('연결 정보 보냄 ('+candInfo(net.pc)+')');sgSend(peer,'OFFER',{k:'sdp',c:c});}
-      catch(e){peer='';status('연결 실패 · 친구가 다시 참가해 주세요');}
-      building=false;
-    }else if(m.type==='ANSWER'&&p.k==='sdp'&&m.src===peer&&!building){
-      if(net.pc&&net.pc.signalingState==='stable')return;   // 중복 응답 무시
-      nlog('친구 응답 받음');try{await netHostAccept(p.c);}catch(e){nlog('응답 처리 실패');status('연결 실패 · 친구가 다시 참가해 주세요');}}
-  };
-  SG.on=onMsg;
+  sgStop();
+  let code='',pjOk=false;
+  try{for(let t=0;t<6&&!code;t++){const c=String(1000+Math.floor(Math.random()*9000));
+    try{await sgOpen(SG_PRE+c);code=c;pjOk=true;}catch(e){if(e.message!=='ID-TAKEN')throw e;}}}catch(e){nlog('PeerJS 서버 안 됨 → 예비 서버만 사용');}
+  if(!code)code=String(1000+Math.floor(Math.random()*9000));
+  const id=SG_PRE+code,tok=SG.tok;const hj={peer:'',sdp:null,building:false,acc:false};
+  // 친구 참가 처리(어느 서버로 오든 같은 친구면 gid가 같음)
+  const onJoin=async(g,reply)=>{
+    if(g===hj.peer){if(hj.sdp)reply('OFFER',{k:'sdp',c:hj.sdp});return;}
+    if(net.open){reply('OFFER',{k:'busy'});return;}
+    hj.peer=g;hj.sdp=null;hj.acc=false;hj.building=true;status('친구가 들어왔어요 · 연결 중…');nlog('친구 신호 받음');
+    try{const c=await netHostStart();if(hj.peer!==g)return;hj.sdp=c;nlog('연결 정보 보냄 ('+candInfo(net.pc)+')');reply('OFFER',{k:'sdp',c:c});}
+    catch(e){hj.peer='';status('연결 실패 · 친구가 다시 참가해 주세요');}
+    hj.building=false;};
+  const onAns=async(g,c)=>{if(g!==hj.peer||hj.building||hj.acc)return;if(net.pc&&net.pc.signalingState==='stable')return;
+    hj.acc=true;nlog('친구 응답 받음');try{await netHostAccept(c);}catch(e){hj.acc=false;nlog('응답 처리 실패');status('연결 실패 · 친구가 다시 참가해 주세요');}};
+  const gOf=src=>String(src||'').replace(SG_PRE+'g','');
+  const onMsg=m=>{const p=m.payload||{};
+    if(m.type==='OFFER'&&p.k==='join')onJoin(gOf(m.src),(t,pl)=>sgSend(m.src,t,pl));
+    else if(m.type==='ANSWER'&&p.k==='sdp')onAns(gOf(m.src),p.c);
+    else if(m.type==='ERROR'||m.type==='LEAVE')nlog('서버 알림: '+m.type+' '+String(p.msg||'').slice(0,40));};
+  if(pjOk)SG.on=onMsg;
+  const onMq=m=>{if(!m.g)return;const gt='ankleb1/'+code+'/g/'+m.g;
+    if(m.t==='OFFER'&&m.p&&m.p.k==='join')onJoin(m.g,(t,pl)=>MQB&&MQB.pub(gt,{t:t,p:pl}));
+    else if(m.t==='ANSWER'&&m.p&&m.p.k==='sdp')onAns(m.g,m.p.c);};
+  try{MQB=await mqBus('ankleb1/'+code+'/h',onMq);}catch(e){MQB=null;}
+  if(!pjOk&&!MQB)throw new Error('서버 연결 실패');
   // 방장이 카톡 등으로 나갔다 오면 서버 연결이 끊겨 있을 수 있음 → 2초마다 확인해 같은 방 번호로 다시 붙음
   let reconn=false;
   hostWD=setInterval(async()=>{
-    if(net.open||SG.id!==id&&SG.ws){clearInterval(hostWD);return;}
-    if(reconn||(SG.ws&&SG.ws.readyState<=1))return;
+    if(net.open){clearInterval(hostWD);return;}
+    if(reconn)return;
+    if(!MQB||!MQB.live()){reconn=true;nlog('예비 서버 다시 연결');const old=MQB;MQB=null;if(old)old.close();
+      try{MQB=await mqBus('ankleb1/'+code+'/h',onMq);}catch(e){}reconn=false;return;}
+    if(!pjOk||SG.id!==id&&SG.ws||(SG.ws&&SG.ws.readyState<=1))return;
     reconn=true;nlog('서버 다시 연결');
     try{await sgOpen(id,tok);SG.on=onMsg;}catch(e){}
     reconn=false;
   },2000);
   if(typeof document.addEventListener==='function'&&!pjHost.vis){pjHost.vis=1;
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')nlog('화면 돌아옴');});}
+  nlog('대기 중 · PeerJS '+(pjOk?'O':'X')+' · 예비 '+(MQB?MQB.cs.length+'곳':'X'));
   return code;
 }
-function pjJoin(code,status){return new Promise(async(res,rej)=>{
-  try{await sgOpen(SG_PRE+'g'+Math.random().toString(36).slice(2,10));}catch(e){return rej(new Error('서버 연결 실패'));}
-  const dst=SG_PRE+code,t0=Date.now();let fin=false,got=false,exp=0,heard=false;
-  const end=(err)=>{if(fin)return;fin=true;clearInterval(iv);if(err)nlog('실패: '+err.message);if(err){sgClose();rej(err);}else res();};
-  const send=()=>{if(sgSend(dst,'OFFER',{k:'join'}))nlog('방장('+code+')에게 신호 보냄');};
-  // 방장이 잠깐 다른 앱에 있어도 60초 동안 3초마다 다시 신호
-  const iv=setInterval(()=>{if(got)return;
-    if(Date.now()-t0>60000){end(new Error(heard?'방장이 응답하지 않아요':'방을 못 찾았어요 · 코드와 방장 화면을 확인하세요'));return;}
-    send();},3000);
-  SG.on=async m=>{const p=m.payload||{};
+function pjJoin(code,status){
+  if(JOIN){JOIN.cancel();JOIN=null;}   // 참가를 여러 번 눌러도 하나만 진행
+  return new Promise(async(res,rej)=>{
+  const gid=Math.random().toString(36).slice(2,10),myId=SG_PRE+'g'+gid,dst=SG_PRE+code,ht='ankleb1/'+code+'/h';
+  const t0=Date.now();let fin=false,got=false,exp=0,heard=false,pjOk=false,reop=false,iv=0,mq=null;
+  const me={cancel(){if(fin)return;fin=true;clearInterval(iv);sgClose();if(mq)mq.close();}};JOIN=me;
+  const end=(err)=>{if(fin)return;fin=true;clearInterval(iv);if(JOIN===me)JOIN=null;if(err)nlog('실패: '+err.message);sgClose();if(mq){const q=mq;if(err)q.close();else setTimeout(()=>q.close(),20000);}if(err)rej(err);else res();};
+  const onSdp=async(c,ans)=>{heard=true;if(got)return;got=true;status('연결 중…');nlog('방장 연결 정보 받음');
+    try{const a=await netJoin(c);nlog('응답 보냄 ('+candInfo(net.pc)+')');ans(a);end();}catch(e){end(new Error('연결 실패'));}};
+  const onPj=m=>{const p=m.payload||{};
     if(m.type==='EXPIRE'){exp++;status('⏳ 방장을 찾는 중… 방장은 게임 화면을 켜 두세요');
-      if(exp>=4&&!heard)end(new Error('방을 못 찾았어요 · 코드와 방장 화면을 확인하세요'));}
+      if(exp>=4&&!heard&&!(mq&&mq.live()))end(new Error('방을 못 찾았어요 · 코드와 방장 화면을 확인하세요'));}
     else if(m.type==='OFFER'&&m.src===dst&&p.k==='busy')end(new Error('이미 다른 사람이 들어간 방이에요'));
-    else if(m.type==='OFFER'&&m.src===dst&&p.k==='sdp'){heard=true;if(got)return;got=true;status('연결 중…');nlog('방장 연결 정보 받음');
-      try{const c=await netJoin(p.c);nlog('응답 보냄 ('+candInfo(net.pc)+')');sgSend(dst,'ANSWER',{k:'sdp',c:c});end();}catch(e){end(new Error('연결 실패'));}}
-  };
+    else if(m.type==='OFFER'&&m.src===dst&&p.k==='sdp')onSdp(p.c,a=>{sgSend(dst,'ANSWER',{k:'sdp',c:a});if(mq)mq.pub(ht,{t:'ANSWER',p:{k:'sdp',c:a},g:gid});});
+    else if(m.type==='ERROR'||m.type==='LEAVE')nlog('서버 알림: '+m.type+' '+String(p.msg||'').slice(0,40));};
+  const openPj=async()=>{if(reop||fin)return;reop=true;try{await sgOpen(myId);SG.on=onPj;pjOk=true;}catch(e){}reop=false;};
+  const send=()=>{let n=0;if(sgSend(dst,'OFFER',{k:'join'}))n++;if(mq&&mq.pub(ht,{t:'OFFER',p:{k:'join'},g:gid}))n++;
+    if(n)nlog('방장('+code+')에게 신호 보냄'+(mq?' ·'+(SG.ws?' PeerJS':'')+' 예비':''));else if(!SG.ws)openPj();};
+  await Promise.all([openPj(),mqBus('ankleb1/'+code+'/g/'+gid,m=>{
+      if(m.t==='OFFER'&&m.p&&m.p.k==='sdp')onSdp(m.p.c,a=>{if(mq)mq.pub(ht,{t:'ANSWER',p:{k:'sdp',c:a},g:gid});sgSend(dst,'ANSWER',{k:'sdp',c:a});});
+      else if(m.t==='OFFER'&&m.p&&m.p.k==='busy')end(new Error('이미 다른 사람이 들어간 방이에요'));})
+    .then(b=>{mq=b;if(fin)b.close();},()=>{})]);
+  if(fin)return;
+  if(!SG.ws&&!mq)return end(new Error('서버 연결 실패'));
+  // 방장이 잠깐 다른 앱에 있어도 60초 동안 3초마다 다시 신호(끊긴 서버는 다시 붙음)
+  iv=setInterval(()=>{if(got)return;
+    if(Date.now()-t0>60000){end(new Error(heard?'방장이 응답하지 않아요':'방을 못 찾았어요 · 코드와 방장 화면을 확인하세요'));return;}
+    if(!SG.ws)openPj();send();},3000);
   send();
 });}
 /* ---------- 온라인(Claude 룸 · 어디서나, 4자리 방 코드) ---------- */
@@ -2093,6 +2185,7 @@ function netEvents(q){
     else if(e.k==='c')comboShow(e.i,e.txt);
     else if(e.k==='m')Object.assign(MET[e.i],e.mt);
     else if(e.k==='fx')bigFx(e.x,e.z,e.slow,e.zoom);
+    else if(e.k==='cine')cine(e.kind,e.x,e.y,e.z,e.team,e.big,e.txt,true);
     else if(e.k==='3fx')threeFx(e.i,true);
     else if(e.k==='over'){
       if(e.box){G.box=e.box;renderBox(e.box);}setTimeout(()=>showXP(e.w),0);
@@ -2362,12 +2455,23 @@ function renderAch(){const el=$('achList');if(!el)return;const ks=Object.keys(AC
    → 상위 4팀 플레이오프(준결승·결승) → 시즌 종료(라이벌 성장, 다음 시즌). 경기마다 성장 포인트(SP). 저장 'career'.
    능력치는 applyBoost로 선수 ch 사본에 적용 → 테이프(REC.boost)에 저장돼 재생 일치 */
 const CAT=[['spd','스피드','이동 +0.6%/pt'],['shot','슈팅','슛 +0.4%/pt'],['three','3점','3점 +0.5%/pt'],['hnd','핸들','기술 쿨 -1.2%/pt'],['def','수비','방해·블록 +1.2%/pt'],['dunk','덩크','덩크 +0.6%/pt']];
+const CGOAL=[['dk2','덩크 2번',(b)=>b.dk>=2],['tp2','3점슛 2개',(b)=>b.tpm>=2],['ank1','발목 꺾기 1번',(b)=>b.ank>=1],['stl2','스틸 2번',(b)=>b.stl>=2],['blk2','블록 2번',(b)=>b.blk>=2],
+  ['d5','실점 5점 이하로 승리',(b,w,s)=>w&&s[1]<=5],['sty','스타일 A등급 이상',(b,w,s,sv)=>sv>=1400],['m4','4점 차 이상 승리',(b,w,s)=>w&&s[0]-s[1]>=4]];
+const CSTK=['pts','dk','tpm','ank','stl','blk'],CSTN={pts:'득점',dk:'덩크',tpm:'3점',ank:'발목 꺾기',stl:'스틸',blk:'블록'};
+function carGoal(){if(!CAR)return null;const r=carRng(300+CAR.week+(CAR.po?(CAR.po.stage==='final'?40:30):0));return CGOAL[Math.floor(r()*CGOAL.length)];}
+function carFix(){ // 옛 저장본 보정
+  if(!CAR)return;if(!CAR.st)CAR.st={g:0,best:{}};if(!CAR.ss)CAR.ss={g:0};for(const k of CSTK){CAR.st[k]=CAR.st[k]||0;CAR.ss[k]=CAR.ss[k]||0;CAR.st.best[k]=CAR.st.best[k]||0;}
+  if(CAR.rival==null)carPickRival(null);if(CAR.duo==null)CAR.duo=false;}
+function carPickRival(beatBy){CAR.rival=beatBy>0?beatBy:1+CAR.riv.reduce((bi,v,i,a)=>v.rt>a[bi].rt?i:bi,0);}
+function carMates(){const r=carRng(600),ids=CHAR_IDS.filter(i=>i!==CAR.base&&(CHARS[i].lv||0)<=Math.max(PROG.lv,3));
+  for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids.slice(0,3);}
+function carPartner(opp){const rv=CAR.riv[opp-1],ids=CHAR_IDS.filter(i=>i!==rv.id&&i!==CAR.base&&i!==CAR.mate);return ids[(opp*5+CAR.season*3)%ids.length];}
 const CTEAM=['썬더','블레이즈','타이드','바이퍼','코멧','록스','팬텀','레이븐','글래디','스톰','노마드'];
 function applyBoost(b){const team=G.n4?[PA[0],PA[2]]:[P[0]];
   for(const p of team){const c=Object.assign({},p.ch);
     c.spd*=1+(b.spd||0)*.006;c.shot+=(b.shot||0)*.004;c.three+=(b.three||0)*.005;c.hnd*=1-(b.hnd||0)*.012;
     c.def*=1+(b.def||0)*.012;c.blk*=1+(b.def||0)*.012;c.dunk+=(b.dunk||0)*.006;p.ch=c;p.spd=c.spd;}}
-let CAR=store.get('career',null);
+let CAR=store.get('career',null);setTimeout(()=>{try{carFix();}catch(e){}},0);
 function carSave(){store.set('career',CAR);carInfo();}
 function carOvr(c){const s=CAT.reduce((a,[k])=>a+(c.at[k]||0),0);return Math.round(60+s*.33);}
 function carRng(n){return tourRng((CAR.seed>>>0)+CAR.season*977,n);}
@@ -2376,9 +2480,9 @@ function carNew(base){
   for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
   const riv=ids.slice(0,7).map((id,i)=>({id,team:CTEAM[i],rt:58+Math.floor(r()*12)}));
   CAR={v:1,seed:(Math.random()*4294967296)>>>0,name:(profile.nick||'나'),base,at:{spd:0,shot:0,three:0,hnd:0,def:0,dunk:0},sp:3,
-    season:1,week:0,riv,rec:{},po:null,titles:0,hist:[],tot:{w:0,l:0}};
-  carResetSeason();carSave();}
-function carResetSeason(){CAR.week=0;CAR.po=null;CAR.rec={};for(let i=0;i<8;i++)CAR.rec[i]={w:0,l:0,pd:0};}
+    season:1,week:0,riv,rec:{},po:null,titles:0,hist:[],tot:{w:0,l:0},mate:null,duo:false};
+  carResetSeason();carFix();carSave();}
+function carResetSeason(){CAR.week=0;CAR.po=null;CAR.ss={g:0};for(const k of CSTK)CAR.ss[k]=0;CAR.rec={};for(let i=0;i<8;i++)CAR.rec[i]={w:0,l:0,pd:0};}
 // 라운드 로빈(원형 배치): 팀 0=나, 1..7=라이벌
 function carPairs(week){const t=[0,1,2,3,4,5,6,7],a=[t[0]].concat(t.slice(1).map((_,i)=>t[1+((i+week)%7)]));
   const pr=[];for(let i=0;i<4;i++)pr.push([a[i],a[7-i]]);return pr;}
@@ -2386,22 +2490,28 @@ function carRt(i){return i===0?carOvr(CAR):CAR.riv[i-1].rt;}
 function carSim(a,b,n){const r=carRng(n),pa=1/(1+Math.exp(-(carRt(a)-carRt(b))/7));const w=r()<pa?a:b,m=1+Math.floor(r()*7);return {w,l:w===a?b:a,m};}
 function carApply(w,l,m){CAR.rec[w].w++;CAR.rec[l].l++;CAR.rec[w].pd+=m;CAR.rec[l].pd-=m;}
 function carTable(){return Object.keys(CAR.rec).map(Number).sort((x,y)=>CAR.rec[y].w-CAR.rec[x].w||CAR.rec[y].pd-CAR.rec[x].pd||x-y);}
-function carName(i){return i===0?CAR.name+' (나)':CAR.riv[i-1].team+' · '+CHARS[CAR.riv[i-1].id].name;}
+function carName(i){return i===0?CAR.name+' (나)':(i===CAR.rival?'🔥 ':'')+CAR.riv[i-1].team+' · '+CHARS[CAR.riv[i-1].id].name;}
 function carNext(){ // 다음 내 경기 상대(없으면 -1)
   if(!CAR.po){if(CAR.week<7){const pr=carPairs(CAR.week).find(q=>q.includes(0));return pr[0]===0?pr[1]:pr[0];}return -1;}
   const po=CAR.po;if(po.done||po.out)return -1;
   if(po.stage==='semi'){const m=po.semi.find(q=>q.includes(0));return m?(m[0]===0?m[1]:m[0]):-1;}
   if(po.stage==='final'&&po.final.includes(0))return po.final[0]===0?po.final[1]:po.final[0];return -1;}
 function carPlay(){const opp=carNext();if(opp<0)return;const rv=CAR.riv[opp-1];
-  G.carBack=G.carBack||{diff:G.diff,target:G.target};G.tour=null;G.daily=null;
-  G.career={opp};G.mode='ai';G.diff='auto';G.target=9;$('career').classList.add('hidden');$('overCar').innerHTML='';
-  const ar=clamp(.3+(rv.rt-58)*.07+(CAR.season-1)*.3+(CAR.po?.3:0),0,3);
+  G.carBack=G.carBack||{diff:G.diff,target:G.target,mode:G.mode};G.tour=null;G.daily=null;
+  const riv=opp===CAR.rival,gl=carGoal(),duo=!!(CAR.duo&&CAR.mate);
+  G.career={opp,riv,goal:gl&&gl[0]};G.mode=duo?'2v2':'ai';G.diff='auto';G.target=riv?11:9;$('career').classList.add('hidden');$('overCar').innerHTML='';
+  const ar=clamp(.3+(rv.rt-58)*.07+(CAR.season-1)*.3+(CAR.po?.3:0)+(riv?.2:0),0,3);
   const r=carRng(50+CAR.week+(CAR.po?20:0));
-  newGame({chars:[CAR.base,rv.id],map:MAPS[Math.floor(r()*MAPS.length)].id,ar,boost:Object.assign({},CAR.at)});
-  setTimeout(()=>toast('📈 '+(CAR.po?(CAR.po.stage==='final'?'결승':'준결승'):(CAR.week+1)+'주차')+' · vs '+rv.team+' '+CHARS[rv.id].name,'warn'),900);}
+  newGame({chars:duo?[CAR.base,rv.id,CAR.mate,carPartner(opp)]:[CAR.base,rv.id],map:MAPS[Math.floor(r()*MAPS.length)].id,ar,boost:Object.assign({},CAR.at)});
+  setTimeout(()=>toast('📈 '+(CAR.po?(CAR.po.stage==='final'?'결승':'준결승'):(CAR.week+1)+'주차')+(riv?' · 🔥 라이벌전':'')+' · vs '+rv.team+' '+CHARS[rv.id].name,'warn'),900);
+  if(gl)setTimeout(()=>toast('🎯 경기 목표: '+gl[1]+' (+2 포인트)','good'),2600);}
 function carOver(winner){const el=$('overCar');if(!el)return;if(!G.career||!CAR){el.innerHTML='';return;}
   const opp=G.career.opp,won=winner===0,m=Math.abs(G.score[0]-G.score[1])||1,sv=G.style?G.style[0]:0;
-  let sp=won?3:1;if(sv>=1400)sp++;CAR.sp+=sp;CAR.tot[won?'w':'l']++;
+  let sp=won?3:1;if(sv>=1400)sp++;const riv=!!G.career.riv;if(riv&&won)sp+=2;
+  const bx0=(G.box&&G.box[0])||newBox()[0],gl=CGOAL.find(q=>q[0]===G.career.goal),gOk=!!(gl&&gl[2](bx0,won,G.score,sv));if(gOk)sp+=2;
+  CAR.sp+=sp;CAR.tot[won?'w':'l']++;
+  carFix();CAR.st.g++;CAR.ss.g++;const nb=[];for(const k of CSTK){const v=k==='pts'?G.score[0]:bx0[k]||0;CAR.st[k]+=v;CAR.ss[k]+=v;if(v>CAR.st.best[k]&&v>0){CAR.st.best[k]=v;if(CAR.st.g>1)nb.push(CSTN[k]+' '+v);}}
+  if(CAR.po&&!won)CAR.beatBy=opp;
   let msg='';
   if(!CAR.po){
     carApply(won?0:opp,won?opp:0,m);
@@ -2416,17 +2526,20 @@ function carOver(winner){const el=$('overCar');if(!el)return;if(!G.career||!CAR)
     else{CAR.po.out=true;msg='준결승 탈락';carSeasonEnd(false);}
   }else{CAR.po.done=true;msg=won?'🏆 시즌 '+CAR.season+' 우승!':'결승 패배 · 준우승';if(won){CAR.sp+=5;ach('carChamp');}carSeasonEnd(won);}
   carSave();
-  el.innerHTML='<div class="dly">📈 '+msg+'<br><small>성장 포인트 +'+sp+(sv>=1400?' (스타일 보너스 포함)':'')+' · 보유 '+CAR.sp+'</small></div>';
+  const ex=[];if(sv>=1400)ex.push('스타일');if(riv&&won)ex.push('🔥 라이벌 격파');if(gl)ex.push('🎯 '+gl[1]+(gOk?' 달성':' 실패'));
+  el.innerHTML='<div class="dly">📈 '+msg+'<br><small>성장 포인트 +'+sp+(ex.length?' ('+ex.join(' · ')+')':'')+' · 보유 '+CAR.sp+'</small>'+(nb.length?'<br><small>📊 커리어 최고 기록: '+nb.join(', ')+'</small>':'')+'</div>';
   $('againBtn').textContent='커리어로';$('againBtn').style.display='';
 }
 function carSeasonEnd(champ){
-  CAR.hist.push({s:CAR.season,w:CAR.rec[0].w,l:CAR.rec[0].l,res:champ?'우승':(CAR.po&&!CAR.po.out?'준우승':(CAR.po&&CAR.po.stage==='final'?'준우승':'')),ovr:carOvr(CAR)});
+  CAR.hist.push({ppg:CAR.ss&&CAR.ss.g?+(CAR.ss.pts/CAR.ss.g).toFixed(1):0,s:CAR.season,w:CAR.rec[0].w,l:CAR.rec[0].l,res:champ?'우승':(CAR.po&&!CAR.po.out?'준우승':(CAR.po&&CAR.po.stage==='final'?'준우승':'')),ovr:carOvr(CAR)});
   if(champ)CAR.titles++;CAR.ended=true;}
 function carNextSeason(){CAR.season++;CAR.ended=false;const r=carRng(7);
-  for(const v of CAR.riv)v.rt=Math.min(95,v.rt+2+Math.floor(r()*4));carResetSeason();carSave();carHub();}
+  for(const v of CAR.riv)v.rt=Math.min(95,v.rt+2+Math.floor(r()*4));
+  carPickRival(CAR.beatBy||-1);CAR.beatBy=null;carResetSeason();carSave();carHub();}
 function carInfo(){const el=$('careerInfo');if(!el)return;if(!CAR){el.textContent='내 선수를 키워 8팀 리그 우승까지 · 시즌마다 강해지는 라이벌';return;}
   el.textContent=CAR.name+' · OVR '+carOvr(CAR)+' · 시즌 '+CAR.season+' '+CAR.rec[0].w+'승 '+CAR.rec[0].l+'패'+(CAR.titles?' · 🏆×'+CAR.titles:'');}
 function carHub(){
+  carFix();
   G.state='menu';$('over').classList.add('hidden');$('menu').classList.add('hidden');$('exitBtn').style.display='none';
   const card=$('carCard');$('career').classList.remove('hidden');
   if(!CAR){const ok=CHAR_IDS.filter(i=>(CHARS[i].lv||0)<=PROG.lv);
@@ -2437,13 +2550,23 @@ function carHub(){
   let h='<div class="chd"><div><h2>'+CAR.name+' <small>'+CHARS[CAR.base].name+'</small></h2><div class="mut">시즌 '+CAR.season+' · '+stage+' · 통산 '+CAR.tot.w+'승 '+CAR.tot.l+'패'+(CAR.titles?' · 🏆×'+CAR.titles:'')+'</div></div><div class="ovr">'+o+'<small>OVR</small></div></div>';
   h+='<div class="sp">성장 포인트 <b>'+CAR.sp+'</b></div><div class="atr">'+CAT.map(([k,n,d])=>'<div><span>'+n+' <small>'+d+'</small></span><u><s style="width:'+(CAR.at[k]*5)+'%"></s></u><b>'+CAR.at[k]+'</b><button data-a="'+k+'"'+(CAR.sp<1||CAR.at[k]>=20?' disabled':'')+'>+</button></div>').join('')+'</div>';
   h+='<table class="stand"><tr><th>#</th><th>팀</th><th>승</th><th>패</th><th>득실</th><th>OVR</th></tr>'+t.map((i,r)=>'<tr'+(i===0?' class="me"':'')+(r===3?' style="border-bottom:2px solid #f59e0b"':'')+'><td>'+(r+1)+'</td><td>'+carName(i)+'</td><td>'+CAR.rec[i].w+'</td><td>'+CAR.rec[i].l+'</td><td>'+(CAR.rec[i].pd>0?'+':'')+CAR.rec[i].pd+'</td><td>'+carRt(i)+'</td></tr>').join('')+'</table>';
-  if(CAR.hist.length)h+='<div class="mut">지난 시즌: '+CAR.hist.slice(-4).map(x=>'S'+x.s+' '+x.w+'-'+x.l+(x.res?' '+x.res:'')).join(' · ')+'</div>';
-  if(nx>0)h+='<button class="go" id="carGo">▶ 다음 경기 · vs '+carName(nx)+'</button>';
+  h+='<div class="mut" style="margin:6px 0">🔥 라이벌: '+CAR.riv[CAR.rival-1].team+' · '+CHARS[CAR.riv[CAR.rival-1].id].name+' <small>(라이벌전: 11점제, 이기면 +2)</small></div>';
+  {const ms=carMates();h+='<div class="cmate"><b>🤝 팀원</b> ';
+   if(CAR.mate)h+=CHARS[CAR.mate].name+' <small>'+CHARS[CAR.mate].role+'</small> <label class="pill" style="margin-left:6px"><input type="checkbox" id="carDuo"'+(CAR.duo?' checked':'')+'> 2대2로 경기</label>';
+   else h+='<small>성장 포인트 6으로 영입 → 2대2 경기 가능</small><div class="cpick">'+ms.map(i=>'<button data-mate="'+i+'"'+(CAR.sp<6?' disabled':'')+'><b>'+CHARS[i].name+'</b><small>'+CHARS[i].role+'</small></button>').join('')+'</div>';
+   h+='</div>';}
+  {const st=CAR.st||{g:0,best:{}},ss=CAR.ss||{g:0},av=(o,k)=>o.g?(o[k]/o.g).toFixed(1):'-';
+   h+='<details class="cst"><summary>📊 기록</summary><table class="stand"><tr><th></th>'+CSTK.map(k=>'<th>'+CSTN[k]+'</th>').join('')+'</tr>'+
+   '<tr><td>이번 시즌 평균</td>'+CSTK.map(k=>'<td>'+av(ss,k)+'</td>').join('')+'</tr><tr><td>통산 평균</td>'+CSTK.map(k=>'<td>'+av(st,k)+'</td>').join('')+'</tr><tr><td>한 경기 최고</td>'+CSTK.map(k=>'<td>'+(st.best[k]||0)+'</td>').join('')+'</tr></table>'+
+   (CAR.hist.length?'<div class="mut">'+CAR.hist.map(x=>'S'+x.s+' '+x.w+'-'+x.l+(x.res?' '+x.res:'')+(x.ppg?' · '+x.ppg+'점':'')).join(' / ')+'</div>':'')+'</details>';}
+  if(nx>0){const gl=carGoal();h+='<button class="go" id="carGo">▶ 다음 경기'+(nx===CAR.rival?' 🔥 라이벌전':'')+' · vs '+carName(nx).replace('🔥 ','')+(gl?'<br><small style="font-weight:600;opacity:.85">🎯 목표: '+gl[1]+' (+2)</small>':'')+'</button>';}
   else if(CAR.ended)h+='<button class="go" id="carNS">다음 시즌 시작 (라이벌 강해짐)</button>';
   h+='<button class="go sec" id="carBack">로비로</button><button class="mini" id="carDel">커리어 삭제</button>';
   card.innerHTML=h;
   card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;if(CAR.sp<1||CAR.at[k]>=20)return;CAR.sp--;CAR.at[k]++;carSave();if(carOvr(CAR)>=80)ach('carOvr80');carHub();});
   if($('carGo'))$('carGo').onclick=()=>carPlay();
+  card.querySelectorAll('[data-mate]').forEach(b=>b.onclick=()=>{if(CAR.sp<6||CAR.mate)return;CAR.sp-=6;CAR.mate=b.dataset.mate;CAR.duo=true;carSave();toast('🤝 '+CHARS[CAR.mate].name+' 영입!','good');carHub();});
+  if($('carDuo'))$('carDuo').onchange=e=>{CAR.duo=e.target.checked;carSave();};
   if($('carNS'))$('carNS').onclick=()=>carNextSeason();
   $('carBack').onclick=()=>showLobby();
   $('carDel').onclick=()=>{if(confirm('커리어를 삭제할까요?')){CAR=null;store.set('career',null);carHub();}};
@@ -2702,12 +2825,12 @@ function aiThink(dt,idx){
     }
     ai.t-=dt;ai.sideT-=dt;
     if(ai.t<=0){
-      ai.plan=R()<.5?'drive':'pull';ai.t=rand(1.3,2.5);ai.faked=false;
-      const ang=rand(-1.2,1.2),r=rand(4.6,6.4);ai.sx=HX+DM.sin(ang)*r;ai.sz=HZ+DM.cos(ang)*r;
+      const pp=aip(me);ai.plan=R()<pp.dr?'drive':'pull';ai.t=rand(1.3,2.5);ai.faked=false;
+      const ang=rand(-1.2,1.2),t3=R()<pp.p3,r=t3?rand(ARC+.25,ARC+.8):rand(pp.r[0],pp.r[1]);if(t3)ai.t+=1;ai.sx=HX+DM.sin(ang)*r;ai.sz=HZ+DM.cos(ang)*r;
     }
     if(ai.sideT<=0){ai.side*=-1;ai.sideT=rand(.5,1.1);}
     const dd=dist(me,op),dh=DM.hypot(me.x-HX,me.z-HZ);
-    const sk=d.skillP;
+    const PP=aip(me),sk=d.skillP*PP.sk;
     if(G.n4&&aiPass(dt,me,dd,dh,d))return {mx:0,mz:0};
     if(G.n4){const sc=P[me.i^2];if(sc.screenT>0&&dist(sc,me)<3){ai.plan='drive';ai.side=sc.x>me.x?1:-1;ai.t=Math.max(ai.t,1.2);}}
     if((ai.plan==='drive'||me.slamT>0)&&dh<(me.slamT>0?6.3:3.5)&&R()<sk*dt*2*(me.slamT>0?3:1)*(me.lastT<1.2&&(me.lastK==='cross'||me.lastK==='leg'||me.lastK==='dash'||me.lastK==='spin')?4:1)&&useSkill(me,'dunk'))return {mx:0,mz:0};
@@ -2737,8 +2860,8 @@ function aiThink(dt,idx){
     }
     let shoot=false;
     if(ai.plan==='drive'){toward(HX+ai.side*1.2,HZ+1.6);if(dh<2.9)shoot=true;}
-    else{toward(ai.sx,ai.sz,.3);if(DM.hypot(ai.sx-me.x,ai.sz-me.z)<.5||ai.t<.5)shoot=true;}
-    if(!ai.faked&&dd<2.3&&R()<dt*.9){ai.faked=true;doFake(me);return {mx:0,mz:0};}
+    else{toward(ai.sx,ai.sz,.3);if(DM.hypot(ai.sx-me.x,ai.sz-me.z)<.5||(ai.t<.5&&(dh<ARC||PP.p3>=.3)))shoot=true;}
+    if(!ai.faked&&dd<2.3&&R()<dt*.9*PP.fk){ai.faked=true;doFake(me);return {mx:0,mz:0};}
     if(shoot&&me.ch.id==='ray'&&me.cd.sig<=0&&me.hotT<=0)useSkill(me,'sig');
     if(shoot&&me.ch.id==='ember'&&me.cd.sig<=0&&me.clutchT<=0)useSkill(me,'sig');
     if(shoot&&dd<1.9&&me.openT<=0&&me.fadeT<=0&&R()<sk*dt*4){
@@ -2752,7 +2875,7 @@ function aiThink(dt,idx){
   }
   if(ball.mode==='held'&&op.hasBall){
     let dx=HX-op.x,dz=HZ-op.z;const l=DM.hypot(dx,dz)||1;dx/=l;dz/=l;
-    const gap=op.shootPhase==='charge'?.85:1.15;
+    const PD=aip(me),gap=(op.shootPhase==='charge'?.85:1.15)*PD.gap;
     const gx=op.x+dx*gap,gz=op.z+dz*gap;
     toward(gx,gz,.08);
     if(!prac&&DM.hypot(gx-me.x,gz-me.z)>2.4&&R()<d.skillP*dt*3)useSkill(me,'dash',gx-me.x,gz-me.z);
@@ -2768,9 +2891,9 @@ function aiThink(dt,idx){
       else if(id==='nova'&&(op.shootPhase==='charge'||DM.hypot(op.x-HX,op.z-HZ)<3.5)&&dd<2.8&&R()<d.skillP*dt*4)useSkill(me,'sig');
       else if(id==='orion'&&DM.hypot(gx-me.x,gz-me.z)>3&&R()<d.skillP*dt*2)useSkill(me,'sig',gx-me.x,gz-me.z);
     }
-    if(!prac&&dd<(me.stlT>0?1.8:1.3)&&me.stealCd<=0&&R()<d.steal*dt)doSteal(me);
+    if(!prac&&dd<(me.stlT>0?1.8:1.3)&&me.stealCd<=0&&R()<d.steal*PD.st*dt)doSteal(me);
     if(op.shootPhase==='charge'&&dd<3){
-      if(!ai.jd){ai.jd=true;ai.jdone=false;ai.jWill=R()<d.jumpP;ai.jAt=clamp(SWEET-.1+gauss()*d.jumpNoise,.25,1.1);}
+      if(!ai.jd){ai.jd=true;ai.jdone=false;ai.jWill=R()<Math.min(.95,d.jumpP*PD.jp);ai.jAt=clamp(SWEET-.1+gauss()*d.jumpNoise,.25,1.1);}
       if(ai.jWill&&!ai.jdone&&op.charge>=ai.jAt&&!prac){ai.jdone=true;doJump(me);}
     }else if(op.shootPhase!=='charge'){ai.jd=false;}
     if(op.fakeT>0&&!ai.bitDec){ai.bitDec=true;if(!prac&&R()<d.bite&&dd<3)doJump(me);}
@@ -3081,6 +3204,7 @@ function updCamera(){
   }
   const fov=50-9*k;
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
+  if(CINE.sh>0){const a=CINE.sh*CINE.sh*.5;camera.position.x+=(Math.random()-.5)*a;camera.position.y+=(Math.random()-.5)*a;}
   if(tfx.t<.5){const a=(.5-tfx.t)*.12;camera.position.x+=DM.sin(G.time*70)*a;camera.position.y+=DM.cos(G.time*61)*a;}
   camera.lookAt(tv1);
 }
@@ -3261,7 +3385,7 @@ function renderStats(){renderAch();
   $('stats').innerHTML=['easy','normal','hard','insane'].map(k=>'<div><b>'+n[k]+'</b>'+stats[k][0]+'승 '+stats[k][1]+'패</div>').join('');
 }
 function showLobby(fromNet){
-  if(G.career){G.career=null;if(G.carBack){G.diff=G.carBack.diff;G.target=G.carBack.target;G.carBack=null;}}$('career').classList.add('hidden');carInfo();
+  if(G.career){G.career=null;if(G.carBack){G.diff=G.carBack.diff;G.target=G.carBack.target;if(G.carBack.mode)G.mode=G.carBack.mode;G.carBack=null;}}$('career').classList.add('hidden');carInfo();
   if(G.tour){G.tour=null;if(G.tourBack){G.diff=G.tourBack.diff;G.target=G.tourBack.target;G.tourBack=null;}}tourInfo();
   if(G.daily){G.daily=null;if(G.dailyBack){G.diff=G.dailyBack.diff;G.target=G.dailyBack.target;G.dailyBack=null;}}dailyInfo();
   if(G.tut){G.tut=null;$('tut').style.display='none';}
@@ -3572,11 +3696,11 @@ function loop(now){
     if(G.mode==='practice'&&!G._pd){G._pd=1;pracDraw();}
   }else setTip('');
   if(G.net==='host')netHostTick(dt);
-  render(dt);
+  cineTick(dt);render(dt);
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__AC=()=>ctx();window.__g={get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__AC=()=>ctx();window.__g={mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>

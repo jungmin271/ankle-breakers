@@ -17,5 +17,12 @@ const {chromium}=require('playwright');
   if(await p.$('#carGo')){console.log('semi',await play(true));if(await p.$('#carGo'))console.log('final',await play(true));}
   console.log('end:',await p.evaluate(()=>JSON.stringify({s:__g.CAR.season,t:__g.CAR.titles,hist:__g.CAR.hist,sp:__g.CAR.sp,ach:Object.keys(__g.ACHS)})));
   if(await p.$('#carNS')){await p.click('#carNS');await p.waitForTimeout(300);console.log('season2:',await p.evaluate(()=>__g.CAR.season+' week '+__g.CAR.week+' rivals '+__g.CAR.riv.map(r=>r.rt).join(',')));}
+  console.log('rival',await p.evaluate(()=>__g.CAR.rival+' beatBy '+__g.CAR.beatBy));
+  // 팀원 영입 → 2대2
+  const mb=await p.$('[data-mate]');if(mb){await mb.click();await p.waitForTimeout(200);}
+  console.log('mate',await p.evaluate(()=>__g.CAR.mate+' duo '+__g.CAR.duo+' sp '+__g.CAR.sp));
+  await p.evaluate(()=>{const d=document.querySelector('.cst');if(d)d.open=true;});await p.screenshot({path:'/tmp/car_hub2.png',fullPage:true});
+  console.log('s2w1',await play(true));
+  console.log('2v2?',await p.evaluate(()=>__g.G.n4+' '+__g.PL.length+' st '+JSON.stringify(__g.CAR.st)));
   await p.click('#carBack');await p.waitForTimeout(300);console.log('lobby:',await p.evaluate(()=>__g.G.diff+' '+__g.G.target+' '+document.getElementById('careerInfo').textContent));
   console.log('errs',errs.slice(0,3));await b.close();})();

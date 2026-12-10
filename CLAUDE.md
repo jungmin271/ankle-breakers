@@ -6,7 +6,7 @@
 - 검사: `sh tools/setup.sh` 후 /tmp/t에서 fuzz.js(SEED, GAMES), det(결정성·재생 일치), lat(직접 연결 지연: LAT JIT FPS LOSS), run, bot, lobby, twop, net, room, maps, combo, dunk, audio, team, prac, xp, drib 실행.
 - 포즈 확인: pose.js(미니 THREE로 관절 좌표 덤프) → pose.py(간이 그림). 실제 3D 렌더는 샌드박스에서 불가, 실기기 확인 필요.
 - 직접 연결 지연: 60Hz 전송, 진짜 핑퐁, 도착 흔들림 기반 버퍼(고정 0.1초 제거). 시뮬 왕복 60ms에서 상대 지연 170→70ms.
-- 4자리 코드(GitHub Pages): PeerJS 공개 서버(0.peerjs.com)는 짝짓기만, 연결 후 끊음. 실패 시 수동 코드 연결 예비. 검사 tools/sig.js
+- 4자리 코드(GitHub Pages): PeerJS 공개 서버(0.peerjs.com) + 예비 MQTT(broker.emqx.io·broker.hivemq.com 웹소켓, mqConn 직접 구현 3.1.1 QoS0) 동시 사용 → 먼저 온 sdp 사용, 짝짓기만 하고 연결 후 끊음. 토픽 ankleb1/<코드>/h(방장)·/g/<gid>(참가자), 같은 참가자는 gid로 묶음. 참가 중복 클릭은 JOIN.cancel. 실패 시 수동 코드 연결. 검사 tools/sig.js, 로컬 MQTT는 aedes로 브라우저 2개 검사(PeerJS 차단 상태에서 연결 확인). 실기기 확인 필요
 - 결정적 시뮬레이션: 경기용 무작위는 시드 난수 R()(Math.random 금지, 연출·소리만 Math.random). 삼각·지수 함수는 DM.*(사칙연산+sqrt, 엔진 간 동일). 사람 입력은 hin()→다음 step 시작에 실행, REC(seed·설정·입력·1초마다 지문)로 기록, newGame({seed,chars,map,t0,tape})로 재생. newGame에서 선수·공·AI·G 진행값 초기화. 새 sim 코드에 Math.sin 등·Math.random 쓰지 말 것 → det.js로 확인.
 - 미해결: 직접 연결 실기기 핑 미검증(TURN 없음 → 대칭 NAT면 연결 실패 가능), 친구와 2v2.
 - 레그스루 기울기: 몸 전체·상체가 이동 방향(burst 좌우 성분 → p.legSide) 쪽으로. 검사 tools/legpose.js
@@ -27,3 +27,7 @@
 - 커리어: 나만의 선수(기본 캐릭터 선택) + 성장 포인트 6능력치(CAT, applyBoost → ch 사본, REC.boost로 재생 일치) · 8팀 리그 7주 라운드로빈(carPairs, 다른 경기는 carSim 평점 로지스틱) → 상위 4팀 플레이오프(준결승·결승) → 다음 시즌 라이벌 강화. 저장 'career'. 승 +3·패 +1·스타일 A↑ +1·우승 보너스. 화면 carHub(#career). 검사 tools/e2e/career.js(Playwright, THREE=three.min.js 경로)
 - 키 변경: KM(저장 'keys') → KRV(사용자 키→기본 키, 빠진 기본 키는 '_' 무시). keydown/keyup 맨 앞에서 e.code 바꿔 기존 처리 재사용. 2p는 기본 키. 화면 #keyOv(⌨️ 키 설정)
 - 고유스킬 쿨: 13~34초(기본기 2.5~5초와 차별, 경기당 2~3회 목표), 경기 시작 시 절반 충전(cd.sig=cd*.5), 연습 모드는 쿨×0.35·즉시 사용. 검사 tools/sigcnt.js. 오리온 AI는 꺾기 확실하지 않아도 낮은 확률로 블링크
+- 덩크·블록 연출: cine(kind,x,y,z,team,big,txt) 화면만(흔들림 CINE.sh·림 출렁임·파편 36개 풀·#stamp 큰 글자, 큰 장면은 slowT .35). G.silent면 생략, 온라인은 outQ 'cine'로 손님에게. 클래스 .go는 버튼 스타일과 겹치니 .on 사용
+- 커리어 확장: 라이벌(CAR.rival, 플레이오프에서 나를 떨어뜨린 팀 CAR.beatBy 또는 최강팀, 11점제·AR+.2·이기면 +2) · 경기 목표 CGOAL 8종(carGoal 시드 고정, 달성 +2) · 팀원 영입(SP 6, carMates 3명 중, CAR.duo면 2v2: chars [나,상대,팀원,carPartner]) · 기록 CAR.st/ss(CSTK, 최고 기록), hist.ppg. 옛 저장본은 carFix로 보정. 팀원 버튼은 data-mate(data-m은 메뉴 모드 버튼과 충돌)
+- 앱(Capacitor 6): npm run build(scripts/build-www.js → www/, three.js 내장·SW 제거) → npx cap sync android. android/ 커밋됨, 아이콘 assets/→@capacitor/assets. 샌드박스는 Android SDK 다운로드 차단 → APK 빌드는 정민 PC(docs/app-build.md)
+- AI 성격: AIP[캐릭터](dr 돌파·p3 3점 시도·r 미드레인지 거리·sk 기술·fk 페이크·st 스틸·gap 수비 간격·jp 블록 점프), aip(p)로 기본값 AIP_D와 합침. 슈터(레이·오리온·엠버) 3점 많이, 빅맨(락·타이탄·노바) 골밑·블록 점프. 검사 tools/aistyle.js(캐릭터별 득점·3점 시도·덩크·스틸·꺾기), 밸런스 45~55%. dunk.js는 1초 안에 공 뺏기면 중간에 멈춤(검사 한계)

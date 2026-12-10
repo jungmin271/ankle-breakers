@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.jungmin271.anklebreakers",
+  "appName": "ANKLE BREAKERS",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0b0f17" },
+  "ios": { "backgroundColor": "#0b0f17", "contentInset": "never" }
+}
