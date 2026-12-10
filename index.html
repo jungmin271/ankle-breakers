@@ -55,10 +55,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #touch,#touch *,#skills,#skills *,canvas{touch-action:none}button,.ov,input,textarea{touch-action:manipulation}
 #touch.on{display:block}
 #joyzone{position:absolute;left:0;bottom:0;width:46%;height:60%;pointer-events:auto}
-#joy{position:absolute;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.25)}
-#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.4)}
-.btn{position:absolute;pointer-events:auto;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4)}
-.btn.on{background:rgba(251,191,36,.55)}
+#joy{position:absolute;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:rgba(10,14,22,.35);border:2px solid rgba(255,255,255,.55)}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.btn{position:absolute;pointer-events:auto;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;background:rgba(10,14,22,.78);border:2px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.btn.on{background:rgba(217,152,20,.9)}
 #btnA{right:30px;bottom:74px;width:96px;height:96px}
 #btnB{right:140px;bottom:62px}
 #btnP{right:46px;bottom:186px;width:68px;height:68px;font-size:14px;display:none}
@@ -80,7 +80,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #skills{position:absolute;right:10px;top:50%;transform:translateY(-42%);display:flex;flex-direction:column;gap:6px;pointer-events:auto}
 /* 터치: 스킬을 슛 버튼 둘레에 부채꼴로 (안쪽 = 자주 쓰는 것) */
 body.tch #skills{position:fixed;right:0;bottom:0;top:auto;transform:none;width:0;height:0;display:block}
-body.tch .sk{position:absolute;border-radius:50%;font-size:10.5px;background:rgba(10,14,22,.62);border:2px solid rgba(255,255,255,.28)}
+body.tch .sk{position:absolute;border-radius:50%;font-size:10.5px;background:rgba(10,14,22,.9);border:2px solid rgba(255,255,255,.45)}
 body.tch .sk i{display:none}body.tch .sk span{margin-top:0;padding:0 3px;line-height:1.05;word-break:keep-all}
 body.tch .sk.sigb{border-color:#fde68a}
 body.tch #touch.n4 #btnP{right:238px;bottom:58px}body.tch #touch.n4 #btnS{right:320px;bottom:40px}
@@ -88,7 +88,8 @@ body.tch #touch.n4 #btnP{right:238px;bottom:58px}body.tch #touch.n4 #btnS{right:
 .sk i{position:absolute;top:2px;left:5px;font-style:normal;font-size:9px;color:var(--mut)}
 .sk span{margin-top:6px;text-align:center;line-height:1.1}
 .sk u{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.6)}
-.sk.na{opacity:.4}.sk.cd{opacity:.75}
+.sk{background:rgba(10,14,22,.93);border-color:#40507a;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.sk.na{color:#7b8496;border-color:#2a3348;background:rgba(8,11,18,.93)}.sk.cd{color:#cbd5e1}.sk.na i,.sk.cd i{color:#5b6478}
 @media (max-width:820px){#tip{bottom:64px}#score{left:10px;transform:none;padding:4px 12px}#score b{font-size:22px}#sub{left:10px;transform:none}}
 .brand{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}
 .brand h1{letter-spacing:1px}.ver{font-size:11px;color:var(--mut)}
@@ -127,6 +128,9 @@ body.tch #touch.n4 #btnP{right:238px;bottom:58px}body.tch #touch.n4 #btnS{right:
 .hint{font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0;margin-left:8px}
 .sk.sigb{border-color:#fde68a;color:#fde68a}
 .cmate{margin:8px 0;padding:8px 10px;background:#10151f;border-radius:10px;font-size:13px}.cmate .cpick{margin-top:6px}.cst{margin:6px 0;font-size:13px}.cst summary{cursor:pointer;font-weight:700;padding:4px 0}.cst td,.cst th{text-align:center;font-size:12px}
+#emoBar{position:fixed;top:52px;right:10px;display:flex;gap:4px;z-index:6}#emoBar button{width:34px;height:34px;border-radius:10px;border:1px solid #2a3550;background:rgba(16,21,31,.8);font-size:18px;cursor:pointer;padding:0}
+.emoPop{position:fixed;top:16%;left:18%;font-size:54px;opacity:0;pointer-events:none;z-index:6;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}.emoPop.op{left:auto;right:18%}.emoPop.on{animation:emo 1.8s ease-out forwards}
+@keyframes emo{0%{opacity:0;transform:scale(.3) translateY(20px)}15%{opacity:1;transform:scale(1.15)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 #stamp{position:fixed;top:22%;left:50%;transform:translate(-50%,-50%);font-size:min(9vw,60px);font-weight:900;font-style:italic;letter-spacing:2px;white-space:nowrap;opacity:0;pointer-events:none;z-index:4;color:#fff;-webkit-text-stroke:2px #0b0f17;text-shadow:0 4px 0 #ff7a1a,0 10px 24px rgba(0,0,0,.55)}
 #stamp.blk{text-shadow:0 4px 0 #38bdf8,0 10px 24px rgba(0,0,0,.55)}
 #stamp.ai{color:#ffd0d0}
@@ -271,6 +275,8 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
   <div id="skills"></div>
   <div id="prac"></div>
   <button id="exitBtn">⏸ 일시정지</button>
+  <div id="emoBar" style="display:none"><button data-emo="0">👍</button><button data-emo="1">😂</button><button data-emo="2">🔥</button><button data-emo="3">😮</button><button data-emo="4">😤</button></div>
+  <div id="emoMe" class="emoPop"></div><div id="emoOp" class="emoPop op"></div>
   <div id="toast"></div>
   <div id="hype"><i></i><span>관중</span></div><div id="styFx"></div>
   <div id="tut"><div><small id="tutN"></small><b id="tutT"></b><span id="tutH"></span></div><button id="tutSkip">건너뛰기 ▶</button></div>
@@ -296,7 +302,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v1.5</span>
+      <span class="ver">Holiday v1.6</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -367,6 +373,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
       <h2 class="ptitle" id="matchTitle">경기 설정</h2>
       <section id="secNet" style="display:none">
         <h2>온라인 (친구와)<span class="hint">기기 2대 · 4자리 방 코드로 연결</span></h2>
+        <button id="qmBtn" class="go" style="width:100%;margin-bottom:8px">🎲 빠른 대전 <small style="font-weight:600;opacity:.85">· 코드 없이 아무나와 바로</small></button>
         <div class="row seg"><button id="netHostBtn">방 만들기 (방장)</button><button id="netJoinBtn">방 참가</button></div>
         <div id="netBox"></div>
         <div id="netMsg" class="cinfo">방장이 "방 만들기"로 4자리 코드를 받고, 친구가 "방 참가"에서 그 코드를 입력하면 연결돼요. 와이파이가 달라도 돼요.</div>
@@ -1059,7 +1066,34 @@ const MAPS=[
    H.B(0,.55,-8.5,17,.06,.06,0xffffff);H.B(0,.9,-8.5,17,.06,.06,0xffffff);for(let i=0;i<=8;i++)H.B(-8.5+i*2.125,.5,-8.5,.12,1,.12,0xffffff);
    H.B(-10,.45,-3,.5,.1,2.4,0x8b5a2b);H.B(-10.25,.22,-3,.06,.44,2.2,0x374151);H.B(-9.75,.22,-3,.06,.44,2.2,0x374151);
    for(let i=0;i<5;i++){const c=H.S(-20+i*10,16+R()*3,-45,2.4,0xffffff,true);c.scale.set(1.8,.55,1);}
-   H.S(16,18,-60,2.4,0xfff2a8,true);}}
+   H.S(16,18,-60,2.4,0xfff2a8,true);}},
+ {id:'sakura',name:'벚꽃 공원 코트',ref:'봄 공원 · 스트리트',sky:0xbfe4ff,fog:[0xd7ecff,30,90],hemi:[0xffffff,0xc7a7b8,1],sun:[0xfff4e8,.75],ground:0x9bc48a,
+  floor:{type:'asphalt',a:'#3f7f86',b:'#38727a',paint:'rgba(244,114,182,.35)',line:'#ffffff',seed:21},hoop:{b:0xffffff,bo:.6,p:0x334155,r:0xf472b6},seed:21,
+  deco(H,R){const pk=[0xf9a8d4,0xfbcfe8,0xf472b6];
+   const sak=(x,z,s)=>{H.C(x,.9*s,z,.12*s,.2*s,1.8*s,0x6b4a3a);for(let i=0;i<5;i++)H.S(x+(R()-.5)*1.4*s,(2+R()*.9)*s,z+(R()-.5)*1.4*s,(.7+R()*.4)*s,pk[i%3]);};
+   for(let i=0;i<8;i++)sak(-14+i*4+(R()-.5)*1.2,-10.5-R()*2.5,1+R()*.3);
+   sak(-10.8,-1,1.1);sak(10.8,-2,1.15);sak(-11,4,1);sak(11.2,4.2,1.05);
+   H.fence(0,-8.6,17.4,0,2.6);
+   for(const sx of [-1,1]){H.B(sx*9.6,.45,-3,.5,.1,2.6,0x8b5a2b);H.B(sx*9.6,.22,-3,.06,.44,2.4,0x374151);}
+   H.lamp(-9.4,-7.6,4.4,0xfff1f2);H.lamp(9.4,-7.6,4.4,0xfff1f2);
+   const n=160,a=new Float32Array(n*3),R2=mkRand(91);for(let i=0;i<n;i++){a[i*3]=(R2()-.5)*30;a[i*3+1]=R2()*9;a[i*3+2]=-14+R2()*24;}
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(a,3));decor.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xfbcfe8,size:.14})));
+   decorTick=dt=>{const q=geo.attributes.position.array;for(let i=0;i<n;i++){q[i*3+1]-=dt*.7;q[i*3]+=DM.sin(G.time*.9+i)*dt*.5;if(q[i*3+1]<0)q[i*3+1]=9;}geo.attributes.position.needsUpdate=true;};
+   H.S(18,20,-60,2.6,0xfff7d6,true);}},
+ {id:'garage',name:'지하 주차장 코트',ref:'언더그라운드 · 스트리트볼',sky:0x0d1017,fog:[0x0d1017,18,48],hemi:[0xcfd8e3,0x2a2f38,.75],sun:[0xe2e8f0,.4],ground:0x3a3f47,
+  floor:{type:'concrete',a:'#6b7079',b:'#61666f',paint:'rgba(250,204,21,.38)',line:'#facc15',seed:22},hoop:{b:0xe5e7eb,bo:.6,p:0x52525b,r:0xf59e0b},seed:22,
+  deco(H,R){
+   for(const x of [-10.5,10.5])for(let z=-10;z<=6;z+=5.3){H.B(x,3,z,.9,6,.9,0x8b9099);H.B(x,1,z+.46,.92,.4,.02,0xfacc15,true);}
+   for(let i=-3;i<=3;i++)H.B(i*4.2,6.2,-4,.25,.08,3.4,0xf8fafc,true);
+   H.B(0,3,-12,30,6,.4,0x5b616b);H.B(0,1,-11.78,30,.5,.05,0xfacc15,true);
+   H.B(-7,4.8,-11.75,2.6,.7,.05,0x16a34a,true);H.B(6,4.8,-11.75,3.2,.9,.05,0x1e3a8a,true);
+   const cc=[0xef4444,0x2563eb,0xe5e7eb,0x111827,0xf59e0b];
+   const car=(x,z,c,r)=>{const g=H.B(x,.45,z,1.8,.7,3.8,c);g.rotation.y=r;const t=H.B(x,1.05,z-.2,1.6,.55,2,c);t.rotation.y=r;
+     for(const [ox,oz] of [[-.8,1.2],[.8,1.2],[-.8,-1.2],[.8,-1.2]]){const w=H.C(x+ox*Math.cos(r)+oz*Math.sin(r),.32,z-ox*Math.sin(r)+oz*Math.cos(r),.32,.32,.25,0x111111);w.rotation.z=Math.PI/2;w.rotation.y=r;}};
+   for(let i=0;i<5;i++)car(-9+i*4.5,-9.9,cc[i],0);
+   car(-13.2,-2,cc[(R()*5)|0],Math.PI/2);car(13.2,1,cc[(R()*5)|0],Math.PI/2);
+   for(let i=0;i<6;i++)H.B(-11+i*4.5,.02,-9.9,.12,.02,4.4,0xf8fafc);
+   const pl=new THREE.PointLight(0xe2e8f0,.7,30);pl.position.set(0,5.5,-4);decor.add(pl);}}
 ];
 function applyMap(id){
   const m=MAPS.find(x=>x.id===id)||MAPS[0];curMap=m;
@@ -1961,7 +1995,7 @@ function mqConn(url,sub,onMsg){return new Promise((res,rej)=>{
   ws.onmessage=e=>{const d=new Uint8Array(e.data),nb=new Uint8Array(buf.length+d.length);nb.set(buf);nb.set(d,buf.length);buf=nb;
     for(;;){if(buf.length<2)break;let i=1,len=0,m=1,bt;do{if(i>=buf.length)return;bt=buf[i++];len+=(bt&127)*m;m*=128;}while(bt&128);
       if(buf.length<i+len)break;const h=buf[0],body=buf.slice(i,i+len);buf=buf.slice(i+len);const t=h>>4;
-      if(t===2){if(body[1]!==0){rej(new Error('connack '+body[1]));return;}ws.send(mqPkt(0x82,[0,1].concat(mqStr(sub),[0])));}
+      if(t===2){if(body[1]!==0){rej(new Error('connack '+body[1]));return;}let pl=[0,1];for(const tp of [].concat(sub))pl=pl.concat(mqStr(tp),[0]);ws.send(mqPkt(0x82,pl));}
       else if(t===9){if(!ok){ok=true;clearTimeout(to);ping=setInterval(()=>{try{ws.send(new Uint8Array([0xC0,0]));}catch(err){}},25000);res(c);}}
       else if(t===3){const tl=(body[0]<<8)|body[1],qos=(h>>1)&3,st=2+tl+(qos?2:0);try{onMsg(JSON.parse(mqD.decode(body.slice(st))),c);}catch(err){}}}};
   ws.onerror=()=>{if(!ok){clearTimeout(to);rej(new Error('ws'));}};
@@ -2050,6 +2084,26 @@ function pjJoin(code,status){
     if(!SG.ws)openPj();send();},3000);
   send();
 });}
+/* 빠른 대전: 공개 MQTT 대기열(ankleb1/q)에 2초마다 '상대 구함'. 두 사람이 서로 보이면 id가 작은 쪽이 방장(방 만들고 코드 전달),
+   큰 쪽은 ankleb1/m/<내 id>로 코드를 받아 참가. 이후는 4자리 코드 연결과 같음. 같은 버전(QM_V)끼리만 짝 */
+const QM_V='qm2';const QM={on:false,bus:null,id:'',iv:0,t0:0,busy:false,auto:false};
+function qmStop(keepAuto){QM.on=false;clearInterval(QM.iv);if(QM.bus){QM.bus.close();QM.bus=null;}if(!keepAuto)QM.auto=false;}
+async function qmStart(status){
+  qmStop();QM.on=true;QM.busy=false;QM.id=Math.random().toString(36).slice(2,10);QM.t0=Date.now();
+  const resume=why=>{if(!QM.on)return;QM.busy=false;sgStop();if(net.pc&&!net.open)netClose();nlog('다시 찾기 ('+why+')');};
+  const onMsg=async m=>{if(!QM.on||QM.busy||!m||m.v!==QM_V)return;
+    if(m.t==='seek'&&m.id&&m.id!==QM.id&&QM.id<m.id){   // 내가 방장
+      QM.busy=true;status('상대를 찾았어요! 방 만드는 중…');nlog('상대 발견 → 방장');
+      let code='';try{code=await pjHost(t=>status(t));}catch(e){resume('방 실패');return;}
+      if(!QM.on)return;const to='ankleb1/m/'+m.id;for(let k=0;k<3;k++)setTimeout(()=>{if(QM.bus&&!net.open)QM.bus.pub(to,{t:'match',code,v:QM_V});},k*1500);
+      QM.auto=true;const tw=Date.now();const ck=setInterval(()=>{if(!QM.on){clearInterval(ck);return;}if(net.open){clearInterval(ck);qmStop(true);return;}if(Date.now()-tw>25000){clearInterval(ck);resume('상대 응답 없음');}},500);}
+    else if(m.t==='match'&&m.code){   // 내가 참가자
+      QM.busy=true;status('상대를 찾았어요! 연결 중…');nlog('매칭됨 → 참가 '+m.code);
+      try{await pjJoin(m.code,t=>status(t));if(QM.on)qmStop();}catch(e){resume('참가 실패');}}};
+  try{QM.bus=await mqBus(['ankleb1/q','ankleb1/m/'+QM.id],onMsg);}catch(e){QM.on=false;throw new Error('매칭 서버에 연결하지 못했어요');}
+  const tick=()=>{if(!QM.on)return;if(!QM.busy){QM.bus.pub('ankleb1/q',{t:'seek',id:QM.id,v:QM_V});status('🔎 상대 찾는 중… '+Math.round((Date.now()-QM.t0)/1000)+'초');}};
+  QM.iv=setInterval(tick,2000);tick();
+}
 /* ---------- 온라인(Claude 룸 · 어디서나, 4자리 방 코드) ---------- */
 const RM={room:null,code:'',out:[],seq:0,seen:0,peer:null,lastU:null,off:null,api:null};
 const blen=o=>{const t=JSON.stringify(o);try{return new TextEncoder().encode(t).length;}catch(e){return t.length*3;}};
@@ -2206,7 +2260,12 @@ function startGuest(m){
   applyChars();resize();ui();
   toast('1P '+P[0].ch.name+' vs 2P '+P[1].ch.name+' · '+curMap.name,'warn');
 }
+// 온라인 이모지 반응(1초에 1번): 화면 왼쪽=나, 오른쪽=상대
+const EMO=['👍','😂','🔥','😮','😤'];let emoT=0;
+function emoShow(mine,i){const e=$(mine?'emoMe':'emoOp');if(!e||!EMO[i])return;e.textContent=EMO[i];e.className='emoPop'+(mine?'':' op');void e.offsetWidth;e.className+=' on';}
+function emoSend(i){if(G.mode!=='net'||!net.open||!EMO[i])return;const n=performance.now();if(n-emoT<1000)return;emoT=n;emoShow(true,i);try{sendR({t:'emo',i:i});}catch(e){}}
 function netMsg(m){
+  if(m.t==='emo'){if(typeof m.i==='number')emoShow(false,m.i);return;}
   if(m.t==='pi'){sendU({t:'po',a:m.a});return;}
   if(m.t==='po'){const v=(performance.now()-m.a)/1000;if(v>=0&&v<5){net.ping=net.pp?net.ping*.7+v*.3:v;net.pp=1;}return;}
   if(m.t==='in'){if(!net.pp&&m.he){const v=G.time-m.he;if(v>=0&&v<5)net.ping=net.ping?net.ping*.8+v*.2:v;}net.remote.pt=m.pt;net.remote.mx=m.mx;net.remote.mz=m.mz;net.remote.pp=typeof m.px==='number';if(net.remote.pp){net.remote.px=m.px;net.remote.pz=m.pz;net.remote.ep=m.ep;}}
@@ -2280,6 +2339,7 @@ window.addEventListener('keydown',e=>{if(keyCapture(e))return;
     else if(c==='Slash')hin('pressA',1);else if(c==='Period')hin('pressB',1);else if(P2S[c])hin('sk',1,P2S[c]);
     return;
   }
+  if(G.mode==='net'){const em={Digit8:0,Digit9:1,Digit0:2,Minus:3,Equal:4}[e.code];if(em!=null){emoSend(em);return;}}
   const dm=/^(Digit|Numpad)([1-7])$/.exec(e.code);if(dm)hin('sk',ME,SK[+dm[2]-1]);
   if(e.code==='KeyQ')hin('sk',ME,'sig');
   if(e.code==='KeyE'||e.code==='KeyI')hin('pass');
@@ -3438,7 +3498,7 @@ function showLobby(fromNet){
   showInfo(P[0].ch);
   const mBox=$('maps');
   const mSel=store.get('map','rand');
-  function mInfo(id){const m=MAPS.find(x=>x.id===id);$('mapInfo').textContent=id==='rand'?'매 경기 12개 맵 중 랜덤':(m.name+' — '+m.ref+' 스타일');}
+  function mInfo(id){const m=MAPS.find(x=>x.id===id);$('mapInfo').textContent=id==='rand'?'매 경기 '+MAPS.length+'개 맵 중 랜덤':(m.name+' — '+m.ref+' 스타일');}
   [{id:'rand',name:'🎲 랜덤'}].concat(MAPS).forEach(m=>{
     const d=document.createElement('button');d.className='chip'+((MAPS.some(x=>x.id===mSel)?mSel:'rand')===m.id?' sel':'');d.textContent=m.name.split(' (')[0];
     d.addEventListener('click',()=>{store.set('map',m.id);mBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');mInfo(m.id);if(m.id!=='rand')applyMap(m.id);});
@@ -3482,7 +3542,7 @@ function showLobby(fromNet){
   const NORTC='<div class="cinfo">⚠️ 지금 이 화면은 직접 연결(WebRTC)을 막고 있어요. Claude 앱·카톡 안이 아니라 <b>크롬(또는 사파리) 브라우저</b>에서 이 게임 링크를 열고 다시 눌러주세요.</div>';
   const NOROOM='<div class="cinfo">⚠️ 이 화면에서는 방 기능을 쓸 수 없어요.<br>· 파일(index.html)이나 카톡 링크로 열었다면 → Claude 앱에서 <b>공유받은 게임 페이지</b>로 열어주세요.<br>· 공개 링크(로그인 없이 보는 링크)로는 연결이 안 돼요. 방장이 공유 메뉴에서 친구를 <b>직접 초대</b>해야 하고, 친구도 Claude에 로그인해 있어야 해요.<br>· 초대가 안 되면: 둘 다 <b>크롬 브라우저</b>로 이 링크를 열고, 방장이 "방 만들기 → 직접 연결 모드"로 코드를 보내주세요.</div>';
   $('netHostBtn').addEventListener('click',async()=>{
-    NL.length=0;sgStop();if(net.pc||net.kind)netClose();
+    NL.length=0;qmStop();sgStop();if(net.pc||net.kind)netClose();
     nbox.innerHTML='<div class="cinfo">방 만드는 중…</div>';
     if(await getRoomApi()){
       try{const code=await roomEnter('host',String(1000+Math.floor(Math.random()*9000)));
@@ -3512,8 +3572,16 @@ function showLobby(fromNet){
       $('connBtn').onclick=async()=>{try{await netHostAccept($('ansTa').value);$('netMsg').textContent='연결 중… 잠시만요';}catch(e){$('netMsg').textContent='응답 코드가 올바르지 않아요.';}};
     }catch(e){nbox.innerHTML=NORTC;}
   }
+  $('qmBtn').addEventListener('click',async()=>{
+    NL.length=0;qmStop();sgStop();if(net.pc||net.kind)netClose();
+    if(typeof RTCPeerConnection==='undefined'){nbox.innerHTML=NORTC;return;}
+    nbox.innerHTML='<div class="cinfo" id="qmSt">매칭 서버 연결 중…</div><button class="chip" id="qmCancel">취소</button><pre id="netLog" class="nlog"></pre>';
+    const st=t=>{const e=$('qmSt');if(e)e.textContent=t;};
+    $('qmCancel').onclick=()=>{qmStop();sgStop();if(net.pc&&!net.open)netClose();nbox.innerHTML='';refreshNet('빠른 대전 취소');};
+    try{await qmStart(st);}catch(e){st(String(e.message||e));}
+  });
   $('netJoinBtn').addEventListener('click',async()=>{
-    NL.length=0;sgStop();if(net.pc||net.kind)netClose();
+    NL.length=0;qmStop();sgStop();if(net.pc||net.kind)netClose();
     nbox.innerHTML='<div class="cinfo">연결 준비 중…</div>';
     const api=await getRoomApi();
     if(!api&&typeof RTCPeerConnection==='undefined'){nbox.innerHTML=NOROOM;return;}
@@ -3551,6 +3619,7 @@ function showLobby(fromNet){
   {const zc=$('zoomChk');if(zc){zc.checked=zoomFx;zc.addEventListener('change',()=>{zoomFx=zc.checked;store.set('zoomFx',zoomFx);});}}
   const chk=$('sndChk');chk.checked=!!profile.snd;
   chk.addEventListener('change',()=>{profile.snd=chk.checked;store.set('snd',profile.snd);});
+  document.querySelectorAll('#emoBar [data-emo]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();emoSend(+b.dataset.emo);b.blur();}));
   {const kb=$('keyBtn');if(kb)kb.onclick=e=>{e.preventDefault();keyWait=null;keyRender();$('keyOv').classList.remove('hidden');};}
   {const mc=$('musChk');if(mc){mc.checked=MUS.on;mc.addEventListener('change',()=>{MUS.on=mc.checked;store.set('music',MUS.on);if(MUS.on)ctx();});}}
   $('resetStats').addEventListener('click',()=>{stats={easy:[0,0],normal:[0,0],hard:[0,0],insane:[0,0]};store.set('stats',stats);renderStats();});
@@ -3661,7 +3730,7 @@ function updSkills(){
   const h=P[ME];if(skME!==ME||skCh!==h.ch.id){skME=ME;skCh=h.ch.id;applyChars();}
   for(const k of SK){
     const e=skEls[k],cd=h.cd[k];
-    e.className='sk'+(cd>0?' cd':(skillOK(h,k)?'':' na'));
+    e.className='sk'+(k==='sig'?' sigb':'')+(cd>0?' cd':(skillOK(h,k)?'':' na'));
     e.lastChild.style.height=cd>0?(cd/cdOf(h,k)*100)+'%':'0';
   }
 }
@@ -3694,14 +3763,17 @@ function loop(now){
     else if(G.off!==tm(ME))setTip(G.n4?'Space 블록 · K 스틸 · E 수비 선수 전환':'Space = 블록 점프 (슛 타이밍에) · K = 스틸');
     else setTip('');
     updButtons();updSkills();updOpp();updShotClock();updBeat(dt);updHype(dt);
+    {const eb=$('emoBar'),v=G.mode==='net'&&net.open?'flex':'none';if(eb&&eb.style.display!==v)eb.style.display=v;}
     if(G.mode==='practice'&&!G._pd){G._pd=1;pracDraw();}
-  }else setTip('');
+  }else{setTip('');const eb=$('emoBar');if(eb&&eb.style.display!=='none')eb.style.display='none';}
+  // 빠른 대전 방장: 연결되면 상대 캐릭터를 받은 뒤 자동으로 매치 시작
+  if(QM.auto&&net.open&&net.role==='host'&&G.state==='menu'){QM.auto=false;setTimeout(()=>{if(net.open&&G.state==='menu')$('startBtn').click();},1500);}
   if(G.net==='host')netHostTick(dt);
   cineTick(dt);render(dt);
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__AC=()=>ctx();window.__g={mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__AC=()=>ctx();window.__g={emoSend,emoShow,qmStart,qmStop,QM,mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
