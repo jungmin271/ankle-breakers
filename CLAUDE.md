@@ -6,7 +6,7 @@
 - 검사: `sh tools/setup.sh` 후 /tmp/t에서 fuzz.js(SEED, GAMES), det(결정성·재생 일치), lat(직접 연결 지연: LAT JIT FPS LOSS), run, bot, lobby, twop, net, room, maps, combo, dunk, audio, team, prac, xp, drib 실행.
 - 포즈 확인: pose.js(미니 THREE로 관절 좌표 덤프) → pose.py(간이 그림). 실제 3D 렌더는 샌드박스에서 불가, 실기기 확인 필요.
 - 직접 연결 지연: 60Hz 전송, 진짜 핑퐁, 도착 흔들림 기반 버퍼(고정 0.1초 제거). 시뮬 왕복 60ms에서 상대 지연 170→70ms.
-- 4자리 코드(GitHub Pages): PeerJS 공개 서버(0.peerjs.com)는 짝짓기만, 연결 후 끊음. 실패 시 수동 코드 연결 예비. 검사 tools/sig.js
+- 4자리 코드(GitHub Pages): PeerJS 공개 서버(0.peerjs.com) + 예비 MQTT(broker.emqx.io·broker.hivemq.com 웹소켓, mqConn 직접 구현 3.1.1 QoS0) 동시 사용 → 먼저 온 sdp 사용, 짝짓기만 하고 연결 후 끊음. 토픽 ankleb1/<코드>/h(방장)·/g/<gid>(참가자), 같은 참가자는 gid로 묶음. 참가 중복 클릭은 JOIN.cancel. 실패 시 수동 코드 연결. 검사 tools/sig.js, 로컬 MQTT는 aedes로 브라우저 2개 검사(PeerJS 차단 상태에서 연결 확인). 실기기 확인 필요
 - 결정적 시뮬레이션: 경기용 무작위는 시드 난수 R()(Math.random 금지, 연출·소리만 Math.random). 삼각·지수 함수는 DM.*(사칙연산+sqrt, 엔진 간 동일). 사람 입력은 hin()→다음 step 시작에 실행, REC(seed·설정·입력·1초마다 지문)로 기록, newGame({seed,chars,map,t0,tape})로 재생. newGame에서 선수·공·AI·G 진행값 초기화. 새 sim 코드에 Math.sin 등·Math.random 쓰지 말 것 → det.js로 확인.
 - 미해결: 직접 연결 실기기 핑 미검증(TURN 없음 → 대칭 NAT면 연결 실패 가능), 친구와 2v2.
 - 레그스루 기울기: 몸 전체·상체가 이동 방향(burst 좌우 성분 → p.legSide) 쪽으로. 검사 tools/legpose.js
