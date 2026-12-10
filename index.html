@@ -530,7 +530,7 @@ const CHARS={
     sig:{name:'히트 업',cd:26,star:5,desc:'8초간 슛 퍼펙트 구간이 2배로 넓어지고 수비 방해가 절반이 된다.'}},
   rock:{id:'rock',name:'락',en:'ROCK',role:'인사이드 센터',desc:'골밑의 벽. 느리지만 막고 찍는다.',
     spd:0.95,shot:0.01,three:-0.05,blk:1.3,stl:0,def:1.25,dunk:.07,hnd:1.2,scale:[1.12,1.08],band:0xa855f7,bars:[2,2,5,1],
-    sig:{name:'철벽 오라',cd:23,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
+    sig:{name:'철벽 오라',cd:20,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
   mirage:{id:'mirage',name:'미라지',en:'MIRAGE',role:'테크니션 핸들러',desc:'신기루 같은 핸들링. 스틸에 강하고 제치기에 능하다.',
     spd:1.04,shot:0,three:0,blk:.8,stl:0.03,def:.9,dunk:0,hnd:1.0,scale:[.94,.94],band:0xf472b6,bars:[4,3,3,5],
     sig:{name:'고스트 스핀',cd:13,star:2,desc:'스핀무브로 순간 돌파, 1초간 공 보호(스틸 불가). 완벽하면 상대가 멈춘다.'}}
@@ -555,7 +555,7 @@ Object.assign(CHARS,{
     sig:{name:'스카이 워크',cd:20,star:4,desc:'4초간 블록 확률 +35%·블록 타이밍 여유↑, 덩크 성공률 +12%.'}},
   pulse:{id:'pulse',name:'펄스',en:'PULSE',role:'리듬 가드',desc:'공 튀는 소리가 곧 박자. 드리블로 수비를 춤추게 한다.',
     spd:1.05,shot:.01,three:0,blk:.82,stl:.01,def:.92,dunk:-.03,hnd:.82,scale:[.93,.96],band:0xc084fc,bars:[4,3,2,5],lv:2,
-    sig:{name:'비트 드롭',cd:20,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
+    sig:{name:'비트 드롭',cd:18,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
   iron:{id:'iron',name:'아이언',en:'IRON',role:'락다운 수비수',desc:'한 번 붙으면 놓치지 않는 수비 장인.',
     spd:1.0,shot:-.02,three:-.03,blk:1.05,stl:.02,def:1.3,dunk:-.02,hnd:1.15,scale:[1.06,1.04],band:0x94a3b8,bars:[3,2,5,2],lv:4,
     sig:{name:'락다운',cd:20,star:4,desc:'3.5초간 붙은 상대(2.5m) 슛 방해 대폭↑, 발목 꺾기 면역, 수비 이동속도 +12%.'}},
@@ -1358,6 +1358,13 @@ function foeHolder(p){if(ball.mode==='held'){const h=P[ball.holder];if(h&&tm(h.i
 function shotFoe(p){if(!G.n4)return P[1-p.i];let b=null,bd=1e9;for(const q of P){if(tm(q.i)===tm(p.i))continue;const d=dist(p,q)-(q.jumpT>0?1.2:0);if(d<bd){bd=d;b=q;}}return b;}
 function setChar(p,id){const c=CHARS[id]||CHARS.jet;p.ch=c;p.spd=c.spd;p.g.scale.set(c.scale[0],c.scale[1],c.scale[0]);applyLook(p,c.id);}
 (function(){const sv=store.get('char','jet');setChar(P[0],CHARS[sv]?sv:'jet');setChar(P[1],'ray');setChar(PA[2],'rock');setChar(PA[3],'blade');setTeamMode(false);})();
+// AI 캐릭터별 성격(jp 블록 점프 성향): dr 돌파 확률 · p3 3점 시도 확률 · r 미드레인지 거리 · sk 기술 사용 · fk 페이크 · st 스틸 · gap 수비 간격(작을수록 붙음)
+const AIP_D={dr:.5,p3:.15,r:[4.6,6.4],sk:1,fk:1,st:1,gap:1,jp:1};
+const AIP={jet:{dr:.65,p3:.15,r:[4.8,6.2],sk:1.2},ray:{dr:.35,p3:.3,r:[5.2,6.4],fk:.8},rock:{dr:.45,p3:.05,r:[4.6,6.4],jp:1.5},
+  mirage:{dr:.55,p3:.15,sk:1.5,fk:1.3},blade:{dr:.5,p3:.12,st:1.1},titan:{dr:.6,p3:.03,r:[4.5,6.2],jp:1.35},
+  orion:{dr:.4,p3:.3,r:[5,6.4]},vex:{dr:.5,p3:.15,fk:1.5},nova:{dr:.5,p3:.12,r:[4.6,6.4],jp:1.8},pulse:{dr:.55,p3:.15,sk:1.7,fk:1.2},
+  iron:{dr:.45,p3:.1,st:1.1,gap:.85},ember:{dr:.35,p3:.3,r:[5.2,6.4],fk:1.2}};
+const aip=p=>Object.assign({},AIP_D,AIP[p.ch.id]||{});
 const AI0=()=>({plan:'drive',t:0,side:1,sideT:0,faked:false,sx:0,sz:0,tgt:SWEET,jd:false,jAt:1,jWill:false,jdone:false,bitDec:false});
 const AIS=[0,1,2,3].map(AI0);
 let ai=AIS[1];
@@ -2764,12 +2771,12 @@ function aiThink(dt,idx){
     }
     ai.t-=dt;ai.sideT-=dt;
     if(ai.t<=0){
-      ai.plan=R()<.5?'drive':'pull';ai.t=rand(1.3,2.5);ai.faked=false;
-      const ang=rand(-1.2,1.2),r=rand(4.6,6.4);ai.sx=HX+DM.sin(ang)*r;ai.sz=HZ+DM.cos(ang)*r;
+      const pp=aip(me);ai.plan=R()<pp.dr?'drive':'pull';ai.t=rand(1.3,2.5);ai.faked=false;
+      const ang=rand(-1.2,1.2),t3=R()<pp.p3,r=t3?rand(ARC+.25,ARC+.8):rand(pp.r[0],pp.r[1]);if(t3)ai.t+=1;ai.sx=HX+DM.sin(ang)*r;ai.sz=HZ+DM.cos(ang)*r;
     }
     if(ai.sideT<=0){ai.side*=-1;ai.sideT=rand(.5,1.1);}
     const dd=dist(me,op),dh=DM.hypot(me.x-HX,me.z-HZ);
-    const sk=d.skillP;
+    const PP=aip(me),sk=d.skillP*PP.sk;
     if(G.n4&&aiPass(dt,me,dd,dh,d))return {mx:0,mz:0};
     if(G.n4){const sc=P[me.i^2];if(sc.screenT>0&&dist(sc,me)<3){ai.plan='drive';ai.side=sc.x>me.x?1:-1;ai.t=Math.max(ai.t,1.2);}}
     if((ai.plan==='drive'||me.slamT>0)&&dh<(me.slamT>0?6.3:3.5)&&R()<sk*dt*2*(me.slamT>0?3:1)*(me.lastT<1.2&&(me.lastK==='cross'||me.lastK==='leg'||me.lastK==='dash'||me.lastK==='spin')?4:1)&&useSkill(me,'dunk'))return {mx:0,mz:0};
@@ -2799,8 +2806,8 @@ function aiThink(dt,idx){
     }
     let shoot=false;
     if(ai.plan==='drive'){toward(HX+ai.side*1.2,HZ+1.6);if(dh<2.9)shoot=true;}
-    else{toward(ai.sx,ai.sz,.3);if(DM.hypot(ai.sx-me.x,ai.sz-me.z)<.5||ai.t<.5)shoot=true;}
-    if(!ai.faked&&dd<2.3&&R()<dt*.9){ai.faked=true;doFake(me);return {mx:0,mz:0};}
+    else{toward(ai.sx,ai.sz,.3);if(DM.hypot(ai.sx-me.x,ai.sz-me.z)<.5||(ai.t<.5&&(dh<ARC||PP.p3>=.3)))shoot=true;}
+    if(!ai.faked&&dd<2.3&&R()<dt*.9*PP.fk){ai.faked=true;doFake(me);return {mx:0,mz:0};}
     if(shoot&&me.ch.id==='ray'&&me.cd.sig<=0&&me.hotT<=0)useSkill(me,'sig');
     if(shoot&&me.ch.id==='ember'&&me.cd.sig<=0&&me.clutchT<=0)useSkill(me,'sig');
     if(shoot&&dd<1.9&&me.openT<=0&&me.fadeT<=0&&R()<sk*dt*4){
@@ -2814,7 +2821,7 @@ function aiThink(dt,idx){
   }
   if(ball.mode==='held'&&op.hasBall){
     let dx=HX-op.x,dz=HZ-op.z;const l=DM.hypot(dx,dz)||1;dx/=l;dz/=l;
-    const gap=op.shootPhase==='charge'?.85:1.15;
+    const PD=aip(me),gap=(op.shootPhase==='charge'?.85:1.15)*PD.gap;
     const gx=op.x+dx*gap,gz=op.z+dz*gap;
     toward(gx,gz,.08);
     if(!prac&&DM.hypot(gx-me.x,gz-me.z)>2.4&&R()<d.skillP*dt*3)useSkill(me,'dash',gx-me.x,gz-me.z);
@@ -2830,9 +2837,9 @@ function aiThink(dt,idx){
       else if(id==='nova'&&(op.shootPhase==='charge'||DM.hypot(op.x-HX,op.z-HZ)<3.5)&&dd<2.8&&R()<d.skillP*dt*4)useSkill(me,'sig');
       else if(id==='orion'&&DM.hypot(gx-me.x,gz-me.z)>3&&R()<d.skillP*dt*2)useSkill(me,'sig',gx-me.x,gz-me.z);
     }
-    if(!prac&&dd<(me.stlT>0?1.8:1.3)&&me.stealCd<=0&&R()<d.steal*dt)doSteal(me);
+    if(!prac&&dd<(me.stlT>0?1.8:1.3)&&me.stealCd<=0&&R()<d.steal*PD.st*dt)doSteal(me);
     if(op.shootPhase==='charge'&&dd<3){
-      if(!ai.jd){ai.jd=true;ai.jdone=false;ai.jWill=R()<d.jumpP;ai.jAt=clamp(SWEET-.1+gauss()*d.jumpNoise,.25,1.1);}
+      if(!ai.jd){ai.jd=true;ai.jdone=false;ai.jWill=R()<Math.min(.95,d.jumpP*PD.jp);ai.jAt=clamp(SWEET-.1+gauss()*d.jumpNoise,.25,1.1);}
       if(ai.jWill&&!ai.jdone&&op.charge>=ai.jAt&&!prac){ai.jdone=true;doJump(me);}
     }else if(op.shootPhase!=='charge'){ai.jd=false;}
     if(op.fakeT>0&&!ai.bitDec){ai.bitDec=true;if(!prac&&R()<d.bite&&dd<3)doJump(me);}
