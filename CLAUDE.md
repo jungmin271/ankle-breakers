@@ -27,3 +27,4 @@
 - 커리어: 나만의 선수(기본 캐릭터 선택) + 성장 포인트 6능력치(CAT, applyBoost → ch 사본, REC.boost로 재생 일치) · 8팀 리그 7주 라운드로빈(carPairs, 다른 경기는 carSim 평점 로지스틱) → 상위 4팀 플레이오프(준결승·결승) → 다음 시즌 라이벌 강화. 저장 'career'. 승 +3·패 +1·스타일 A↑ +1·우승 보너스. 화면 carHub(#career). 검사 tools/e2e/career.js(Playwright, THREE=three.min.js 경로)
 - 키 변경: KM(저장 'keys') → KRV(사용자 키→기본 키, 빠진 기본 키는 '_' 무시). keydown/keyup 맨 앞에서 e.code 바꿔 기존 처리 재사용. 2p는 기본 키. 화면 #keyOv(⌨️ 키 설정)
 - 고유스킬 쿨: 13~34초(기본기 2.5~5초와 차별, 경기당 2~3회 목표), 경기 시작 시 절반 충전(cd.sig=cd*.5), 연습 모드는 쿨×0.35·즉시 사용. 검사 tools/sigcnt.js. 오리온 AI는 꺾기 확실하지 않아도 낮은 확률로 블링크
+- 덩크·블록 연출: cine(kind,x,y,z,team,big,txt) 화면만(흔들림 CINE.sh·림 출렁임·파편 36개 풀·#stamp 큰 글자, 큰 장면은 slowT .35). G.silent면 생략, 온라인은 outQ 'cine'로 손님에게. 클래스 .go는 버튼 스타일과 겹치니 .on 사용
