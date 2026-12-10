@@ -28,3 +28,4 @@
 - 키 변경: KM(저장 'keys') → KRV(사용자 키→기본 키, 빠진 기본 키는 '_' 무시). keydown/keyup 맨 앞에서 e.code 바꿔 기존 처리 재사용. 2p는 기본 키. 화면 #keyOv(⌨️ 키 설정)
 - 고유스킬 쿨: 13~34초(기본기 2.5~5초와 차별, 경기당 2~3회 목표), 경기 시작 시 절반 충전(cd.sig=cd*.5), 연습 모드는 쿨×0.35·즉시 사용. 검사 tools/sigcnt.js. 오리온 AI는 꺾기 확실하지 않아도 낮은 확률로 블링크
 - 덩크·블록 연출: cine(kind,x,y,z,team,big,txt) 화면만(흔들림 CINE.sh·림 출렁임·파편 36개 풀·#stamp 큰 글자, 큰 장면은 slowT .35). G.silent면 생략, 온라인은 outQ 'cine'로 손님에게. 클래스 .go는 버튼 스타일과 겹치니 .on 사용
+- 커리어 확장: 라이벌(CAR.rival, 플레이오프에서 나를 떨어뜨린 팀 CAR.beatBy 또는 최강팀, 11점제·AR+.2·이기면 +2) · 경기 목표 CGOAL 8종(carGoal 시드 고정, 달성 +2) · 팀원 영입(SP 6, carMates 3명 중, CAR.duo면 2v2: chars [나,상대,팀원,carPartner]) · 기록 CAR.st/ss(CSTK, 최고 기록), hist.ppg. 옛 저장본은 carFix로 보정. 팀원 버튼은 data-mate(data-m은 메뉴 모드 버튼과 충돌)
