@@ -32,3 +32,6 @@
 - 앱(Capacitor 6): npm run build(scripts/build-www.js → www/, three.js 내장·SW 제거) → npx cap sync android. android/ 커밋됨, 아이콘 assets/→@capacitor/assets. 샌드박스는 Android SDK 다운로드 차단 → APK 빌드는 정민 PC(docs/app-build.md)
 - AI 성격: AIP[캐릭터](dr 돌파·p3 3점 시도·r 미드레인지 거리·sk 기술·fk 페이크·st 스틸·gap 수비 간격·jp 블록 점프), aip(p)로 기본값 AIP_D와 합침. 슈터(레이·오리온·엠버) 3점 많이, 빅맨(락·타이탄·노바) 골밑·블록 점프. 검사 tools/aistyle.js(캐릭터별 득점·3점 시도·덩크·스틸·꺾기), 밸런스 45~55%. dunk.js는 1초 안에 공 뺏기면 중간에 멈춤(검사 한계)
 - 온라인 득점 후 위치: startPoss마다 G.posN(공격권 번호) → 스냅샷 g[11] → 손님 'in'에 ep로 되돌려 보냄 → 방장은 ep가 같고 pause 끝났을 때만 손님 위치(px,pz) 반영(이전 공격권 때 늦게 온 위치로 옛 자리 끌려가던 버그). 검사 tools/netreset.js(손님→방장 150ms 지연)
+- 빠른 대전: qmStart — MQTT ankleb1/q에 2초마다 seek(id,v=QM_V), 상대 id가 더 크면 내가 방장(pjHost 후 ankleb1/m/<상대id>로 code 3번), 작으면 match 받아 pjJoin. 25초 응답 없으면 다시 찾기. 방장은 연결되면 QM.auto로 1.5초 뒤 매치 자동 시작. mqConn은 토픽 배열 구독 가능. QM_V 바꾸면 옛 버전과 안 섞임
+- 이모지 반응(온라인): #emoBar 5개(키 8 9 0 - =), sendR({t:'emo',i}), 1초에 1번, 내 것 왼쪽·상대 오른쪽(#emoMe/#emoOp)
+- 맵 13개: sakura(벚꽃 공원, 꽃잎 파티클) · garage(지하 주차장, 기둥·차). 맵 수 바뀌면 오늘의 챌린지 맵도 바뀜
