@@ -35,3 +35,4 @@
 - 빠른 대전: qmStart — MQTT ankleb1/q에 2초마다 seek(id,v=QM_V), 상대 id가 더 크면 내가 방장(pjHost 후 ankleb1/m/<상대id>로 code 3번), 작으면 match 받아 pjJoin. 25초 응답 없으면 다시 찾기. 방장은 연결되면 QM.auto로 1.5초 뒤 매치 자동 시작. mqConn은 토픽 배열 구독 가능. QM_V 바꾸면 옛 버전과 안 섞임
 - 이모지 반응(온라인): #emoBar 5개(키 8 9 0 - =), sendR({t:'emo',i}), 1초에 1번, 내 것 왼쪽·상대 오른쪽(#emoMe/#emoOp)
 - 맵 13개: sakura(벚꽃 공원, 꽃잎 파티클) · garage(지하 주차장, 기둥·차). 맵 수 바뀌면 오늘의 챌린지 맵도 바뀜
+- 화면 보간: loop에서 step 전 savePrev()(선수 x,y,z,ang·공), RA=acc/FIX로 render만 보간(1.5m 넘게 튀면 즉시 이동). 120/90Hz·흔들리는 60Hz에서 끊김 제거. 손님(guestFrame)·하이라이트는 RA=1
