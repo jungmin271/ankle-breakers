@@ -31,3 +31,4 @@
 - 커리어 확장: 라이벌(CAR.rival, 플레이오프에서 나를 떨어뜨린 팀 CAR.beatBy 또는 최강팀, 11점제·AR+.2·이기면 +2) · 경기 목표 CGOAL 8종(carGoal 시드 고정, 달성 +2) · 팀원 영입(SP 6, carMates 3명 중, CAR.duo면 2v2: chars [나,상대,팀원,carPartner]) · 기록 CAR.st/ss(CSTK, 최고 기록), hist.ppg. 옛 저장본은 carFix로 보정. 팀원 버튼은 data-mate(data-m은 메뉴 모드 버튼과 충돌)
 - 앱(Capacitor 6): npm run build(scripts/build-www.js → www/, three.js 내장·SW 제거) → npx cap sync android. android/ 커밋됨, 아이콘 assets/→@capacitor/assets. 샌드박스는 Android SDK 다운로드 차단 → APK 빌드는 정민 PC(docs/app-build.md)
 - AI 성격: AIP[캐릭터](dr 돌파·p3 3점 시도·r 미드레인지 거리·sk 기술·fk 페이크·st 스틸·gap 수비 간격·jp 블록 점프), aip(p)로 기본값 AIP_D와 합침. 슈터(레이·오리온·엠버) 3점 많이, 빅맨(락·타이탄·노바) 골밑·블록 점프. 검사 tools/aistyle.js(캐릭터별 득점·3점 시도·덩크·스틸·꺾기), 밸런스 45~55%. dunk.js는 1초 안에 공 뺏기면 중간에 멈춤(검사 한계)
+- 온라인 득점 후 위치: startPoss마다 G.posN(공격권 번호) → 스냅샷 g[11] → 손님 'in'에 ep로 되돌려 보냄 → 방장은 ep가 같고 pause 끝났을 때만 손님 위치(px,pz) 반영(이전 공격권 때 늦게 온 위치로 옛 자리 끌려가던 버그). 검사 tools/netreset.js(손님→방장 150ms 지연)
