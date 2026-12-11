@@ -37,3 +37,4 @@
 - 맵 13개: sakura(벚꽃 공원, 꽃잎 파티클) · garage(지하 주차장, 기둥·차). 맵 수 바뀌면 오늘의 챌린지 맵도 바뀜
 - 화면 보간: loop에서 step 전 savePrev()(선수 x,y,z,ang·공), RA=acc/FIX로 render만 보간(1.5m 넘게 튀면 즉시 이동). 120/90Hz·흔들리는 60Hz에서 끊김 제거. 손님(guestFrame)·하이라이트는 RA=1
 - PeerJS 서버 검사 강화(2026-12): OFFER/ANSWER payload가 진짜 PeerJS 모양(sdp{sdp:'v=0\\r\\n'}·type·connectionId·label·reliable·serialization) 아니면 보낸 쪽 끊음(1000) → sgWrap으로 봉투. 예비 MQTT는 PeerJS 되면 안 기다림(mqBus 첫 성공에 resolve, SGS로 옛 세션 정리). 실서버 검사 tools/e2e/realsig.js
+- 공 등급(BALLS.tier): 1 이펙트(blaze11·thunder14·bloom17: 튈 때 터짐·꼬리) · 2 레전드(galaxy21: +궤도 장식·발밑 오라 bAura) · 3 신화(volcano25·storm32·abyss40·phoenix50: +불씨·3점 전용 연출 finStart/finTick, 카메라 무빙 FIN.cam, 화면 #finOv). 모두 화면 전용(ballFx는 render에서 화면 공 높이로 튐 감지 → 손님·하이라이트 동일), threeFx에서 내 팀 3점일 때만, G.silent면 생략. 메뉴에서 신화 공 누르면 미리보기(ballPreview). xpNeed는 Lv10 이후 +25씩. 저지 색 Lv12~36 추가
