@@ -646,6 +646,12 @@ const store={
 const COLORS=[0x3b82f6,0x22c55e,0xa855f7,0xf59e0b,0x06b6d4,0xe5e7eb];
 const XCOLORS=[{c:0xdc2626,lv:2,n:'산타 레드'},{c:0x111827,lv:4,n:'블랙'},{c:0xd4a017,lv:6,n:'골드'},{c:0xec4899,lv:8,n:'핑크'},{c:0x7c3aed,lv:12,n:'바이올렛'},{c:0x0ea5e9,lv:16,n:'스카이'},{c:0xf97316,lv:23,n:'라바'},{c:0x0f766e,lv:28,n:'에메랄드'},{c:0xf8fafc,lv:36,n:'화이트'}];
 const PROG=(()=>{const p=store.get('prog',{lv:1,xp:0,tut:false});if(!(p.lv>=1))p.lv=1;if(!(p.xp>=0))p.xp=0;return p;})();
+/* 개발자 기기: 비밀 코드(?dev=코드 주소 또는 닉네임 칸에 입력)를 넣은 기기는 모든 해금을 최고 레벨로 봄(진짜 XP·레벨은 그대로). ?dev=off로 끔 */
+const devHash=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+const DEV_H='4vmxgrv7nu';let DEV=!!store.get('dev',0);
+function devTry(s){s=String(s||'').trim();if(s&&devHash(s)===DEV_H){DEV=true;store.set('dev',1);return true;}return false;}
+try{const q=new URLSearchParams(location.search).get('dev');if(q==='off'){DEV=false;store.set('dev',0);}else if(q)devTry(q);}catch(e){}
+const ULV=()=>DEV?99:PROG.lv;   // 해금 판정용 레벨
 const xpNeed=lv=>120+60*(Math.min(lv,10)-1)+25*Math.max(0,lv-10);   // Lv10까지 +60, 이후 +25씩(고레벨 공까지 갈 수 있게)
 function gainXP(n){const before=PROG.lv,un=[];PROG.xp+=Math.max(0,Math.round(n));
   while(PROG.xp>=xpNeed(PROG.lv)){PROG.xp-=xpNeed(PROG.lv);PROG.lv++;
@@ -1767,17 +1773,17 @@ function showXP(winner){
   if(res.up){SFX.crowd&&SFX.crowd();vib([40,40,80]);}
   renderProg();
 }
-function xpBarHTML(){const need=xpNeed(PROG.lv);return '<div class="xpbar"><i style="width:'+Math.min(100,PROG.xp/need*100).toFixed(0)+'%"></i><span>Lv '+PROG.lv+' · '+PROG.xp+' / '+need+'</span></div>';}
+function xpBarHTML(){const need=xpNeed(PROG.lv);return '<div class="xpbar"><i style="width:'+Math.min(100,PROG.xp/need*100).toFixed(0)+'%"></i><span>Lv '+PROG.lv+' · '+PROG.xp+' / '+need+(DEV?' · DEV 전체 해금':'')+'</span></div>';}
 function renderProg(){
   const el=$('progBox');if(el)el.innerHTML=xpBarHTML();
   const br=$('ballRow');if(br){br.innerHTML='';const cur=store.get('ball','classic');
-    for(const k in BALLS){const B=BALLS[k],ok=PROG.lv>=B.lv,b=document.createElement('button');
+    for(const k in BALLS){const B=BALLS[k],ok=ULV()>=B.lv,b=document.createElement('button');
       const ic=['','🔥 ','✨ ','👑 '][B.tier||0];
       b.className='chip'+(cur===k?' sel':'')+(ok?'':' lock')+(B.tier>=3?' myth':'');b.textContent=(ok?'':'🔒 ')+ic+B.name+(ok?'':' (Lv'+B.lv+')');
       b.title=['','튀길 때·날아갈 때 이펙트','이펙트 + 공 궤도 장식 · 발밑 오라','이펙트 + 오라 + 3점 성공 전용 연출'][B.tier||0];
       b.onclick=()=>{if(!ok){toast('Lv '+B.lv+'에 해금돼요'+(B.fin?' · 연출 미리보기':''),'warn');if(B.fin)ballPreview(k);return;}setBall(k);renderProg();if(B.fin)ballPreview(k);};br.appendChild(b);}}
   const sw=$('swatches');if(sw){sw.querySelectorAll('.sw.x').forEach(e=>e.remove());
-    for(const x of XCOLORS){const d=document.createElement('div');const ok=PROG.lv>=x.lv;d.className='sw x'+(profile.color===x.c?' sel':'')+(ok?'':' lock');
+    for(const x of XCOLORS){const d=document.createElement('div');const ok=ULV()>=x.lv;d.className='sw x'+(profile.color===x.c?' sel':'')+(ok?'':' lock');
       d.style.background='#'+x.c.toString(16).padStart(6,'0');d.title=ok?x.n:('Lv '+x.lv+' 해금');if(!ok)d.textContent='🔒';
       d.onclick=()=>{if(!ok){toast(x.n+' · Lv '+x.lv+'에 해금','warn');return;}profile.color=x.c;store.set('color',x.c);P[0].body.material.color.setHex(x.c);sw.querySelectorAll('.sw').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');};
       sw.appendChild(d);}}
@@ -2684,7 +2690,7 @@ function carFix(){ // 옛 저장본 보정
   if(!CAR)return;if(!CAR.st)CAR.st={g:0,best:{}};if(!CAR.ss)CAR.ss={g:0};for(const k of CSTK){CAR.st[k]=CAR.st[k]||0;CAR.ss[k]=CAR.ss[k]||0;CAR.st.best[k]=CAR.st.best[k]||0;}
   if(CAR.rival==null)carPickRival(null);if(CAR.duo==null)CAR.duo=false;}
 function carPickRival(beatBy){CAR.rival=beatBy>0?beatBy:1+CAR.riv.reduce((bi,v,i,a)=>v.rt>a[bi].rt?i:bi,0);}
-function carMates(){const r=carRng(600),ids=CHAR_IDS.filter(i=>i!==CAR.base&&(CHARS[i].lv||0)<=Math.max(PROG.lv,3));
+function carMates(){const r=carRng(600),ids=CHAR_IDS.filter(i=>i!==CAR.base&&(CHARS[i].lv||0)<=Math.max(ULV(),3));
   for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids.slice(0,3);}
 function carPartner(opp){const rv=CAR.riv[opp-1],ids=CHAR_IDS.filter(i=>i!==rv.id&&i!==CAR.base&&i!==CAR.mate);return ids[(opp*5+CAR.season*3)%ids.length];}
 const CTEAM=['썬더','블레이즈','타이드','바이퍼','코멧','록스','팬텀','레이븐','글래디','스톰','노마드'];
@@ -2763,7 +2769,7 @@ function carHub(){
   carFix();
   G.state='menu';$('over').classList.add('hidden');$('menu').classList.add('hidden');$('exitBtn').style.display='none';
   const card=$('carCard');$('career').classList.remove('hidden');
-  if(!CAR){const ok=CHAR_IDS.filter(i=>(CHARS[i].lv||0)<=PROG.lv);
+  if(!CAR){const ok=CHAR_IDS.filter(i=>(CHARS[i].lv||0)<=ULV());
     card.innerHTML='<h2>📈 커리어 시작</h2><p class="mut">기본 선수를 고르세요. 능력치는 경기하며 키웁니다.</p><div class="cpick">'+ok.map(i=>'<button data-c="'+i+'"><b>'+CHARS[i].name+'</b><small>'+CHARS[i].role+'</small></button>').join('')+'</div><button class="go sec" id="carBack">로비로</button>';
     card.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{carNew(b.dataset.c);carHub();});$('carBack').onclick=()=>showLobby();return;}
   const t=carTable(),nx=carNext(),o=carOvr(CAR);
@@ -3640,7 +3646,7 @@ function showLobby(fromNet){
 }
 (function initLobby(){
   const nick=$('nick');nick.value=profile.nick==='나'?'':profile.nick;
-  nick.addEventListener('input',()=>{profile.nick=nick.value.trim().slice(0,8)||'나';store.set('nick',profile.nick);ui();});
+  nick.addEventListener('input',()=>{if(devTry(nick.value)){nick.value=profile.nick==='나'?'':profile.nick;toast('🛠 개발자 기기: 전체 해금','good');renderProg();return;}profile.nick=nick.value.trim().slice(0,8)||'나';store.set('nick',profile.nick);ui();});
   const box=$('swatches');
   COLORS.forEach(c=>{
     const d=document.createElement('div');d.className='sw'+(c===profile.color?' sel':'');
@@ -3658,7 +3664,7 @@ function showLobby(fromNet){
   function showInfo(c){$('charInfo').innerHTML='<b>'+c.name+' · '+c.role+'</b><br>'+c.desc+'<br><b style="color:#fde68a">고유능력 '+c.sig.name+'</b> — '+c.sig.desc+'<br>쿨타임 '+c.sig.cd+'초 · 성능 '+'★'.repeat(c.sig.star)+'☆'.repeat(5-c.sig.star)+' (강할수록 쿨타임이 길다)';}
   CHAR_IDS.forEach(id=>{
     const c=CHARS[id],d=document.createElement('div');
-    const lk=()=>(c.lv||0)>PROG.lv;
+    const lk=()=>(c.lv||0)>ULV();
     d.className='ch'+(P[0].ch.id===id?' sel':'')+(lk()?' lock':'');
     d.innerHTML=(lk()?'<em class="lk">🔒 Lv '+c.lv+'</em>':'')+(c.lv?'<em class="nw">NEW</em>':'')+'<b>'+c.name+'</b><small>'+c.en+' · '+c.role+'</small>'+c.bars.map((v,i)=>'<div class="bar"><i>'+LAB[i]+'</i><u><s style="width:'+(v*20)+'%"></s></u></div>').join('')+'<div class="bar"><i>능력</i><span>'+c.sig.name+' · 쿨 '+c.sig.cd+'s</span></div>';
     d.addEventListener('click',()=>{
