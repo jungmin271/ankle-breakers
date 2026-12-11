@@ -29,7 +29,7 @@
 - 고유스킬 쿨: 13~34초(기본기 2.5~5초와 차별, 경기당 2~3회 목표), 경기 시작 시 절반 충전(cd.sig=cd*.5), 연습 모드는 쿨×0.35·즉시 사용. 검사 tools/sigcnt.js. 오리온 AI는 꺾기 확실하지 않아도 낮은 확률로 블링크
 - 덩크·블록 연출: cine(kind,x,y,z,team,big,txt) 화면만(흔들림 CINE.sh·림 출렁임·파편 36개 풀·#stamp 큰 글자, 큰 장면은 slowT .35). G.silent면 생략, 온라인은 outQ 'cine'로 손님에게. 클래스 .go는 버튼 스타일과 겹치니 .on 사용
 - 커리어 확장: 라이벌(CAR.rival, 플레이오프에서 나를 떨어뜨린 팀 CAR.beatBy 또는 최강팀, 11점제·AR+.2·이기면 +2) · 경기 목표 CGOAL 8종(carGoal 시드 고정, 달성 +2) · 팀원 영입(SP 6, carMates 3명 중, CAR.duo면 2v2: chars [나,상대,팀원,carPartner]) · 기록 CAR.st/ss(CSTK, 최고 기록), hist.ppg. 옛 저장본은 carFix로 보정. 팀원 버튼은 data-mate(data-m은 메뉴 모드 버튼과 충돌)
-- 앱(Capacitor 6): npm run build(scripts/build-www.js → www/, three.js 내장·SW 제거) → npx cap sync android. android/ 커밋됨, 아이콘 assets/→@capacitor/assets. 샌드박스는 Android SDK 다운로드 차단 → APK 빌드는 정민 PC(docs/app-build.md)
+- 앱(Capacitor 6): npm run build(scripts/build-www.js → www/, three.js 내장·SW 제거) → npx cap sync android. android/ 커밋됨, 아이콘 assets/→@capacitor/assets. 명령줄 APK 빌드 가능(JDK17+SDK, 외부 검사 환경, docs/app-build.md)
 - AI 성격: AIP[캐릭터](dr 돌파·p3 3점 시도·r 미드레인지 거리·sk 기술·fk 페이크·st 스틸·gap 수비 간격·jp 블록 점프), aip(p)로 기본값 AIP_D와 합침. 슈터(레이·오리온·엠버) 3점 많이, 빅맨(락·타이탄·노바) 골밑·블록 점프. 검사 tools/aistyle.js(캐릭터별 득점·3점 시도·덩크·스틸·꺾기), 밸런스 45~55%. dunk.js는 1초 안에 공 뺏기면 중간에 멈춤(검사 한계)
 - 온라인 득점 후 위치: startPoss마다 G.posN(공격권 번호) → 스냅샷 g[11] → 손님 'in'에 ep로 되돌려 보냄 → 방장은 ep가 같고 pause 끝났을 때만 손님 위치(px,pz) 반영(이전 공격권 때 늦게 온 위치로 옛 자리 끌려가던 버그). 검사 tools/netreset.js(손님→방장 150ms 지연)
 - 빠른 대전: qmStart — MQTT ankleb1/q에 2초마다 seek(id,v=QM_V), 상대 id가 더 크면 내가 방장(pjHost 후 ankleb1/m/<상대id>로 code 3번), 작으면 match 받아 pjJoin. 25초 응답 없으면 다시 찾기. 방장은 연결되면 QM.auto로 1.5초 뒤 매치 자동 시작. mqConn은 토픽 배열 구독 가능. QM_V 바꾸면 옛 버전과 안 섞임
@@ -38,3 +38,4 @@
 - 화면 보간: loop에서 step 전 savePrev()(선수 x,y,z,ang·공), RA=acc/FIX로 render만 보간(1.5m 넘게 튀면 즉시 이동). 120/90Hz·흔들리는 60Hz에서 끊김 제거. 손님(guestFrame)·하이라이트는 RA=1
 - PeerJS 서버 검사 강화(2026-12): OFFER/ANSWER payload가 진짜 PeerJS 모양(sdp{sdp:'v=0\\r\\n'}·type·connectionId·label·reliable·serialization) 아니면 보낸 쪽 끊음(1000) → sgWrap으로 봉투. 예비 MQTT는 PeerJS 되면 안 기다림(mqBus 첫 성공에 resolve, SGS로 옛 세션 정리). 실서버 검사 tools/e2e/realsig.js
 - 공 등급(BALLS.tier): 1 이펙트(blaze11·thunder14·bloom17: 튈 때 터짐·꼬리) · 2 레전드(galaxy21: +궤도 장식·발밑 오라 bAura) · 3 신화(volcano25·storm32·abyss40·phoenix50: +불씨·3점 전용 연출 finStart/finTick, 카메라 무빙 FIN.cam, 화면 #finOv). 모두 화면 전용(ballFx는 render에서 화면 공 높이로 튐 감지 → 손님·하이라이트 동일), threeFx에서 내 팀 3점일 때만, G.silent면 생략. 메뉴에서 신화 공 누르면 미리보기(ballPreview). xpNeed는 Lv10 이후 +25씩. 저지 색 Lv12~36 추가
+- 드리블 물리 수정: drSolve에 미는 속도 하한 vmin(튄 공이 손 높이까지 꼭 닿게, 못 닿으면 다음 박자에 손으로 순간이동하던 버그) · drStep 옆/앞 이동은 최소 K=max(td,min(.12,주기*.35))초(바닥 근처에서 기술 쓰면 한 프레임 0.7m 이동하던 버그). drib.js 프레임당 최대 이동 0.13m 이하

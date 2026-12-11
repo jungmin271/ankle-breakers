@@ -1482,7 +1482,7 @@ function finTick(dt){
 }
 // 공 미리보기(메뉴): 메뉴를 잠깐 숨기고 연출 재생
 function ballPreview(id){const B=BALLS[id];if(!B||!B.fin||FIN.t<9)return;const mn=$('menu');if(mn)mn.style.visibility='hidden';
-  const old=BALLID;BALLID=id;finStart(B.fin);setTimeout(()=>{BALLID=old;if(mn)mn.style.visibility='';},3200);}
+  const old=BALLID;BALLID=id;finStart(B.fin);setTimeout(()=>{if(BALLID===id)BALLID=store.get('ball',old);if(mn)mn.style.visibility='';},3200);}   // 그 사이 다른 공을 골랐으면 저장된 공으로
 function fxTick(dt){
   for(let i=fxq.length-1;i>=0;i--){fxq[i].t-=dt;if(fxq[i].t<=0){const f=fxq[i].f;fxq.splice(i,1);try{f();}catch(e){}}}
   for(const k in POOLS){
@@ -3295,8 +3295,10 @@ function drSolve(D1,D2,T){ // 손에서 D1 아래 바닥까지, 바닥에서 D2 
   const tot=v0=>{const td=(-v0+Math.sqrt(v0*v0+2*DRG*D1))/DRG,vi=v0+DRG*td,vu=DRE*vi;let tu;
     if(vu*vu>=2*DRG*D2)tu=(vu-Math.sqrt(vu*vu-2*DRG*D2))/DRG;else tu=vu/DRG+Math.sqrt(Math.max(0,2*(D2-vu*vu/(2*DRG))/DRG))*.0;
     return {td,tu,vi,vu,T:td+tu};};
-  let lo=0,hi=14,r=tot(0);
-  if(r.T>T){for(let i=0;i<30;i++){const m=(lo+hi)/2,q=tot(m);if(q.T>T)lo=m;else hi=m;}r=tot(hi);r.v0=hi;}else r.v0=0;
+  // 튀어 오른 공이 손 높이(D2)까지 꼭 닿도록 미는 속도 하한(못 닿으면 다음 박자에 공이 손으로 순간이동하던 버그)
+  const vmin=Math.sqrt(Math.max(0,2*DRG*D2/(DRE*DRE)-2*DRG*D1))*1.001;
+  let lo=vmin,hi=Math.max(14,vmin+1),r=tot(vmin);
+  if(r.T>T){for(let i=0;i<30;i++){const m=(lo+hi)/2,q=tot(m);if(q.T>T)lo=m;else hi=m;}r=tot(hi);r.v0=hi;}else r.v0=vmin;
   return DCACHE[k]=r;
 }
 // 기술별 드리블: 공이 지나가는 바닥 지점(옆, 앞), 손 바꾸기, 박자
@@ -3326,8 +3328,12 @@ function drStep(p,dt){
   const d=ball.dr;d.t+=dt;
   if(d.t>=d.td+d.tu){d.cur={s:d.top.s,f:d.top.f,y:d.top.y};drNew(p,'');}
   const q=ball.dr;let s,f,y;
-  if(q.t<q.td){const u=q.t/q.td;y=q.y0-(q.v0*q.t+.5*DRG*q.t*q.t);s=q.from.s+(q.bot.s-q.from.s)*u;f=q.from.f+(q.bot.f-q.from.f)*u;}
-  else{const tt=q.t-q.td,u=Math.min(1,tt/q.tu);y=.24+q.vu*tt-.5*DRG*tt*tt;s=q.bot.s+(q.top.s-q.bot.s)*u;f=q.bot.f+(q.top.f-q.bot.f)*u;
+  // 옆·앞 이동은 최소 K초에 걸쳐(공이 바닥 근처에서 기술을 쓰면 내려가는 시간이 아주 짧아 한 프레임에 순간이동하던 버그)
+  const K=Math.max(q.td,Math.min(.12,(q.td+q.tu)*.35)),TT=q.td+q.tu;
+  if(q.t<K){const u=q.t/K;s=q.from.s+(q.bot.s-q.from.s)*u;f=q.from.f+(q.bot.f-q.from.f)*u;}
+  else{const u=Math.min(1,(q.t-K)/Math.max(.001,TT-K));s=q.bot.s+(q.top.s-q.bot.s)*u;f=q.bot.f+(q.top.f-q.bot.f)*u;}
+  if(q.t<q.td){y=q.y0-(q.v0*q.t+.5*DRG*q.t*q.t);}
+  else{const tt=q.t-q.td;y=.24+q.vu*tt-.5*DRG*tt*tt;
     if(!q.hit){q.hit=true;if(G.state==='playing'&&G.pause<=0)SFX.bounce(clamp(q.vi/5.5,.25,1.2),HU(p)?1:.7,panX(p.x));}}
   y=Math.max(.24,y);
   q.cur={s,f,y};
