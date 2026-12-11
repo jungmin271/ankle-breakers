@@ -36,3 +36,4 @@
 - 이모지 반응(온라인): #emoBar 5개(키 8 9 0 - =), sendR({t:'emo',i}), 1초에 1번, 내 것 왼쪽·상대 오른쪽(#emoMe/#emoOp)
 - 맵 13개: sakura(벚꽃 공원, 꽃잎 파티클) · garage(지하 주차장, 기둥·차). 맵 수 바뀌면 오늘의 챌린지 맵도 바뀜
 - 화면 보간: loop에서 step 전 savePrev()(선수 x,y,z,ang·공), RA=acc/FIX로 render만 보간(1.5m 넘게 튀면 즉시 이동). 120/90Hz·흔들리는 60Hz에서 끊김 제거. 손님(guestFrame)·하이라이트는 RA=1
+- PeerJS 서버 검사 강화(2026-12): OFFER/ANSWER payload가 진짜 PeerJS 모양(sdp{sdp:'v=0\\r\\n'}·type·connectionId·label·reliable·serialization) 아니면 보낸 쪽 끊음(1000) → sgWrap으로 봉투. 예비 MQTT는 PeerJS 되면 안 기다림(mqBus 첫 성공에 resolve, SGS로 옛 세션 정리). 실서버 검사 tools/e2e/realsig.js

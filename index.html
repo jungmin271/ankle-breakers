@@ -1976,7 +1976,10 @@ function sgOpen(id,tok){return new Promise((res,rej)=>{
   ws.onerror=()=>fail(new Error('ws'));
   ws.onclose=e=>{if(!done)fail(new Error('ws'));else if(SG.ws===ws){SG.ws=null;nlog('서버 연결 끊김 ('+(e&&e.code)+(e&&e.reason?' '+String(e.reason).slice(0,30):'')+')');}};
 });}
-function sgSend(dst,type,payload){try{if(SG.ws&&SG.ws.readyState===1){SG.ws.send(JSON.stringify({type:type,dst:dst,payload:payload}));return true;}}catch(e){}return false;}
+/* PeerJS 공개 서버는 진짜 PeerJS 모양(sdp·type·connectionId·label…)이 아닌 OFFER/ANSWER를 받으면 보낸 쪽 연결을 끊음(1000) →
+   우리 내용(k,c)을 그 모양 봉투에 넣어 보냄. 받는 쪽은 p.k·p.c만 읽으므로 그대로 동작 */
+function sgWrap(type,pl){const o=Object.assign({},pl);o.sdp={sdp:'v=0\r\n',type:type==='ANSWER'?'answer':'offer'};o.type='data';o.connectionId=o.label='dc_ab1';o.reliable=false;o.serialization='binary';return o;}
+function sgSend(dst,type,payload){try{if(SG.ws&&SG.ws.readyState===1){SG.ws.send(JSON.stringify({type:type,dst:dst,payload:sgWrap(type,payload)}));return true;}}catch(e){}return false;}
 /* 예비 짝짓기: 공개 MQTT 브로커(웹소켓). PeerJS 서버가 끊거나 방을 못 찾을 때를 대비해 같이 사용.
    방장은 ankleb1/<코드>/h 구독, 참가자는 ankleb1/<코드>/g/<gid> 구독. 짝짓기 정보만 오가고 게임은 기존 직접 연결 */
 const MQ_URLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
@@ -2003,12 +2006,15 @@ function mqConn(url,sub,onMsg){return new Promise((res,rej)=>{
 });}
 // 여러 브로커에 동시에 붙고, 하나라도 되면 사용. 같은 메시지는 i로 중복 제거
 function mqBus(sub,onMsg){const seen=new Set(),bus={cs:[],pub(topic,obj){obj.i=obj.i||Math.random().toString(36).slice(2,10);let n=0;for(const c of bus.cs)if(!c.dead&&c.pub(topic,obj))n++;return n;},
-    close(){for(const c of bus.cs)c.close();bus.cs=[];},live(){return bus.cs.some(c=>!c.dead);}};
+    close(){bus.dead=true;for(const c of bus.cs)c.close();bus.cs=[];},live(){return bus.cs.some(c=>!c.dead);}};
   const h=(m,c)=>{if(!m||seen.has(m.i))return;seen.add(m.i);onMsg(m,c);};
-  return Promise.allSettled(MQ_URLS.map(u=>mqConn(u,sub,h).then(c=>{bus.cs.push(c);nlog('예비 서버 OK ('+c.host+')');return c;},e=>{nlog('예비 서버 실패 ('+u.split('/')[2]+')');throw e;})))
-    .then(()=>{if(!bus.cs.length)throw new Error('mq');return bus;});}
+  // 한 곳이라도 붙으면 바로 진행(나머지는 붙는 대로 추가), 모두 실패해야 실패
+  return new Promise((res,rej)=>{let left=MQ_URLS.length,done=false;if(!left)return rej(new Error('mq'));
+    const fin=()=>{if(--left===0&&!done){done=true;rej(new Error('mq'));}};
+    MQ_URLS.forEach(u=>mqConn(u,sub,h).then(c=>{if(bus.dead){c.close();return;}bus.cs.push(c);nlog('예비 서버 OK ('+c.host+')');if(!done){done=true;res(bus);}},
+      ()=>{nlog('예비 서버 실패 ('+u.split('/')[2]+')');fin();}));});}
 let hostWD=0,JOIN=null;
-function sgStop(){clearInterval(hostWD);sgClose();if(MQB){MQB.close();MQB=null;}if(JOIN){JOIN.cancel();JOIN=null;}}
+let SGS=0;function sgStop(){SGS++;clearInterval(hostWD);sgClose();if(MQB){MQB.close();MQB=null;}if(JOIN){JOIN.cancel();JOIN=null;}}
 async function pjHost(status){
   sgStop();
   let code='',pjOk=false;
@@ -2035,15 +2041,17 @@ async function pjHost(status){
   const onMq=m=>{if(!m.g)return;const gt='ankleb1/'+code+'/g/'+m.g;
     if(m.t==='OFFER'&&m.p&&m.p.k==='join')onJoin(m.g,(t,pl)=>MQB&&MQB.pub(gt,{t:t,p:pl}));
     else if(m.t==='ANSWER'&&m.p&&m.p.k==='sdp')onAns(m.g,m.p.c);};
-  try{MQB=await mqBus('ankleb1/'+code+'/h',onMq);}catch(e){MQB=null;}
-  if(!pjOk&&!MQB)throw new Error('서버 연결 실패');
+  const ses=SGS;let mqWait=false;
+  const mqStart=()=>{mqWait=true;return mqBus('ankleb1/'+code+'/h',onMq).then(b=>{mqWait=false;if(ses!==SGS)b.close();else{if(MQB&&MQB!==b)MQB.close();MQB=b;}},()=>{mqWait=false;});};
+  // PeerJS가 되면 예비 서버는 기다리지 않음(막힌 곳에서 8초 지연 방지)
+  if(pjOk)mqStart();else{await mqStart();if(!MQB)throw new Error('서버 연결 실패');}
   // 방장이 카톡 등으로 나갔다 오면 서버 연결이 끊겨 있을 수 있음 → 2초마다 확인해 같은 방 번호로 다시 붙음
   let reconn=false;
   hostWD=setInterval(async()=>{
     if(net.open){clearInterval(hostWD);return;}
     if(reconn)return;
-    if(!MQB||!MQB.live()){reconn=true;nlog('예비 서버 다시 연결');const old=MQB;MQB=null;if(old)old.close();
-      try{MQB=await mqBus('ankleb1/'+code+'/h',onMq);}catch(e){}reconn=false;return;}
+    if(!mqWait&&(!MQB||!MQB.live())){reconn=true;nlog('예비 서버 다시 연결');const old=MQB;MQB=null;if(old)old.close();
+      await mqStart();reconn=false;return;}
     if(!pjOk||SG.id!==id&&SG.ws||(SG.ws&&SG.ws.readyState<=1))return;
     reconn=true;nlog('서버 다시 연결');
     try{await sgOpen(id,tok);SG.on=onMsg;}catch(e){}
@@ -2072,10 +2080,12 @@ function pjJoin(code,status){
   const openPj=async()=>{if(reop||fin)return;reop=true;try{await sgOpen(myId);SG.on=onPj;pjOk=true;}catch(e){}reop=false;};
   const send=()=>{let n=0;if(sgSend(dst,'OFFER',{k:'join'}))n++;if(mq&&mq.pub(ht,{t:'OFFER',p:{k:'join'},g:gid}))n++;
     if(n)nlog('방장('+code+')에게 신호 보냄'+(mq?' ·'+(SG.ws?' PeerJS':'')+' 예비':''));else if(!SG.ws)openPj();};
-  await Promise.all([openPj(),mqBus('ankleb1/'+code+'/g/'+gid,m=>{
+  const pA=openPj(),pB=mqBus('ankleb1/'+code+'/g/'+gid,m=>{
       if(m.t==='OFFER'&&m.p&&m.p.k==='sdp')onSdp(m.p.c,a=>{if(mq)mq.pub(ht,{t:'ANSWER',p:{k:'sdp',c:a},g:gid});sgSend(dst,'ANSWER',{k:'sdp',c:a});});
       else if(m.t==='OFFER'&&m.p&&m.p.k==='busy')end(new Error('이미 다른 사람이 들어간 방이에요'));})
-    .then(b=>{mq=b;if(fin)b.close();},()=>{})]);
+    .then(b=>{mq=b;if(fin)b.close();else if(!got)send();},()=>{});
+  // 둘 중 먼저 붙는 쪽으로 바로 신호(나머지는 붙으면 send에 합류)
+  await new Promise(r=>{let n=0;const one=()=>{if(SG.ws||mq||++n>=2)r();};pA.then(one);pB.then(one);});
   if(fin)return;
   if(!SG.ws&&!mq)return end(new Error('서버 연결 실패'));
   // 방장이 잠깐 다른 앱에 있어도 60초 동안 3초마다 다시 신호(끊긴 서버는 다시 붙음)
