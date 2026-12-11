@@ -23,3 +23,14 @@ APK 파일만 필요하면 Android Studio 메뉴 **Build → Build App Bundle(s)
 - `scripts/build-www.js`: index.html의 three.js 주소를 `vendor/three.min.js`로 바꾸고 서비스 워커·manifest 제거
 - `assets/`: 앱 아이콘 원본 → `npx @capacitor/assets generate --android`로 다시 만들 수 있음
 - 플레이스토어 출시: 개발자 계정(25달러, 한 번) + 서명된 App Bundle(.aab) 필요
+
+## 명령줄로 APK 빌드(Android Studio 없이, 리눅스)
+```
+# JDK 17 + Android SDK(platforms;android-34, build-tools;34.0.0, platform-tools) 필요
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=/opt/android
+npm run build && npx cap sync android
+echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+cd android && ./gradlew assembleDebug
+```
+→ `android/app/build/outputs/apk/debug/app-debug.apk` (약 4MB). JDK 21은 Gradle 8.2.1과 안 맞으니 17 사용.
+- 아이콘: `npx @capacitor/assets generate --android` 뒤 mipmap-anydpi-v26 xml의 배경은 `@color/ic_launcher_bg`(values/ic_launcher_bg.xml)로 둠(배경 이미지가 없어 링크 오류 나던 문제)
