@@ -377,7 +377,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v1.7</span>
+      <span class="ver">Holiday v1.8</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -524,7 +524,13 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{}));</script>
+<script>/* 새 버전 자동 확인: 홈 화면 앱(iPad 등)은 메모리에 남아 옛 화면이 계속 보이므로, 다시 열 때·5분마다 확인해 메뉴 화면이면 새로고침 */
+(function(){if(!/^https?:$/.test(location.protocol))return;const cur=(document.querySelector('.ver')||{}).textContent||'';let busy=0,last=0;
+function chk(){const now=Date.now();if(busy||now-last<30000)return;busy=1;last=now;
+  fetch('index.html?u='+now,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{busy=0;const m=t.match(/class="ver">([^<]+)</);if(!m||!cur||m[1]===cur)return;
+    const menu=document.getElementById('menu');if(menu&&!menu.classList.contains('hidden'))location.reload();}).catch(()=>{busy=0;});}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk();});addEventListener('pageshow',chk);setInterval(chk,300000);})();</script>
 <script>
 (function(){
 'use strict';
