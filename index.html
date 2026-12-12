@@ -377,7 +377,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v1.9</span>
+      <span class="ver">Holiday v2.0</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -928,6 +928,52 @@ function custBody(p,id,A,SP,CO,CY,BX,cm,sym){
       const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(-s*.15,.48);sh.lineTo(s*.12,.6);sh.lineTo(s*.32,.36);sh.lineTo(s*.3,.08);sh.lineTo(s*.12,.12);sh.lineTo(0,0);
       const m=A(w,new T.ShapeGeometry(sh),SM(Mb,.7,{side:T.DoubleSide}),0,0,0);m.castShadow=false;});
   }
+}
+/* 캐릭터 전용 동작(화면 전용): 득점 세리머니(CELE), 덩크 후 림 매달리기(HANG), 걸음(뒤뚱·어슬렁). 경기 계산에는 영향 없음 */
+const CELE={rock:'chest',ray:'wings',ember:'fire',jet:'spin',mirage:'bow',blade:'claw',titan:'stomp',iron:'flex',orion:'robot',vex:'shimmy',nova:'sky',pulse:'dj'};
+const HANG={rock:1,titan:1,iron:1,nova:1,ember:1};
+const WADDLE={iron:.09,vex:.07,titan:.05,rock:.06};
+let celSc=null;
+function celeWatch(){
+  const s=G.score;if(!s)return;
+  if(!celSc||s[0]<celSc[0]||s[1]<celSc[1]){celSc=[s[0],s[1]];return;}
+  for(let t=0;t<2;t++)if(s[t]>celSc[t]){
+    if(!G.silent&&G.state==='playing'){let best=null,bd=1e9;for(const p of P){if(tm(p.i)!==t)continue;const d=(p.x-HX)*(p.x-HX)+(p.z-HZ)*(p.z-HZ);if(d<bd){bd=d;best=p;}}
+      if(best){best.celT=1.5;best.celK=CELE[best.ch&&best.ch.id]||'flex';best.celF=0;}}}
+  celSc=[s[0],s[1]];
+}
+function celeDunk(x,z){let best=null,bd=1e9;for(const p of P){const d=(p.x-x)*(p.x-x)+(p.z-z)*(p.z-z);if(d<bd){bd=d;best=p;}}
+  if(best&&HANG[best.ch&&best.ch.id])best.hangT=.75;}
+function celeTick(p,dt){
+  const id=p.ch&&p.ch.id,sp=Math.sqrt((p.vx||0)*(p.vx||0)+(p.vz||0)*(p.vz||0)),A=p.arms,E=p.elbows,PI=Math.PI;
+  const wd=WADDLE[id];if(wd&&sp>.3&&!p.celT)p.g.rotation.z+=DM.sin(p.run)*wd*Math.min(1,sp/3);
+  if(p.hangT>0){p.hangT-=dt;const w=Math.min(1,p.hangT/.15,(.75-p.hangT)/.08+.2),sc=p.ch&&p.ch.scale?p.ch.scale[1]:1;
+    const hy=HY-2.2*sc;if(p.g.position.y<hy)p.g.position.y+=(hy-p.g.position.y)*w;
+    A.forEach(a=>{a.rotation.x+=(-3.0-a.rotation.x)*w;a.rotation.z*=1-w*.6;});E.forEach(e=>{e.rotation.x+=(-.35-e.rotation.x)*w;});
+    p.legs.forEach((l,i)=>{l.rotation.x+=(DM.sin((.75-p.hangT)*9+i*2)*.35-l.rotation.x)*w;});p.upper.rotation.x+=(.12-p.upper.rotation.x)*w;
+    if(p.celT>0)p.celT=Math.max(0,p.celT-dt);return;}
+  if(!(p.celT>0))return;
+  p.celT-=dt;const T0=1.5,el=T0-p.celT,w=Math.max(0,Math.min(1,el/.18,p.celT/.25));
+  const R=(o,ax,v)=>{o.rotation[ax]+=(v-o.rotation[ax])*w;};
+  const arm=(i,x,z,e)=>{const sd=i?1:-1;R(A[i],'x',x);R(A[i],'z',sd*z);R(E[i],'x',e);};
+  const k=p.celK;
+  if(k==='chest'){const b=Math.floor(el*7)%2;for(let i=0;i<2;i++)arm(i,b===i?-1.0:-1.5,-.35,-1.95);R(p.upper,'x',-.22);R(p.head,'x',-.35);
+    if(b!==p.celF){p.celF=b;SFX.board&&SFX.board();}}
+  else if(k==='wings'){const f=DM.sin(el*13)*.28;for(let i=0;i<2;i++)arm(i,-.15,1.4+f,-.12);R(p.upper,'x',-.15);R(p.head,'x',-.3);p.g.position.y+=.18*w*(.5+.5*DM.sin(el*13-1));}
+  else if(k==='fire'){const br=el>.45;R(p.head,'x',br?.2:-.55);R(p.upper,'x',br?.22:-.25);for(let i=0;i<2;i++)arm(i,-.7,.55,-1.3);
+    if(br&&el<1.25&&!G.silent){const a=p.g.rotation.y,hx=p.g.position.x+Math.sin(a)*.35,hz=p.g.position.z+Math.cos(a)*.35,hy=p.g.position.y+2.05*(p.ch.scale?p.ch.scale[1]:1);
+      for(let n=0;n<3;n++){const s=3+Math.random()*2.5;spawn('soft',hx,hy,hz,Math.sin(a)*s+(Math.random()-.5)*.8,-.4+Math.random()*.8,Math.cos(a)*s+(Math.random()-.5)*.8,Math.random()<.5?0xff6a1a:0xffd23f,.45,-1.5,1.5);}}}
+  else if(k==='spin'){if(el<.55)p.g.rotation.y+=PI*2*(el/.55);arm(0,-.3,.4,-.5);arm(1,el<.55?-.3:-1.65,el<.55?.4:.1,el<.55?-.5:0);R(p.upper,'x',el<.55?.1:-.1);}
+  else if(k==='bow'){R(p.upper,'x',.55);R(p.head,'x',.15);arm(0,-1.25,-.65,-1.6);arm(1,.45,.15,-.25);}
+  else if(k==='claw'){const q=Math.max(0,Math.min(1,(el-.25)/.28));arm(1,-1.45,1.15-2.0*q,-.35);arm(0,-.9,.3,-1.5);R(p.upper,'y',(.6-1.2*q));R(p.upper,'x',.2);}
+  else if(k==='stomp'||k==='flex'){for(let i=0;i<2;i++)arm(i,-1.45,1.05,-2.0);R(p.upper,'x',k==='flex'?.28:-.1);R(p.head,'x',k==='flex'?.1:-.25);
+    if(k==='stomp'&&el>.35&&!p.celF){p.celF=1;CINE.sh=Math.max(CINE.sh,.3);SFX.board&&SFX.board();}
+    if(k==='stomp'&&el<.4)p.g.position.y+=.25*DM.sin(el/.4*PI)*w;}
+  else if(k==='robot'){const ph=Math.floor(el*3.5)%4,Q=[[[-1.57,0,0],[-1.57,0,0]],[[-3.0,.1,0],[0,.1,0]],[[0,.1,0],[-3.0,.1,0]],[[-.2,1.5,-1.57],[-.2,1.5,-1.57]]][ph];
+    for(let i=0;i<2;i++){const q=Q[i];A[i].rotation.x=q[0];A[i].rotation.z=(i?1:-1)*q[1];E[i].rotation.x=q[2];}p.head.rotation.y=(ph%2?.4:-.4)*w;}
+  else if(k==='shimmy'){const s=DM.sin(el*17);p.g.rotation.z+=s*.12*w;R(p.upper,'y',s*.35);for(let i=0;i<2;i++)arm(i,-2.6+s*.2*(i?1:-1),.45,-.6);}
+  else if(k==='sky'){arm(1,-3.1,.05,0);arm(0,-.25,.25,-.3);R(p.head,'x',-.5);R(p.upper,'x',-.18);}
+  else if(k==='dj'){arm(1,-2.5,.55,-2.3);arm(0,-1.05,.25+DM.sin(el*16)*.3,-1.45);R(p.head,'x',.22*DM.sin(el*12.5));R(p.upper,'x',.12);}
 }
 function tailTick(p,dt){const t=p.look&&p.look.tail;if(!t)return;const sp=Math.sqrt((p.vx||0)*(p.vx||0)+(p.vz||0)*(p.vz||0));
   p._tw=(p._tw||0)+dt*(2+sp*1.2)*t.sp;const a=t.amp*(.6+Math.min(sp,6)*.08);
@@ -1537,6 +1583,7 @@ function cine(kind,x,y,z,team,big,txt,remote){
   if(G.net==='host'&&!remote)outQ.push({k:'cine',kind,x,y,z,team,big,txt});
   const mine=G.mode==='2p'||team===tm(ME);
   const dunk=kind==='dunk';
+  if(dunk)celeDunk(x,z);
   CINE.sh=Math.max(CINE.sh,dunk?(big?.55:.38):(big?.45:.3));
   if(dunk){CINE.rimT=0;CINE.rimA=big?1:.7;}
   const col=dunk?[0xff7a1a,0xfde047,0xffffff]:[0x38bdf8,0xe0f2fe,0xffffff];let n=dunk?(big?30:20):(big?26:16);
@@ -3832,6 +3879,7 @@ function rl(o,k,pk){const a=o[k],b=o[pk];if(RA>=1||b===undefined)return a;const 
 function rang(p){const a=p.ang,b=p._pa;if(RA>=1||b===undefined)return a;let d=a-b;d-=Math.round(d/(Math.PI*2))*Math.PI*2;return b+d*RA;}
 function render(dt){
   updCamera();fxUpdate(dt);fxTick(dt);if(decorTick)decorTick(dt);
+  celeWatch();
   for(const p of P){
     const fzv=p.freezeT>0?1:0;
     p.fv+=(fzv-p.fv)*Math.min(1,dt*14);
@@ -3841,7 +3889,7 @@ function render(dt){
     if(p.legT>0){const k=Math.min(1,p.legT/.2),lat=p.bvx*DM.cos(p.ang)-p.bvz*DM.sin(p.ang);if(lat>.3)p.legSide=1;else if(lat<-.3)p.legSide=-1;   // 레그스루: 몸 전체를 이동 방향(좌우) 쪽으로 기울임
       p.g.position.y-=.14*k;p.g.rotation.z-=.15*k*(p.legSide||1);}
     p.dizzy.visible=p.freezeT>0;if(p.freezeT>0)p.dizzy.rotation.y+=dt*8;
-    poseP(p,dt);tailTick(p,dt);
+    poseP(p,dt);celeTick(p,dt);tailTick(p,dt);
     p.sh.position.x=ix;p.sh.position.z=iz;const sc=1-iy*.25;p.sh.scale.set(sc,sc,sc);
     let ac=0,as=0;
     if(p.wallT>0){ac=0xa855f7;as=4.1;}else if(p.lockT>0){ac=0x94a3b8;as=2.6;}else if(p.airT>0){ac=0xe0f2fe;as=1.4;}else if(p.beatAllT>0){ac=0xc084fc;as=1.3;}else if(p.clutchT>0){ac=0xfb923c;as=1.2;}else if(p.hotT>0){ac=0xf59e0b;as=1.3;}else if(p.turboT>0){ac=0x22d3ee;as=1.1;}else if(p.protT>0){ac=0xf472b6;as=1.2;}else if(p.stlT>0){ac=0x22c55e;as=1.6;}else if(p.slamT>0){ac=0xef4444;as=1.5;}else if(p.invT>0){ac=0x84cc16;as=1.3;}
@@ -4255,7 +4303,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__AC=()=>ctx();window.__g={get camera(){return camera;},buildPlayer,applyLook,get renderer(){return renderer;},get scene(){return scene;},finStart,ballPreview,get FIN(){return FIN;},get BALLID(){return BALLID;},emoSend,emoShow,qmStart,qmStop,QM,mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__AC=()=>ctx();window.__g={get camera(){return camera;},CELE,buildPlayer,applyLook,get renderer(){return renderer;},get scene(){return scene;},finStart,ballPreview,get FIN(){return FIN;},get BALLID(){return BALLID;},emoSend,emoShow,qmStart,qmStop,QM,mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
