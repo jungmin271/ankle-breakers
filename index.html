@@ -266,6 +266,77 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 .cpick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.cpick button{background:#1e293b;border:1px solid #334155;color:#fff;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column}.cpick small{color:var(--mut);font-size:10px}
 .perks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.perk{background:#1e293b;border:2px solid #f59e0b;border-radius:12px;color:#fff;padding:10px 12px;min-width:140px;display:flex;flex-direction:column;gap:3px;cursor:pointer;font:inherit}.perk b{color:#fbbf24}.perk small{color:#cbd5e1}.perk i{color:#34d399;font-style:normal;font-size:11px}
 #hlRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ===== 메뉴 스킨 v2: 중계 화면 느낌(검정·주황 한 색, 기울인 굵은 글자, 번호 목록) ===== */
+#menu{background:linear-gradient(90deg,rgba(6,7,10,.94) 0,rgba(6,7,10,.82) 38%,rgba(6,7,10,.25) 75%,rgba(6,7,10,.1))}
+#menu #xlights{display:none}
+#menu .card.xmas{background:transparent;border:0;box-shadow:none;border-radius:0;padding:18px 20px 18px 22px;width:min(470px,100%);border-left:3px solid #ff5a1f}
+#menu .card.xmas::before{display:none}
+#menu .topbar{margin-bottom:10px}
+#menu .steps{font:700 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;color:#4b5263}
+#menu .steps i{height:1px;background:#2a2f3a}
+#menu .steps span.on{color:#ff5a1f}#menu .steps span.done{color:#c9ced8}
+#menu .ver{font:600 10px ui-monospace,Menlo,monospace;color:#4b5263;letter-spacing:1px}
+.mast{margin:0 0 14px}
+#menu .logo{font:italic 900 46px/0.86 Impact,'Arial Narrow Bold','Arial Black',sans-serif;letter-spacing:-1px;text-shadow:none;transform:skewX(-6deg);transform-origin:left;margin:0;display:flex;flex-direction:column}
+#menu .logo .l1{color:#f4f1ea}#menu .logo .l2{color:#ff5a1f}
+.tag{display:flex;gap:10px;align-items:center;margin-top:8px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#7c8394}
+.tag b{color:#0b0c0f;background:#f4f1ea;padding:2px 6px;letter-spacing:1px}
+.tag b:empty{display:none}
+.me{border-top:1px solid #23272f;border-bottom:1px solid #23272f;padding:10px 0;margin-bottom:6px}
+#menu .prof{gap:10px}
+#menu #nick{background:transparent;border:0;border-bottom:1px solid #3a3f4a;border-radius:0;padding:6px 0;font-weight:800;color:#f4f1ea;width:110px;flex:none}
+#menu #nick:focus{outline:none;border-bottom-color:#ff5a1f}
+#menu .sw{border-radius:3px;width:20px;height:20px}
+#menu .sw.sel{outline:2px solid #f4f1ea;outline-offset:1px}
+#menu .xpbar{height:16px;background:#15181e;border-radius:0;border:0;margin:8px 0 6px}
+#menu .xpbar i{background:#ff5a1f;border-radius:0}
+#menu .xpbar span{font:700 10px/16px ui-monospace,Menlo,monospace;letter-spacing:1px;color:#f4f1ea}
+#menu .ballPick>span{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#7c8394}
+#menu .chip{border-radius:2px;background:transparent;border:1px solid #2e333d;color:#c9ced8;font-size:11px;padding:4px 8px}
+#menu .chip.sel,#menu .xmas .chip.sel{border-color:#ff5a1f;background:#ff5a1f;color:#0b0c0f}
+#menu .chip.myth{border-color:#8a6a2a;box-shadow:none}
+.grp{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:3px;color:#5b6170;margin:14px 0 2px;display:flex;align-items:center;gap:8px}
+.grp::after{content:"";flex:1;height:1px;background:#23272f}
+#menu .tiles{display:block;margin:0}
+#menu .tile{display:grid;grid-template-columns:30px auto 1fr 14px;align-items:baseline;gap:10px;width:100%;min-height:0;padding:11px 6px 11px 2px;border:0;border-bottom:1px solid #1b1e25;border-radius:0;background:transparent;color:#f4f1ea;text-align:left;box-shadow:none;transition:background .12s,padding .12s}
+#menu .tile::after{content:"›";position:static;background:none;height:auto;width:auto;opacity:.35;font:400 18px/1 sans-serif;color:inherit}
+#menu .tile i{font:700 11px ui-monospace,Menlo,monospace;color:#5b6170;font-style:normal}
+#menu .tile b{font-size:17px;font-weight:800;letter-spacing:-.3px}
+#menu .tile small{font-size:11.5px;color:#7c8394;opacity:1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+#menu .tile:hover,#menu .tile:focus-visible{background:#ff5a1f;color:#0b0c0f;padding-left:10px;outline:none}
+#menu .tile:hover i,#menu .tile:hover small,#menu .tile:focus-visible small{color:#3a1405}
+#menu .tile:active{transform:none;background:#e14a12}
+#menu .tile.sel{outline:0;box-shadow:inset 3px 0 0 #ff5a1f}
+#menu .tile.hot b{font-size:21px}
+#menu .homeLinks{justify-content:flex-start;gap:4px 14px;margin-top:14px}
+#menu .pill{background:none;border:0;border-radius:0;padding:4px 0;color:#9aa1b0;font-size:12px;font-weight:600}
+#menu .pill:hover{color:#f4f1ea}
+#menu .pill.tg input{display:none}
+#menu .pill.tg span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border:1px solid #5b6170;vertical-align:1px}
+#menu .pill.tg input:checked+span{color:#f4f1ea}
+#menu .pill.tg input:checked+span::before{background:#ff5a1f;border-color:#ff5a1f}
+#menu .pill select{background:#15181e;color:#c9ced8;border:1px solid #2e333d;border-radius:0;font-size:11px}
+#menu .ptitle{font:italic 900 24px/1 Impact,'Arial Black',sans-serif;letter-spacing:0;transform:skewX(-6deg);transform-origin:left}
+#menu .lobby h2{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#5b6170}
+#menu .row button,#menu .seg button{border-radius:0;background:transparent;border:1px solid #2e333d}
+#menu .xmas .row button.sel,#menu .row button.sel{background:#ff5a1f;border-color:#ff5a1f;color:#0b0c0f}
+#menu .ch{border-radius:2px;background:rgba(255,255,255,.02);border-color:#2a2f3a}
+#menu .xmas .ch.sel,#menu .ch.sel{border-color:#ff5a1f;background:rgba(255,90,31,.08)}
+#menu .go,#menu .go.next,#menu .go.start{border-radius:0;background:#ff5a1f;border:0;color:#0b0c0f;box-shadow:none;font-weight:900;letter-spacing:.5px;transform:skewX(-6deg)}
+#menu .go.next{background:#f4f1ea}
+#menu .go:hover{filter:brightness(1.08)}
+#menu .navb{border-radius:0;background:transparent;border:1px solid #2e333d}
+#menu .cinfo{border-radius:0;background:transparent;border-left:2px solid #2e333d}
+@media (max-width:520px){#menu .logo{font-size:38px}#menu .tile small{display:none}#menu .card.xmas{padding:14px 14px 14px 16px}#menu{background:rgba(6,7,10,.9)}}
+
+/* 메뉴 스킨 v2 - 폰 보정 */
+@media (max-height:560px){#menu{background:linear-gradient(90deg,rgba(6,7,10,.96) 0,rgba(6,7,10,.92) 80%,rgba(6,7,10,.6))}#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}#menu .logo{font-size:30px;flex-direction:row;gap:8px}#menu .card.xmas{padding-top:10px}#menu .tile small{display:none}}
+
+#menu .chip.t1{box-shadow:inset 3px 0 0 #ff8a3d}#menu .chip.t2{box-shadow:inset 3px 0 0 #8fa8ff}#menu .chip.t3{box-shadow:inset 3px 0 0 #ffd23f}
+#menu .chip.lock{opacity:.45}#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}#menu .sw.lock{opacity:.3;outline:1px dashed #666}
+@media (max-width:520px){#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}
+#menu .tile{padding-left:16px}#menu .steps,#menu .ver{font-size:10px;padding:2px 6px}}
 </style>
 </head>
 <body>
@@ -311,45 +382,38 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 
     <!-- 1. 홈 -->
     <div class="page on" data-p="home">
-      <div class="hero">
-        <svg class="heroArt" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><radialGradient id="bgr" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#ffb066"/><stop offset=".55" stop-color="#f26b1d"/><stop offset="1" stop-color="#b3420a"/></radialGradient></defs>
-          <circle cx="60" cy="70" r="40" fill="url(#bgr)"/>
-          <g fill="none" stroke="#3b1404" stroke-width="2.6" stroke-linecap="round">
-            <path d="M20 70h80"/><path d="M60 30v80"/><path d="M32 42c12 12 12 44 0 56"/><path d="M88 42c-12 12-12 44 0 56"/></g>
-          <path d="M26 46C34 14 70 6 98 22c-9 4-15 9-19 16" fill="#d81e2c"/>
-          <path d="M98 22c6 8 6 18 2 26" fill="none" stroke="#a5121e" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="101" cy="51" r="8" fill="#fff"/>
-          <rect x="20" y="40" width="66" height="13" rx="6.5" fill="#fff" transform="rotate(-9 53 46)"/>
-          <g transform="translate(18 98)"><path d="M0 0c6-6 14-6 18 0-6 2-12 2-18 0z" fill="#1f8a4c"/><path d="M14 4c6-6 14-6 18 0-6 2-12 2-18 0z" fill="#16703c"/><circle cx="16" cy="2" r="3.4" fill="#e11d48"/><circle cx="21" cy="4" r="3" fill="#e11d48"/></g>
-        </svg>
-        <div>
-          <h1 class="logo">ANKLE<br><span>BREAKERS</span></h1>
-          <div class="sub">HOLIDAY EDITION <b id="dday"></b></div>
-        </div>
+      <header class="mast">
+        <h1 class="logo"><span class="l1">ANKLE</span><span class="l2">BREAKERS</span></h1>
+        <div class="tag"><span>HOLIDAY ED.</span><b id="dday"></b></div>
+      </header>
+      <div class="me">
+        <div class="prof"><input id="nick" maxlength="8" placeholder="닉네임" autocomplete="off"><div id="swatches"></div></div>
+        <div id="progBox"></div>
+        <div class="ballPick"><span>BALL</span><div id="ballRow" class="mchips"></div></div>
       </div>
-      <div class="prof"><input id="nick" maxlength="8" placeholder="닉네임" autocomplete="off"><div id="swatches"></div></div>
-      <div id="progBox"></div>
-      <div class="ballPick"><span>공</span><div id="ballRow" class="mchips"></div></div>
 
+      <div class="grp">PLAY</div>
       <div class="tiles" id="modeRow">
-        <button data-m="ai" class="tile t-red"><em>🏀</em><b>AI 대전</b><small>1대1 · 실력 맞춤 자동 난이도</small></button>
-        <button data-m="2v2" class="tile t-green"><em>🤝</em><b>2대2</b><small>AI 팀원과 · 앨리웁</small></button>
-        <button data-m="2p" class="tile t-gold"><em>🎮</em><b>같은 기기 2인</b><small>키보드 하나로 친구와</small></button>
-        <button data-m="net" class="tile t-blue"><em>🌐</em><b>온라인</b><small>방 코드로 친구와</small></button>
-        <button data-m="practice" class="tile t-purple wide"><em>🎯</em><b>연습 · 튜토리얼</b><small>허수아비 수비 상대로 기술 하나씩 익히기</small></button>
+        <button data-m="ai" class="tile hot"><i>01</i><b>AI 대전</b><small>1대1 · 이기면 상대가 세짐</small></button>
+        <button data-m="2v2" class="tile"><i>02</i><b>2대2</b><small>AI 팀원 · 앨리웁</small></button>
+        <button data-m="2p" class="tile"><i>03</i><b>한 기기 2인</b><small>키보드 하나로</small></button>
+        <button data-m="net" class="tile"><i>04</i><b>온라인</b><small>방 코드 · 빠른 대전</small></button>
+        <button data-m="practice" class="tile"><i>05</i><b>연습</b><small>기술 하나씩</small></button>
       </div>
-      <div class="tiles"><button id="careerBtn" class="tile t-green wide"><em>📈</em><b>커리어</b><small id="careerInfo">내 선수를 키워 8팀 리그 우승까지 · 시즌마다 강해지는 라이벌</small></button></div>
-      <div class="tiles"><button id="tourBtn" class="tile t-red wide"><em>🏆</em><b>투어 (5연승 도전)</b><small id="tourInfo">이길 때마다 강화 1개 선택 · 한 번 지면 끝</small></button></div>
-      <div class="tiles"><button id="dailyBtn" class="tile t-gold wide"><em>📅</em><b>오늘의 챌린지</b><small id="dailyInfo">매일 모두 같은 선수·맵·상대로 한 판 · 친구와 점수 비교</small></button></div>
+      <div class="grp">CHALLENGE</div>
+      <div class="tiles">
+        <button id="careerBtn" class="tile"><i>06</i><b>커리어</b><small id="careerInfo">내 선수로 리그 우승</small></button>
+        <button id="tourBtn" class="tile"><i>07</i><b>투어</b><small id="tourInfo">5연승 · 지면 끝</small></button>
+        <button id="dailyBtn" class="tile"><i>08</i><b>오늘의 챌린지</b><small id="dailyInfo">모두 같은 조건 한 판</small></button>
+      </div>
       <div class="homeLinks">
-        <button class="pill" data-go="stats">🏆 내 전적</button>
-        <button class="pill" data-go="help">📖 조작법·기술</button>
-        <label class="pill"><input type="checkbox" id="sndChk" checked> 🔔 효과음</label>
-        <label class="pill"><input type="checkbox" id="musChk" checked> 🎵 음악</label>
-        <label class="pill"><input type="checkbox" id="zoomChk"> 🎥 확대 연출</label>
-        <button class="pill" id="keyBtn">⌨️ 키 설정</button>
-        <label class="pill">🖥 그래픽 <select id="gfxSel"><option value="auto">자동</option><option value="2">높음</option><option value="1">보통</option><option value="0">낮음</option></select></label>
+        <button class="pill" data-go="stats">전적</button>
+        <button class="pill" data-go="help">조작법</button>
+        <button class="pill" id="keyBtn">키 설정</button>
+        <label class="pill tg"><input type="checkbox" id="sndChk" checked><span>효과음</span></label>
+        <label class="pill tg"><input type="checkbox" id="musChk" checked><span>음악</span></label>
+        <label class="pill tg"><input type="checkbox" id="zoomChk"><span>확대 연출</span></label>
+        <label class="pill">그래픽 <select id="gfxSel"><option value="auto">자동</option><option value="2">높음</option><option value="1">보통</option><option value="0">낮음</option></select></label>
       </div>
     </div>
 
@@ -1778,13 +1842,12 @@ function renderProg(){
   const el=$('progBox');if(el)el.innerHTML=xpBarHTML();
   const br=$('ballRow');if(br){br.innerHTML='';const cur=store.get('ball','classic');
     for(const k in BALLS){const B=BALLS[k],ok=ULV()>=B.lv,b=document.createElement('button');
-      const ic=['','🔥 ','✨ ','👑 '][B.tier||0];
-      b.className='chip'+(cur===k?' sel':'')+(ok?'':' lock')+(B.tier>=3?' myth':'');b.textContent=(ok?'':'🔒 ')+ic+B.name+(ok?'':' (Lv'+B.lv+')');
+      b.className='chip'+(cur===k?' sel':'')+(ok?'':' lock')+(B.tier?' t'+B.tier:'')+(B.tier>=3?' myth':'');b.textContent=B.name+(ok?'':' · Lv'+B.lv);
       b.title=['','튀길 때·날아갈 때 이펙트','이펙트 + 공 궤도 장식 · 발밑 오라','이펙트 + 오라 + 3점 성공 전용 연출'][B.tier||0];
       b.onclick=()=>{if(!ok){toast('Lv '+B.lv+'에 해금돼요'+(B.fin?' · 연출 미리보기':''),'warn');if(B.fin)ballPreview(k);return;}setBall(k);renderProg();if(B.fin)ballPreview(k);};br.appendChild(b);}}
   const sw=$('swatches');if(sw){sw.querySelectorAll('.sw.x').forEach(e=>e.remove());
     for(const x of XCOLORS){const d=document.createElement('div');const ok=ULV()>=x.lv;d.className='sw x'+(profile.color===x.c?' sel':'')+(ok?'':' lock');
-      d.style.background='#'+x.c.toString(16).padStart(6,'0');d.title=ok?x.n:('Lv '+x.lv+' 해금');if(!ok)d.textContent='🔒';
+      d.style.background='#'+x.c.toString(16).padStart(6,'0');d.title=ok?x.n:('Lv '+x.lv+' 해금');
       d.onclick=()=>{if(!ok){toast(x.n+' · Lv '+x.lv+'에 해금','warn');return;}profile.color=x.c;store.set('color',x.c);P[0].body.material.color.setHex(x.c);sw.querySelectorAll('.sw').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');};
       sw.appendChild(d);}}
 }
@@ -2633,7 +2696,7 @@ function tourRound(){const T=G.tour,r=tourRng(T.seed,T.round);
   newGame({chars:[T.me,op],map,ar:TOUR_AR[T.round-1],perks:T.perks.slice()});
   setTimeout(()=>toast('🏆 투어 '+T.round+'/'+TOUR_N+' 라운드 · vs '+P[1].ch.name,'warn'),900);}
 function tourAgain(){if(!G.tour)return;if(G.tour.dead||G.tour.won)tourNew();else tourRound();}
-function tourInfo(){const el=$('tourInfo');if(!el)return;const b=+store.get('tourBest',0);el.textContent='이길 때마다 강화 1개 선택 · 한 번 지면 끝'+(b?' · 최고 '+(b>TOUR_N?'🏆 우승':b+'라운드'):'');}
+function tourInfo(){const el=$('tourInfo');if(!el)return;const b=+store.get('tourBest',0);el.textContent=(b?'최고 '+(b>TOUR_N?'우승':b+'R')+' · ':'')+'5연승 · 지면 끝';}
 function tourOver(winner){const el=$('overTour');if(!el)return;const T=G.tour;if(!T){el.innerHTML='';$('againBtn').textContent='다시 하기';return;}
   const ab=$('againBtn');
   if(T.round>=3||winner===0&&T.round>=2)ach('tour3');
@@ -2763,7 +2826,7 @@ function carSeasonEnd(champ){
 function carNextSeason(){CAR.season++;CAR.ended=false;const r=carRng(7);
   for(const v of CAR.riv)v.rt=Math.min(95,v.rt+2+Math.floor(r()*4));
   carPickRival(CAR.beatBy||-1);CAR.beatBy=null;carResetSeason();carSave();carHub();}
-function carInfo(){const el=$('careerInfo');if(!el)return;if(!CAR){el.textContent='내 선수를 키워 8팀 리그 우승까지 · 시즌마다 강해지는 라이벌';return;}
+function carInfo(){const el=$('careerInfo');if(!el)return;if(!CAR){el.textContent='내 선수로 리그 우승';return;}
   el.textContent=CAR.name+' · OVR '+carOvr(CAR)+' · 시즌 '+CAR.season+' '+CAR.rec[0].w+'승 '+CAR.rec[0].l+'패'+(CAR.titles?' · 🏆×'+CAR.titles:'');}
 function carHub(){
   carFix();
