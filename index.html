@@ -648,33 +648,33 @@ const CHAR_IDS=Object.keys(CHARS);
 
 
 const LOOKS={
-  jet:{skin:0xe8b98f,hair:'mohawk',hairC:0x06b6d4,shorts:0x0e7490,shoes:0xffffff,jer:0x0891b2,B:{sw:.93,sd:.9,at:.86,lt:.9,hs:.96,hw:.93},sl:[0,1],pad:[0,0],hi:0},
-  ray:{skin:0xf2c9a0,hair:'buzz',hairC:0xfbbf24,shorts:0x78350f,shoes:0xfbbf24,jer:0xf59e0b,B:{sw:.98,sd:.92,at:.88,lt:.92,hs:.94,hw:.97},sl:[0,1],pad:[0,0],hi:0,slc:0xfef3c7},
-  rock:{skin:0x8d5a3b,hair:'bald',hairC:0x1a1208,shorts:0x4c1d95,shoes:0x111111,jer:0x7e22ce,beard:true,B:{sw:1.2,sd:1.14,at:1.28,lt:1.2,hs:1.02,hw:1.14},sl:[0,0],pad:[1,1],hi:1},
-  mirage:{skin:0xdcab80,hair:'long',hairC:0xf472b6,shorts:0x831843,shoes:0xf472b6,jer:0xdb2777,B:{sw:.88,sd:.88,at:.82,lt:.86,hs:.98,hw:.9},sl:[1,1],pad:[0,0],hi:1},
-  blade:{skin:0xa9744f,hair:'cap',hairC:0x16a34a,shorts:0x14532d,shoes:0x22c55e,jer:0x16a34a,B:{sw:1.02,sd:1,at:1.02,lt:1.02,hs:1,hw:1.02},sl:[0,0],pad:[0,0],tg:[1,1],tgc:0x052e16,hi:1},
-  titan:{skin:0x6b4226,hair:'buzz',hairC:0x111111,shorts:0x7f1d1d,shoes:0xef4444,jer:0xb91c1c,beard:true,B:{sw:1.27,sd:1.2,at:1.36,lt:1.26,hs:1.05,hw:1.2},sl:[0,1],slc:0x111111,pad:[1,0],hi:1},
-  orion:{skin:0xf5d0b0,hair:'bun',hairC:0xbfdbfe,shorts:0x1e3a8a,shoes:0x60a5fa,jer:0x2563eb,B:{sw:.94,sd:.9,at:.84,lt:.88,hs:.93,hw:.93},sl:[0,0],pad:[0,0],hi:0,gl:1},
-  vex:{skin:0xe8b98f,hair:'afro',hairC:0x84cc16,shorts:0x365314,shoes:0xa3e635,jer:0x65a30d,B:{sw:.92,sd:.9,at:.9,lt:.9,hs:1.1,hw:.94},sl:[1,0],pad:[0,1],tg:[1,0],tgc:0x1a2e05,hi:0},
+  jet:{skin:0xe8b98f,hair:'mohawk',hairC:0x06b6d4,shorts:0x0e7490,shoes:0xffffff,jer:0x0891b2,B:{sw:.84,sd:.8,at:.76,lt:.8,hs:.96,hw:.84,al:1.06},sl:[0,1],pad:[0,0],hi:0},
+  ray:{skin:0xf2c9a0,hair:'buzz',hairC:0xfbbf24,shorts:0x78350f,shoes:0xfbbf24,jer:0xf59e0b,B:{sw:.96,sd:.9,at:.86,lt:.86,hs:.94,hw:.92},sl:[0,1],pad:[0,0],hi:0,slc:0xfef3c7},
+  rock:{skin:0x8d5a3b,hair:'bald',hairC:0x1a1208,shorts:0x4c1d95,shoes:0x111111,jer:0x7e22ce,beard:true,B:{sw:1.45,sd:1.28,at:1.45,lt:1.2,hs:1.02,hw:1.2,al:1.16},sl:[0,0],pad:[1,1],hi:1},
+  mirage:{skin:0xdcab80,hair:'long',hairC:0xf472b6,shorts:0x831843,shoes:0xf472b6,jer:0xdb2777,B:{sw:.86,sd:.84,at:.78,lt:.82,hs:.98,hw:.86},sl:[1,1],pad:[0,0],hi:1},
+  blade:{skin:0xa9744f,hair:'cap',hairC:0x16a34a,shorts:0x14532d,shoes:0x22c55e,jer:0x16a34a,B:{sw:1.06,sd:.94,at:1.0,lt:1.0,hs:1,hw:.96},sl:[0,0],pad:[0,0],tg:[1,1],tgc:0x052e16,hi:1},
+  titan:{skin:0x6b4226,hair:'buzz',hairC:0x111111,shorts:0x7f1d1d,shoes:0xef4444,jer:0xb91c1c,beard:true,B:{sw:1.42,sd:1.34,at:1.4,lt:1.45,hs:1.05,hw:1.36},sl:[0,1],slc:0x111111,pad:[1,0],hi:1},
+  orion:{skin:0xf5d0b0,hair:'bun',hairC:0xbfdbfe,shorts:0x1e3a8a,shoes:0x60a5fa,jer:0x2563eb,B:{sw:1.05,sd:.95,at:.9,lt:.95,hs:.93,hw:1.0},sl:[0,0],pad:[0,0],hi:0,gl:1},
+  vex:{skin:0xe8b98f,hair:'afro',hairC:0x84cc16,shorts:0x365314,shoes:0xa3e635,jer:0x65a30d,B:{sw:1.02,sd:1.15,at:.88,lt:.95,hs:1.1,hw:1.1,al:.94},sl:[1,0],pad:[0,1],tg:[1,0],tgc:0x1a2e05,hi:0},
   nova:{skin:0x7a4a2e,hair:'locs',hairC:0x1a1208,shorts:0x0c4a6e,shoes:0xe0f2fe,jer:0x0369a1,B:{sw:.96,sd:.92,at:.92,lt:.96,hs:.95,hw:.95},sl:[1,1],slc:0xe0f2fe,pad:[0,0],hi:1},
   pulse:{skin:0xf2c9a0,hair:'buzz',hairC:0x2a1a3a,shorts:0x3b0764,shoes:0xe879f9,jer:0x7e22ce,B:{sw:.9,sd:.88,at:.84,lt:.88,hs:.95,hw:.92},sl:[0,1],slc:0xf0abfc,pad:[0,0],hi:0},
-  iron:{skin:0xc68a5d,hair:'cap',hairC:0x334155,shorts:0x1e293b,shoes:0x94a3b8,jer:0x475569,beard:true,B:{sw:1.1,sd:1.06,at:1.12,lt:1.1,hs:1.0,hw:1.06},sl:[1,1],slc:0x0f172a,pad:[1,1],tg:[1,1],tgc:0x0f172a,hi:1},
-  ember:{skin:0xe8b98f,hair:'bun',hairC:0x7c2d12,shorts:0x7c2d12,shoes:0xfb923c,jer:0xea580c,B:{sw:.95,sd:.92,at:.88,lt:.92,hs:.95,hw:.95},sl:[0,1],slc:0xfed7aa,pad:[0,0],hi:0}
+  iron:{skin:0xc68a5d,hair:'cap',hairC:0x334155,shorts:0x1e293b,shoes:0x94a3b8,jer:0x475569,beard:true,B:{sw:1.32,sd:1.28,at:1.25,lt:1.3,hs:1.0,hw:1.26,al:.9},sl:[1,1],slc:0x0f172a,pad:[1,1],tg:[1,1],tgc:0x0f172a,hi:1},
+  ember:{skin:0xe8b98f,hair:'bun',hairC:0x7c2d12,shorts:0x7c2d12,shoes:0xfb923c,jer:0xea580c,B:{sw:1.12,sd:1.05,at:1.05,lt:1.12,hs:.95,hw:1.08},sl:[0,1],slc:0xfed7aa,pad:[0,0],hi:0}
 };
 /* 움직임 스타일: str 보폭, stp 위상/미터(작을수록 긴 보폭), lean 달릴 때 앞기울임, as 팔 흔들기, el 팔꿈치 접힘, bnc 통통 튐,
    cr 기본 무릎 굽힘, wid 다리 벌림, hip 골반 비틀림, sh/el2 슛 세트포인트(어깨/팔꿈치), idle 숨쉬기/흔들림 */
 const ST={
-  jet:{str:1.12,stp:.88,lean:.32,as:1.15,el:1.5,bnc:.03,cr:.14,wid:.05,hip:.16,sh:1.55,el2:1.55,idle:1.4},
+  jet:{str:1.12,stp:.88,lean:.38,as:1.15,el:1.5,bnc:.03,cr:.14,wid:.05,hip:.16,sh:1.55,el2:1.55,idle:1.4},
   ray:{str:.92,stp:1,lean:.14,as:.85,el:1.25,bnc:.02,cr:.12,wid:.04,hip:.1,sh:1.8,el2:1.3,idle:.8},
-  rock:{str:.72,stp:1.18,lean:.1,as:.6,el:.9,bnc:.05,cr:.2,wid:.14,hip:.07,sh:1.25,el2:1.75,idle:.6},
+  rock:{str:.72,stp:1.18,lean:.3,as:.6,el:.9,bnc:.05,cr:.26,wid:.19,hip:.07,sh:1.25,el2:1.75,idle:.6},
   mirage:{str:.95,stp:.95,lean:.24,as:.7,el:1.35,bnc:.02,cr:.22,wid:.07,hip:.2,sh:1.5,el2:1.5,idle:1.1},
   blade:{str:.9,stp:1.12,lean:.2,as:.8,el:1.2,bnc:.03,cr:.3,wid:.12,hip:.12,sh:1.55,el2:1.5,idle:1.6},
-  titan:{str:.76,stp:1.15,lean:.12,as:1.0,el:1.0,bnc:.06,cr:.18,wid:.12,hip:.06,sh:1.2,el2:1.85,idle:.5},
+  titan:{str:.76,stp:1.15,lean:.16,as:1.0,el:1.0,bnc:.06,cr:.2,wid:.18,hip:.06,sh:1.2,el2:1.85,idle:.5},
   orion:{str:1.05,stp:.92,lean:.2,as:.9,el:1.3,bnc:.03,cr:.1,wid:.04,hip:.12,sh:1.85,el2:1.25,idle:1},
   vex:{str:.95,stp:1.02,lean:.18,as:1.25,el:1.45,bnc:.07,cr:.16,wid:.08,hip:.22,sh:1.5,el2:1.6,idle:1.8},
   nova:{str:1.08,stp:.9,lean:.22,as:1.0,el:1.3,bnc:.06,cr:.12,wid:.05,hip:.12,sh:1.65,el2:1.45,idle:1.2},
   pulse:{str:.98,stp:.96,lean:.2,as:1.05,el:1.4,bnc:.08,cr:.2,wid:.07,hip:.24,sh:1.5,el2:1.55,idle:2.0},
-  iron:{str:.85,stp:1.1,lean:.16,as:.75,el:1.1,bnc:.03,cr:.28,wid:.13,hip:.08,sh:1.4,el2:1.65,idle:.7},
+  iron:{str:.85,stp:1.1,lean:.2,as:.75,el:1.1,bnc:.03,cr:.3,wid:.18,hip:.08,sh:1.4,el2:1.65,idle:.7},
   ember:{str:.94,stp:1,lean:.15,as:.85,el:1.3,bnc:.02,cr:.13,wid:.05,hip:.11,sh:1.75,el2:1.35,idle:.9}
 };
 function applyLook(p,id){
@@ -683,7 +683,7 @@ function applyLook(p,id){
   k.hairM.color.setHex(L.hairC);k.trim.color.setHex(C.band);k.bandArm.forEach(m=>m.material.color.setHex(C.band));
   {const B=Object.assign({sw:1,sd:1,at:1,lt:1,hs:1,hw:1},L.B||{});
    p.body.scale.set(B.sw,1,.72*B.sd);
-   p.arms.forEach((a,i)=>{const sg=i?1:-1;a.position.x=sg*(.37*B.sw+(B.at-1)*.05);a.scale.set(B.at,1,B.at);});
+   p.arms.forEach((a,i)=>{const sg=i?1:-1;a.position.x=sg*(.37*B.sw+(B.at-1)*.05);a.scale.set(B.at,B.al||1,B.at);});
    p.legs.forEach((l,i)=>{const sg=i?1:-1;l.position.x=sg*.125*B.hw;l.scale.set(B.lt,1,B.lt);});
    k.numF.position.z=.228*B.sd;k.numB.position.z=-.232*B.sd;p.head.scale.set(B.hs,B.hs,B.hs);k.waist.forEach(m=>m.scale.set(B.hw,1,Math.max(.9,B.hw*.95)));
    const fl=(arr,fg)=>arr.forEach((m,i)=>{m.visible=!!(fg&&fg[i]);});
@@ -715,15 +715,15 @@ function applyLook(p,id){
 const SPEC={
   jet:{sp:'치타',fur:0xe3a33a,hs:1.1,band:1},
   ray:{sp:'독수리',fur:0x5a3b22,hs:1.08},
-  rock:{sp:'고릴라',fur:0x2b2a2e,hs:1.06,band:1},
+  rock:{sp:'고릴라',fur:0x2b2a2e,hs:1.06,band:1,neck:.85},
   mirage:{sp:'여우',fur:0xe8702a,hs:1.1},
   blade:{sp:'흑표범',fur:0x1d1d24,hs:1.06},
-  titan:{sp:'코뿔소',fur:0x8b8f96,hs:1.08},
+  titan:{sp:'코뿔소',fur:0x8b8f96,hs:1.08,neck:.85},
   orion:{sp:'안드로이드',fur:0x9aa4b2,hs:1.06,metal:1},
   vex:{sp:'너구리',fur:0x8f8a86,hs:1.12},
   nova:{sp:'하이플라이어',human:1},
   pulse:{sp:'DJ',human:1},
-  iron:{sp:'불독',fur:0x8e8a86,hs:1.1},
+  iron:{sp:'불독',fur:0x8e8a86,hs:1.1,neck:.86},
   ember:{sp:'드래곤',fur:0xc7361f,hs:1.06}
 };
 const CMAT={};
@@ -861,6 +861,72 @@ function custBuild(p,id){
     A(H,new T.TorusGeometry(.225,.022,8,24,PI),cm(0x1a1420,.4),0,.02,-.01,1,1.05,1);
     sym(s=>{A(H,CY(.075,.075,.06,18),cm(0x1a1420,.4),s*.215,-.01,0,1,1,1,0,0,PI/2);A(H,new T.TorusGeometry(.055,.01,6,18),cm(P2,.2,P2),s*.248,-.01,0,1,1,1,0,PI/2,0);});
     A(H,BX(.26,.04,.03),cm(0x2a0f3a,.15,0,.3),0,.03,.2);A(H,BX(.26,.006,.032),cm(P2,.2,P2),0,.052,.201);
+  }
+  custBody(p,id,A,SP,CO,CY,BX,cm,sym);p.head.position.y=S.neck||.91;
+}
+/* 몸 형태(종별): 팔다리·손·등에 덧씌우는 모양. 관절 그룹(arms/elbows/legs/knees)에 붙어 포즈를 그대로 따라감 */
+function custBody(p,id,A,SP,CO,CY,BX,cm,sym){
+  const k=p.look,T=THREE,PI=Math.PI,S=SPEC[id]||{};
+  const mk=n=>{if(!k[n]){const src=n==='cA'?p.arms:n==='cE'?p.elbows:p.legs;k[n]=src.map(g=>{const c=new T.Group();g.add(c);return c;});}k[n].forEach(custClear);return k[n];};
+  const cA=mk('cA'),cE=mk('cE'),cT=mk('cT'),cK=k.custL,U=k.custU;
+  const each=(f)=>[0,1].forEach(i=>f(i,i?1:-1));
+  const ringDots=(g,y0,y1,r,n,col,sz)=>{for(let i=0;i<n;i++){const a=i*2.39996,y=y0+(y1-y0)*((i*.618)%1);A(g,SP(sz||.018,6,5),cm(col),Math.cos(a)*r,y,Math.sin(a)*r);}};
+  const paw=(g,col,o)=>{o=o||{};A(g,SP(.075,14,10),cm(col,.8),0,-.35,.012,1,1.05,.85);
+    if(o.pad)A(g,SP(.04,10,8),cm(o.pad,.6),0,-.36,.06,1,1,.5);
+    if(o.claw)for(let j=-1;j<=1;j++)A(g,CO(.012,.05,6),cm(o.claw,.3),j*.03,-.43,.04,1,1,1,PI*.92,0,0);};
+  const F=S.fur;
+  if(id==='rock'){const Fc=0x5a524c,Sv=0x9b9ba3;   // 고릴라: 거대한 어깨·전완, 긴 팔, 은빛 등
+    each((i,s)=>{A(cA[i],SP(.15,14,12),cm(F,.9),0,-.02,0,1.05,1,1);A(cA[i],SP(.11,12,10),cm(F,.9),0,-.19,0,1,1.5,1);
+      A(cE[i],CY(.12,.085,.3,12),cm(F,.9),0,-.13,0);A(cE[i],SP(.1,12,10),cm(Fc,.8),0,-.36,.02,1.1,1,1);
+      for(let j=-1;j<=1;j++)A(cE[i],SP(.03,8,6),cm(0x2e2a28),j*.04,-.33,.1);
+      A(cT[i],CY(.13,.11,.36,12),cm(F,.9),0,-.24,0);});
+    A(U,SP(.24,16,12),cm(F,.9),0,.64,-.12,1.4,.7,1);A(U,SP(.18,14,10),cm(Sv,.9),0,.5,-.2,1.3,.9,.6);
+  }else if(id==='titan'){const Dk=0x6c7078;      // 코뿔소: 통나무 팔다리·피부 주름·두꺼운 손
+    each((i,s)=>{A(cA[i],SP(.15,14,12),cm(F,.85),0,-.03,0,1.1,.9,1.05);A(cA[i],CY(.11,.1,.3,12),cm(F,.85),0,-.18,0);
+      A(cE[i],CY(.1,.09,.3,12),cm(F,.85),0,-.15,0);A(cE[i],CY(.095,.1,.12,12),cm(F,.85),0,-.35,0);
+      for(let j=0;j<3;j++)A(cE[i],new T.TorusGeometry(.098,.008,6,16),cm(Dk),0,-.05-j*.08,0,1,1,1,PI/2);
+      A(cT[i],CY(.15,.13,.36,12),cm(F,.85),0,-.24,0);A(cK[i],CY(.1,.09,.26,12),cm(F,.85),0,-.13,0);
+      for(let j=0;j<2;j++)A(cK[i],new T.TorusGeometry(.098,.008,6,16),cm(Dk),0,-.05-j*.08,0,1,1,1,PI/2);});
+    A(U,SP(.26,16,12),cm(F,.85),0,.62,-.04,1.35,.55,1.1);
+  }else if(id==='iron'){const W=0xf1ece4;          // 불독: 짧고 굵은 팔, 흰 앞발, 넓은 가슴
+    each((i,s)=>{A(cA[i],SP(.13,14,12),cm(F,.8),0,-.03,0,1.1,1,1);A(cA[i],CY(.095,.09,.3,12),cm(F,.8),0,-.17,0);
+      A(cE[i],CY(.09,.075,.28,12),cm(F,.8),0,-.14,0);paw(cE[i],W,{claw:0x3a3532});
+      A(cT[i],CY(.12,.1,.34,12),cm(F,.8),0,-.24,0);});
+    A(U,SP(.22,16,12),cm(F,.8),0,.63,-.02,1.35,.5,1.05);
+  }else if(id==='jet'){const K=0x1a1410,C=0xf7ead0;  // 치타: 가늘고 긴 팔다리, 반점, 크림색 앞발
+    each((i,s)=>{ringDots(cA[i],-.05,-.3,.07,9,K);ringDots(cE[i],-.03,-.26,.056,8,K);ringDots(cT[i],-.08,-.38,.1,9,K);ringDots(cK[i],-.04,-.2,.07,7,K);
+      paw(cE[i],C,{claw:0x3a2a20});});
+  }else if(id==='mirage'){const D=0x3a2418,W=0xfaf3e8;  // 여우: 검은 다리·검은 앞발(양말), 흰 가슴털
+    each((i,s)=>{A(cE[i],CY(.064,.058,.3,12),cm(D,.8),0,-.17,0);paw(cE[i],D);A(cK[i],CY(.08,.06,.3,12),cm(D,.8),0,-.15,0);});
+    A(U,SP(.12,14,10),cm(W,.9),0,.66,.15,1.2,.8,.6);
+  }else if(id==='blade'){                          // 흑표범: 근육 덩어리 팔·발톱
+    each((i,s)=>{A(cA[i],SP(.085,12,10),cm(F,.5),0,-.15,.025,1.15,1.7,1.15);A(cA[i],SP(.11,12,10),cm(F,.5),0,-.02,0,1.05,.95,1);
+      A(cE[i],SP(.07,12,10),cm(F,.5),0,-.1,.01,1.1,1.6,1.05);paw(cE[i],F,{claw:0xeeeeee,pad:0x3a3a46});
+      A(cT[i],SP(.1,12,10),cm(F,.5),0,-.2,.03,1.15,1.9,1.1);});
+  }else if(id==='vex'){const K=0x1e1c1e,Gy=F;      // 너구리: 통통한 배, 검은 손, 줄무늬 팔
+    each((i,s)=>{for(let j=0;j<3;j++)A(cE[i],CY(.061,.061,.03,12),cm(K,.8),0,-.05-j*.07,0);
+      A(cE[i],SP(.065,12,10),cm(K,.7),0,-.35,.012,1,1.05,.8);for(let j=-2;j<=2;j++)A(cE[i],CY(.011,.009,.06,6),cm(K,.7),j*.022,-.41,.02);});
+    A(U,SP(.21,16,12),p.body.material,0,.12,.07,1.12,.85,1.08);
+  }else if(id==='ray'){const W=0xf4f2ea,B=F,Y=0xf2b51c;   // 독수리: 팔에 날개깃, 꼬리깃, 노란 발톱 손
+    each((i,s)=>{for(let j=0;j<5;j++){const c=j%2?0x3d2814:B;A(cA[i],BX(.075,.3+j*.02,.014),cm(c,.8),s*(.05+j*.03),-.17-j*.02,-.05-j*.008,1,1,1,0,0,s*(.08+j*.1));}
+      for(let j=0;j<6;j++){const c=j>3?W:(j%2?0x3d2814:B);A(cE[i],BX(.08,.36+j*.03,.014),cm(c,.8),s*(.05+j*.035),-.2-j*.02,-.05-j*.008,1,1,1,0,0,s*(.06+j*.1));}
+      A(cE[i],SP(.05,10,8),cm(Y,.5),0,-.34,.01);for(let j=-1;j<=1;j++)A(cE[i],CO(.013,.08,6),cm(0x2a1a0a,.3),j*.028,-.42,.03,1,1,1,PI*.9,0,0);});
+    A(U,SP(.115,14,10),cm(W,.9),0,.73,0,1,.9,1);
+    for(let j=0;j<5;j++)A(k.tailG,BX(.05,.012,.26),cm(j%2?W:0xe8e4da,.8),(j-2)*.045,-.02,-.12,1,1,1,-.5,(j-2)*.2,0);
+  }else if(id==='orion'){const Ch=0xc9d2dc,Dk=0x1b2230,C=0x38e1ff;   // 안드로이드: 각진 장갑 팔다리·빛나는 관절·각진 손
+    each((i,s)=>{A(cA[i],BX(.2,.16,.2),cm(Ch,.25,0,.6),0,-.02,0);A(cA[i],BX(.13,.26,.13),cm(Ch,.3,0,.55),0,-.19,0);
+      A(cE[i],new T.TorusGeometry(.065,.012,6,16),cm(C,.2,C),0,0,0,1,1,1,PI/2,0,s*PI/2);
+      A(cE[i],BX(.12,.24,.12),cm(Dk,.35,0,.4),0,-.15,0);A(cE[i],BX(.13,.03,.13),cm(C,.2,C),0,-.25,0);
+      A(cE[i],BX(.1,.11,.06),cm(Ch,.3,0,.6),0,-.35,.01);
+      A(cT[i],BX(.18,.32,.18),cm(Ch,.3,0,.55),0,-.22,0);A(cK[i],new T.TorusGeometry(.08,.012,6,16),cm(C,.2,C),0,0,0,1,1,1,0,PI/2,0);
+      A(cK[i],BX(.13,.24,.14),cm(Dk,.35,0,.4),0,-.15,0);});
+  }else if(id==='ember'){const B=0xf3a24a,Hn=0x2a1a14,Mb=0x7a1a10;   // 드래곤: 등 날개·팔 가시·발톱
+    each((i,s)=>{for(let j=0;j<3;j++)A(cE[i],CO(.02,.07,5),cm(B,.6),s*.055,-.06-j*.08,-.03,1,1,1,0,0,-s*1.9);
+      paw(cE[i],F,{claw:0xf5ecd8});A(cA[i],SP(.12,12,10),cm(F,.5),0,-.02,0,1.05,.95,1);
+      const w=new T.Group();w.position.set(s*.12,.52,-.2);w.rotation.set(-.25,s*.5,s*.55);U.add(w);
+      A(w,CY(.018,.014,.5,6),cm(Hn,.5),s*.0,.25,0,1,1,1,0,0,-s*.3);
+      const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(-s*.15,.48);sh.lineTo(s*.12,.6);sh.lineTo(s*.32,.36);sh.lineTo(s*.3,.08);sh.lineTo(s*.12,.12);sh.lineTo(0,0);
+      const m=A(w,new T.ShapeGeometry(sh),SM(Mb,.7,{side:T.DoubleSide}),0,0,0);m.castShadow=false;});
   }
 }
 function tailTick(p,dt){const t=p.look&&p.look.tail;if(!t)return;const sp=Math.sqrt((p.vx||0)*(p.vx||0)+(p.vz||0)*(p.vz||0));
