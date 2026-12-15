@@ -337,6 +337,13 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 #menu .chip.lock{opacity:.45}#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}#menu .sw.lock{opacity:.3;outline:1px dashed #666}
 @media (max-width:520px){#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}
 #menu .tile{padding-left:16px}#menu .steps,#menu .ver{font-size:10px;padding:2px 6px}}
+/* AI 타워 */
+.twBox{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.twArr{width:44px;height:48px;border:1px solid #2e333d;background:#10131a;color:#f4f1ea;font:800 24px/1 sans-serif;cursor:pointer;border-radius:0}
+.twArr:disabled{opacity:.25;cursor:default}.twArr:not(:disabled):active{background:#ff5a1f;color:#0b0c0f}
+.twMid{flex:1;border-left:3px solid #ff5a1f;padding:2px 0 2px 12px}
+.twF{font:italic 900 34px/1 Impact,'Arial Narrow Bold','Arial Black',sans-serif;color:#f4f1ea}.twB{font:700 11px ui-monospace,Menlo,monospace;color:#8b93a3;letter-spacing:.5px;margin-top:3px}
+.twBoss{color:#ff5a1f}
 </style>
 </head>
 <body>
@@ -377,7 +384,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v2.0</span>
+      <span class="ver">Holiday v2.1</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -394,7 +401,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 
       <div class="grp">PLAY</div>
       <div class="tiles" id="modeRow">
-        <button data-m="ai" class="tile hot"><i>01</i><b>AI 대전</b><small>1대1 · 컴퓨터와 대결</small></button>
+        <button data-m="ai" class="tile hot"><i>01</i><b>AI 타워</b><small id="twTile">1층부터 올라가요</small></button>
         <button data-m="2v2" class="tile"><i>02</i><b>2대2</b><small>AI가 내 팀원</small></button>
         <button data-m="2p" class="tile"><i>03</i><b>한 기기 2인</b><small>친구와 한 화면에서</small></button>
         <button data-m="net" class="tile"><i>04</i><b>온라인</b><small>친구 방 · 랜덤 매칭</small></button>
@@ -446,12 +453,18 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
         <div id="netBox"></div>
         <div id="netMsg" class="cinfo">방장이 "방 만들기"로 4자리 코드를 받고, 친구가 "방 참가"에서 그 코드를 입력하면 연결돼요. 와이파이가 달라도 돼요.</div>
       </section>
-      <section>
+      <section id="secTower" style="display:none">
+        <h2>AI 타워<span class="hint">층마다 상대·코트가 바뀌고 점점 강해져요</span></h2>
+        <div class="twBox"><button id="twPrev" class="twArr">‹</button><div class="twMid"><div class="twF" id="twF">1층</div><div class="twB" id="twBest"></div></div><button id="twNext" class="twArr">›</button></div>
+        <div id="twInfo2" class="cinfo"></div>
+        <div class="cinfo">지면 같은 층을 다시 도전해요. 5층마다 BOSS, 18층부터는 상대 능력치도 올라가요. 게임을 켜면 최고 기록 층에서 바로 이어져요. ‹ ›로 이미 깬 층을 다시 할 수도 있어요(보너스 없음).</div>
+      </section>
+      <section id="secMap">
         <h2>코트<span class="hint">랜덤 또는 직접 선택</span></h2>
         <div id="maps" class="mchips"></div>
         <div id="mapInfo" class="cinfo"></div>
       </section>
-      <section>
+      <section id="secDiff">
         <div class="lab" id="diffLab">상대 (AI 난이도 · 자동 = 이기면 세지고 지면 약해짐)</div>
         <div class="row seg" id="diffRow">
           <button data-d="auto" class="sel">자동</button><button data-d="easy">쉬움</button><button data-d="normal">보통</button><button data-d="hard">어려움</button><button data-d="insane">극상</button>
@@ -596,7 +609,7 @@ let AR=1;
 function lerp4(r){r=clamp(r,0,3);const i=Math.min(2,Math.floor(r)),A=[.6,1,1.4,2];return A[i]+(A[i+1]-A[i])*(r-i);}
 function arName(r){return r<.6?'쉬움':r<1.5?'보통':r<2.4?'어려움':'극상';}
 function autoUpd(){if(G.diff!=='auto')return;const d=(G.score?G.score[0]-G.score[1]:0);G.arNow=clamp(G.ar+clamp(d*.06,-.35,.35),0,3);DIFF.auto=diffAt(G.arNow);}
-function autoEnd(){if(G.tour||G.career||G.diff!=='auto'||(G.mode!=='ai'&&G.mode!=='2v2'))return '';
+function autoEnd(){if(G.tour||G.tower||G.career||G.diff!=='auto'||(G.mode!=='ai'&&G.mode!=='2v2'))return '';
   const m=G.score[0]-G.score[1],a0=G.ar;AR=clamp(a0+(m>0?.18+Math.min(.25,m*.025):-.22-Math.min(.25,-m*.025)),0,3);store.set('arate',AR);
   return ' · 자동 난이도 '+a0.toFixed(1)+' → '+AR.toFixed(1)+(AR>a0?' ▲':' ▼');}
 DIFF.auto=diffAt(1);
@@ -2101,7 +2114,7 @@ function scorePoint(shi,pts){
     setTimeout(()=>{SFX.buzz();
       if(G.mode==='net'){$('overT').textContent=sh===ME?'승리! 🏆':'패배…';$('overS').textContent='최종 '+G.score[0]+' : '+G.score[1]+' (온라인)';if(G.net==='host')outQ.push({k:'over',w:sh,sc:G.score.slice(),box:G.box});}
       else{$('overT').textContent=G.mode==='2p'?(sh===0?'1P 승리! 🏆':'2P 승리! 🏆'):(sh===0?'승리! 🏆':'패배…');$('overS').textContent='최종 '+G.score[0]+' : '+G.score[1]+(G.mode==='2p'?' (친구 대전)':(G.mode==='2v2'?' (2대2 · AI ':' (AI ')+(G.diff==='auto'?'자동 '+G.ar.toFixed(1):{easy:'쉬움',normal:'보통',hard:'어려움',insane:'극상'}[G.diff])+')'+(G.arMsg||''));}
-      renderBox();showXP(sh);dailyOver(sh);tourOver(sh);carOver(sh);achEnd(sh);if(PROG.lv>=5)ach('lv5');HLBLOB=null;$('hlShare').style.display='none';$('hlRow').style.display=hlCan()?'flex':'none';$('over').classList.remove('hidden');},1200);
+      renderBox();showXP(sh);dailyOver(sh);tourOver(sh);towerOver(sh);carOver(sh);achEnd(sh);if(PROG.lv>=5)ach('lv5');HLBLOB=null;$('hlShare').style.display='none';$('hlRow').style.display=hlCan()?'flex':'none';$('over').classList.remove('hidden');},1200);
   }
 }
 function showXP(winner){
@@ -2112,8 +2125,9 @@ function showXP(winner){
   const sv=G.style?G.style[me]:0,gr=styleGrade(sv);
   let xp=20+b.pts*2+b.ank*5+b.stl*3+b.blk*3+b.ast*3+(winner===me?30:0)+Math.round(sv/40);
   if(vsAI)xp*=mult;xp=Math.round(xp);
+  const tb=(G.tower&&winner===me&&G.tower.f===TW.best+1)?twBonus(G.tower.f):0;xp+=tb;
   const res=gainXP(xp);
-  el.innerHTML='<div class="styRow">스타일 <b>'+sv+'</b> · 등급 <b class="g'+gr+'">'+gr+'</b>'+(G.style?' <small>(상대 '+G.style[1-me]+')</small>':'')+'</div><div class="xpRow"><b>+'+xp+' XP</b>'+(vsAI?' <small>(난이도 x'+mult+')</small>':'')+'</div>'+xpBarHTML()+
+  el.innerHTML='<div class="styRow">스타일 <b>'+sv+'</b> · 등급 <b class="g'+gr+'">'+gr+'</b>'+(G.style?' <small>(상대 '+G.style[1-me]+')</small>':'')+'</div><div class="xpRow"><b>+'+xp+' XP</b>'+(vsAI?' <small>(난이도 x'+mult+(tb?' · 타워 보너스 +'+tb:'')+')</small>':'')+'</div>'+xpBarHTML()+
     (res.up?'<div class="lvup">⬆ 레벨 업! Lv '+res.lv+(res.un.length?' · 해금: '+res.un.join(', '):'')+'</div>':'');
   if(res.up){SFX.crowd&&SFX.crowd();vib([40,40,80]);}
   renderProg();
@@ -2201,7 +2215,8 @@ function newGame(opt){
   G.stepN=0;EVQ.length=0;G.lastHI=[{mx:0,mz:0},{mx:0,mz:0}];G.rp=opt.tape?{tape:opt.tape,inp:opt.tape.inp,ev:opt.tape.ev,ii:0,ei:0,cur:[{mx:0,mz:0},{mx:0,mz:0}]}:null;
   {const pk=opt.perks||(opt.tape&&opt.tape.perks)||null;G.perks=pk;if(pk)applyPerks(pk);}
   {const bo=opt.boost||(opt.tape&&opt.tape.boost)||null;G.boost=bo;if(bo)applyBoost(bo);}
-  REC={v:1,perks:G.perks,boost:G.boost,seed:G.seed,t0:G.time,mode:G.mode,diff:G.diff,target:G.target,map:curMap.id,chars:P.map(p=>p.ch.id),inp:[],ev:[],h:[],hl:[],ar:G.ar};
+  {const ob=opt.ob!=null?opt.ob:((opt.tape&&opt.tape.ob)||0);G.ob=ob||0;if(G.ob)applyOpBuff(G.ob);}
+  REC={v:1,perks:G.perks,boost:G.boost,ob:G.ob,seed:G.seed,t0:G.time,mode:G.mode,diff:G.diff,target:G.target,map:curMap.id,chars:P.map(p=>p.ch.id),inp:[],ev:[],h:[],hl:[],ar:G.ar};
   startPoss(0);
   if(G.mode==='net')sendR({t:'start',map:curMap.id,c:[P[0].ch.id,P[1].ch.id],col:[profile.color,P[1].body.material.color.getHex()],tg:G.target});
   toast(dd?('1P '+P[0].ch.name+' vs 2P '+P[1].ch.name):(G.n4?(P[0].ch.name+'+'+PA[2].ch.name+' vs '+P[1].ch.name+'+'+PA[3].ch.name):('vs '+P[1].ch.name+' · '+curMap.name)),'warn');
@@ -2914,7 +2929,7 @@ function tutHit(k){const T=G.tut;if(!T||!TUT[T.i]||TUT[T.i][0]!==k)return;
   setTimeout(()=>{if(G.tut!==T)return;tutEnd();},1300);
 }
 function tutEnd(){const nx=G.tutNext;G.tut=null;$('tut').style.display='none';store.set('tut30',1);
-  G.mode=nx&&nx.mode||'ai';if(nx&&nx.diff)G.diff=nx.diff;if(G.mode==='practice')pracDraw();else{toast('실전 시작!','good');newGame();}}
+  G.mode=nx&&nx.mode||'ai';if(nx&&nx.diff)G.diff=nx.diff;if(G.mode==='practice')pracDraw();else{toast('실전 시작!','good');if(G.mode==='ai')twPlay(TWS.sel||TW.best+1);else newGame();}}
 
 /* ---------- 오늘의 챌린지 ----------
    날짜로 시드·선수·상대·맵·난이도를 정함 → 누구나 같은 조건(결정적 시뮬레이션이라 AI도 같은 판단).
@@ -2925,7 +2940,7 @@ function dailyCfg(k){let s=Math.imul(k,2654435761)>>>0;
   const ids=CHAR_IDS,me=ids[Math.floor(r()*ids.length)];let op=me;while(op===me)op=ids[Math.floor(r()*ids.length)];
   return {seed:((Math.imul(k,2246822519)^0x5bd1e995)>>>0)||1,chars:[me,op],map:MAPS[Math.floor(r()*MAPS.length)].id,diff:['normal','hard','hard','insane'][Math.floor(r()*4)]};}
 const DNAME={normal:'보통',hard:'어려움',insane:'극상'};
-function dailyStart(){const k=dayKey(),c=dailyCfg(k);G.tour=null;G.career=null;
+function dailyStart(){const k=dayKey(),c=dailyCfg(k);G.tour=null;G.tower=null;G.career=null;
   if(!G.daily)G.dailyBack={diff:G.diff,target:G.target};
   G.daily={k,c};G.mode='ai';G.diff=c.diff;G.target=11;$('overDaily').innerHTML='';
   newGame({seed:c.seed,chars:c.chars,map:c.map,t0:0});
@@ -2967,7 +2982,7 @@ function applyPerks(pk){
   const lead=pk.filter(k=>k==='lead').length*2;if(lead)G.score[0]+=lead;
 }
 function tourRng(seed,n){let s=(seed+Math.imul(n,0x9E3779B9))>>>0;return ()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
-function tourNew(){const me=store.get('char','jet');G.daily=null;G.career=null;
+function tourNew(){const me=store.get('char','jet');G.daily=null;G.career=null;G.tower=null;
   G.tourBack=G.tourBack||{diff:G.diff,target:G.target};
   G.tour={seed:(Math.random()*4294967296)>>>0,round:1,perks:[],me:CHARS[me]?me:'jet',used:[]};tourRound();}
 function tourRound(){const T=G.tour,r=tourRng(T.seed,T.round);
@@ -2994,6 +3009,39 @@ function tourOver(winner){const el=$('overTour');if(!el)return;const T=G.tour;if
   el.querySelectorAll('.perk').forEach(b=>b.onclick=()=>{T.perks.push(b.dataset.k);T.round++;ab.style.display='';ab.textContent='다음 라운드';tourRound();});
 }
 
+/* ---------- AI 타워 ----------
+   AI 대전 = 타워. 층마다 상대·코트가 정해져 있고(시드 고정) 올라갈수록 AI가 강해짐(자동 난이도 AR .15 → 3.0, 5층마다 BOSS +.25).
+   18층부터는 AI 능력치가 층마다 +2.5%씩(최대 +60%) 추가 → applyOpBuff(테이프 REC.ob로 재생 일치).
+   저장 'tower' = {best: 클리어한 최고 층}. 지면 같은 층 재도전, 이기면 다음 층. 시작 층은 항상 최고 기록+1(‹ ›로 낮은 층 선택 가능) */
+const TW=(()=>{const t=store.get('tower',{best:0})||{};t.best=+t.best>0?Math.floor(+t.best):0;return t;})(),TWS={sel:0};
+function twCfg(f){const r=tourRng(0x7A31,f),boss=f%5===0,me=store.get('char','jet'),n=CHAR_IDS.length;
+  let op=CHAR_IDS[Math.floor(r()*n)];if(op===me)op=CHAR_IDS[(CHAR_IDS.indexOf(op)+1)%n];
+  const map=MAPS[Math.floor(r()*MAPS.length)].id;
+  return {f,op,map,boss,ar:Math.min(3,.15+.15*(f-1)+(boss?.25:0)),buff:Math.min(.6,Math.max(0,f-17)*.025),tg:f<6?7:f<16?9:11};}
+function twBonus(f){return 15+f*5+(f%5===0?60:0);}
+function applyOpBuff(x){const p=P[1],c=Object.assign({},p.ch);c.spd*=1+x*.25;c.shot+=x*.1;c.three+=x*.1;c.def*=1+x*.4;c.blk*=1+x*.4;c.stl+=x*.06;p.ch=c;p.spd=c.spd;}
+function twLabel(c){return c.buff>0?'극상 +'+Math.round(c.buff*100)+'%':arName(c.ar)+' '+c.ar.toFixed(1);}
+function twPlay(f){G.twBack=G.twBack||{diff:G.diff,target:G.target};
+  const c=twCfg(f);G.tour=null;G.daily=null;G.career=null;G.tower={f,next:f};
+  G.mode='ai';G.diff='auto';G.target=c.tg;$('overTour').innerHTML='';
+  const me=store.get('char','jet');
+  newGame({chars:[CHARS[me]?me:'jet',c.op],map:c.map,ar:c.ar,ob:c.buff});
+  setTimeout(()=>toast('🗼 타워 '+f+'층'+(c.boss?' · BOSS':'')+' · vs '+P[1].ch.name,'warn'),900);}
+function twInfo(){const el=$('twTile');if(el)el.textContent=(TW.best?TW.best+'층 클리어 · ':'')+(TW.best+1)+'층 도전';TWS.sel=0;twRender();}
+function twRender(){const el=$('secTower');if(!el)return;const fr=TW.best+1;TWS.sel=clamp(TWS.sel||fr,1,fr);const f=TWS.sel,c=twCfg(f),mp=MAPS.find(m=>m.id===c.map);
+  $('twF').textContent=f+'층';$('twBest').textContent=TW.best?'최고 '+TW.best+'층 클리어':'아직 도전 전';
+  $('twInfo2').innerHTML='vs <b>'+CHARS[c.op].name+'</b> · '+(mp?mp.name:'')+' · '+c.tg+'점 · '+twLabel(c)+(c.boss?' · <b class="twBoss">BOSS</b>':'')+(f<fr?' <small>(이미 깬 층 · 보너스 없음)</small>':'');
+  $('twPrev').disabled=f<=1;$('twNext').disabled=f>=fr;
+  if(G.mode==='ai')$('startBtn').textContent='🗼 '+f+'층 도전';}
+function towerOver(winner){const T=G.tower;if(!T)return;const el=$('overTour'),ab=$('againBtn'),f=T.f,c=twCfg(f);
+  if(winner===0){const first=f===TW.best+1;if(first){TW.best=f;store.set('tower',TW);}
+    if(f>=5)ach('tw5');if(f>=10)ach('tw10');if(f>=20)ach('tw20');
+    const nx=twCfg(f+1);
+    el.innerHTML='<div class="dly">🗼 <b>'+f+'층 클리어!</b>'+(c.boss?' BOSS 격파':'')+(first?' · 신기록':'')+'<br><small>다음 '+(f+1)+'층: vs '+CHARS[nx.op].name+(nx.boss?' · BOSS':'')+' · '+twLabel(nx)+'</small></div>';
+    ab.textContent='다음 층 ▲ ('+(f+1)+'층)';T.next=f+1;if(c.boss||first)SFX.crowd&&SFX.crowd();}
+  else{el.innerHTML='<div class="dly">🗼 <b>'+f+'층</b>에서 막혔어요 · 최고 '+TW.best+'층 클리어<br><small>같은 층을 다시 도전해요</small></div>';ab.textContent=f+'층 다시 도전';T.next=f;}
+  twInfo();}
+
 /* ---------- 업적 ----------
    경기 기록(명장면·결과)으로 달성. 저장 'ach'. 나중에 Steam 업적 ID로 그대로 연결 */
 const ACH={
@@ -3005,7 +3053,7 @@ const ACH={
   insane:['극상 정복','극상(자동 2.5 이상 포함) AI 이기기'],daily:['오늘도 출석','오늘의 챌린지 완주'],
   tour3:['투어 3라운드','투어 3라운드 도달'],tourWin:['투어 챔피언','투어 5연승 우승'],tut:['기본기','30초 튜토리얼 완료'],
   share:['감독 데뷔','하이라이트 영상 저장·공유'],lv5:['성장 중','레벨 5 달성'],
-  carChamp:['리그 챔피언','커리어 시즌 우승'],carOvr80:['올스타','커리어 선수 OVR 80 달성']
+  tw5:['타워 5층','AI 타워 5층 클리어'],tw10:['타워 10층','AI 타워 10층 클리어'],tw20:['타워 20층','AI 타워 20층 클리어'],carChamp:['리그 챔피언','커리어 시즌 우승'],carOvr80:['올스타','커리어 선수 OVR 80 달성']
 };
 let ACHS=store.get('ach',{})||{};
 function ach(id){if(!ACH[id]||ACHS[id]||G.rp||G.silent)return;ACHS[id]=Date.now();store.set('ach',ACHS);
@@ -3068,7 +3116,7 @@ function carNext(){ // 다음 내 경기 상대(없으면 -1)
   if(po.stage==='semi'){const m=po.semi.find(q=>q.includes(0));return m?(m[0]===0?m[1]:m[0]):-1;}
   if(po.stage==='final'&&po.final.includes(0))return po.final[0]===0?po.final[1]:po.final[0];return -1;}
 function carPlay(){const opp=carNext();if(opp<0)return;const rv=CAR.riv[opp-1];
-  G.carBack=G.carBack||{diff:G.diff,target:G.target,mode:G.mode};G.tour=null;G.daily=null;
+  G.carBack=G.carBack||{diff:G.diff,target:G.target,mode:G.mode};G.tour=null;G.tower=null;G.daily=null;
   const riv=opp===CAR.rival,gl=carGoal(),duo=!!(CAR.duo&&CAR.mate);
   G.career={opp,riv,goal:gl&&gl[0]};G.mode=duo?'2v2':'ai';G.diff='auto';G.target=riv?11:9;$('career').classList.add('hidden');$('overCar').innerHTML='';
   const ar=clamp(.3+(rv.rt-58)*.07+(CAR.season-1)*.3+(CAR.po?.3:0)+(riv?.2:0),0,3);
@@ -3941,9 +3989,11 @@ document.querySelectorAll('#diffRow button').forEach(b=>b.addEventListener('clic
 }));
 $('startBtn').addEventListener('click',()=>{tone(300,300,.01,'sine',.001);if(G.mode==='net'&&!(net.role==='host'&&net.open)){$('netMsg').textContent='먼저 연결을 완료하세요. (방 만들기 → 코드 교환)';return;}
   if(!store.get('tut30',0)&&PROG.lv<=1&&(G.mode==='ai'||G.mode==='2v2')){tutStart({mode:G.mode,diff:G.diff});return;}
+  if(G.mode==='ai'){twPlay(TWS.sel||TW.best+1);return;}
   newGame();});
 $('tutSkip').addEventListener('click',()=>tutEnd());
-$('againBtn').addEventListener('click',()=>{if(G.career){carHub();return;}if(G.tour)tourAgain();else if(G.daily)dailyStart();else newGame();});
+$('againBtn').addEventListener('click',()=>{if(G.career){carHub();return;}if(G.tower){twPlay(G.tower.next||G.tower.f);return;}if(G.tour)tourAgain();else if(G.daily)dailyStart();else newGame();});
+$('twPrev').addEventListener('click',()=>{TWS.sel=Math.max(1,(TWS.sel||TW.best+1)-1);twRender();});$('twNext').addEventListener('click',()=>{TWS.sel=(TWS.sel||TW.best+1)+1;twRender();});
 $('careerBtn').addEventListener('click',()=>{tone(300,300,.01,'sine',.001);if(net.open||net.role)netClose();carHub();});
 $('tourBtn').addEventListener('click',()=>{tone(300,300,.01,'sine',.001);if(net.open||net.role)netClose();tourNew();});
 $('dailyBtn').addEventListener('click',()=>{tone(300,300,.01,'sine',.001);if(net.open||net.role)netClose();dailyStart();});
@@ -3962,17 +4012,18 @@ function togglePause(on){
   for(const k in keys)keys[k]=false;
 }
 $('resumeBtn').addEventListener('click',()=>togglePause(false));
-$('restartBtn').addEventListener('click',()=>{togglePause(false);newGame();});
+$('restartBtn').addEventListener('click',()=>{togglePause(false);if(G.tower)twPlay(G.tower.f);else newGame();});
 $('quitBtn').addEventListener('click',()=>{togglePause(false);G.paused=false;showLobby();});
 
 /* ---------- 로비 ---------- */
 function renderStats(){renderAch();
   const n={easy:'쉬움',normal:'보통',hard:'어려움',insane:'극상'};
-  $('stats').innerHTML=['easy','normal','hard','insane'].map(k=>'<div><b>'+n[k]+'</b>'+stats[k][0]+'승 '+stats[k][1]+'패</div>').join('');
+  $('stats').innerHTML=['easy','normal','hard','insane'].map(k=>'<div><b>'+n[k]+'</b>'+stats[k][0]+'승 '+stats[k][1]+'패</div>').join('')+'<div><b>타워</b>'+TW.best+'층 클리어</div>';
 }
 function showLobby(fromNet){
   if(G.career){G.career=null;if(G.carBack){G.diff=G.carBack.diff;G.target=G.carBack.target;if(G.carBack.mode)G.mode=G.carBack.mode;G.carBack=null;}}$('career').classList.add('hidden');carInfo();
-  if(G.tour){G.tour=null;if(G.tourBack){G.diff=G.tourBack.diff;G.target=G.tourBack.target;G.tourBack=null;}}tourInfo();
+  if(G.tower){G.tower=null;if(G.twBack){G.diff=G.twBack.diff;G.target=G.twBack.target;G.twBack=null;}}
+  if(G.tour){G.tour=null;if(G.tourBack){G.diff=G.tourBack.diff;G.target=G.tourBack.target;G.tourBack=null;}}tourInfo();twInfo();
   if(G.daily){G.daily=null;if(G.dailyBack){G.diff=G.dailyBack.diff;G.target=G.dailyBack.target;G.dailyBack=null;}}dailyInfo();
   if(G.tut){G.tut=null;$('tut').style.display='none';}
   G._pd=0;if($('prac'))$('prac').style.display='none';
@@ -4051,7 +4102,8 @@ function showLobby(fromNet){
     $('diffLab').style.display=(t2||tn||tp)?'none':'';$('diffRow').style.display=(t2||tn||tp)?'none':'';
     $('goalRow').style.display=tp?'none':'';if($('goalRow').previousElementSibling)$('goalRow').previousElementSibling.style.display=tp?'none':'';
     $('startBtn').textContent=t2?'매치 시작 (1P vs 2P)':(tn?'매치 시작 (온라인 · 방장만)':(m==='2v2'?'매치 시작 (2대2 vs AI)':(m==='practice'?'연습 시작':'매치 시작 (vs AI)')));
-    refreshNet();ui();
+    {const tw=m==='ai';['secMap','secDiff'].forEach(id=>{const e=$(id);if(e)e.style.display=tw?'none':'';});const st=$('secTower');if(st)st.style.display=tw?'':'none';}
+    refreshNet();ui();twRender();
   }
   function refreshNet(msg){
     const m=$('netMsg'),sb=$('startBtn');
@@ -4260,7 +4312,7 @@ function updSkills(){
   }
 }
 applyChars();
-applyGfx(gfxLv);ui();dailyInfo();tourInfo();carInfo();
+applyGfx(gfxLv);ui();dailyInfo();tourInfo();twInfo();carInfo();
 // 메뉴 배경용 초기 배치
 P[0].x=0;P[0].z=1.3;P[1].x=0;P[1].z=-.3;P[0].ang=Math.PI;P[1].ang=0;
 P[0].hasBall=true;ball.holder=0;
@@ -4303,7 +4355,7 @@ function loop(now){
   G.mt=now/3000;
 }
 requestAnimationFrame(loop);
-window.__AC=()=>ctx();window.__g={get camera(){return camera;},CELE,buildPlayer,applyLook,get renderer(){return renderer;},get scene(){return scene;},finStart,ballPreview,get FIN(){return FIN;},get BALLID(){return BALLID;},emoSend,emoShow,qmStart,qmStop,QM,mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
+window.__AC=()=>ctx();window.__g={get camera(){return camera;},CELE,twCfg,TW,twPlay,scorePoint,buildPlayer,applyLook,get renderer(){return renderer;},get scene(){return scene;},finStart,ballPreview,get FIN(){return FIN;},get BALLID(){return BALLID;},emoSend,emoShow,qmStart,qmStop,QM,mqBus,get MQB(){return MQB;},MQ_URLS,cine,get CINE(){return CINE;},get KM(){return KM;},get KRV(){return KRV;},keyBuild,scorePoint,carHub,carPlay,get CAR(){return CAR;},carPairs,applyBoost,tourNew,tourRound,get ACHS(){return ACHS;},PERKS,dailyStart,dailyCfg,dayKey,showLobby,get AR(){return AR;},get DIFFA(){return DIFF.auto;},beatErr,BEAT_W,R,seedRng,hin,simHash,hlStart,hlFrame,hlPick,hlEnd,get HLREC(){return HLREC;},get HL(){return HL;},EVQ,get REC(){return REC;},get RS(){return RS;},pjHost,pjJoin,sgClose,sgStop,SG,PROG,gainXP,BALLS,setBall,showXP,togglePause,pracHit,get prac(){return G.prac;},renderBox,callScreen,AIS,render,updButtons,updSkills,updOpp,ui,get PL(){return P;},get ME(){return ME;},PA,passBall,passOrSwitch,setTeamMode,tm,roomEnter,RM,getRoomApi,netHostTick,threeFx,fxTick,crowds,net,netMsg,outQ,snapPack,applySnap,guestFrame,startGuest,MET,humanInp,MAPS,applyMap,CHAR_IDS,LOOKS,G,P,ball,step,newGame,DIFF,keys,pressA,releaseA,pressB,useSkill,SK,showLobby,stats,SFX,CHARS,setChar,evalBreak,doBreak};
 })();
 </script>
 </body>
