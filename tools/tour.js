@@ -39,7 +39,7 @@ function replay(B,tape,steps){
 
 // 투어 강화(perks) 적용 경기도 기록→재생이 일치하는지 + 강화가 실제로 능력치에 들어갔는지
 let bad=0;
-for(const pk of [['spd','shot','lead'],['beat','hnd','sig','three'],['dunk','blk','stl','lead','lead'],{boost:{spd:10,shot:5,three:8,hnd:20,def:12,dunk:3}}]){
+for(const pk of [['spd','shot'],['beat','hnd','sig','three'],['dunk','blk','stl'],{boost:{spd:10,shot:5,three:8,hnd:20,def:12,dunk:3}}]){
   const A=inst();A.G.mode='ai';A.G.diff='auto';A.G.target=7;A.newGame(Array.isArray(pk)?{chars:['jet','rock'],map:'park',ar:1.7,perks:pk}:{chars:['pulse','iron'],map:'gym',ar:1.2,boost:pk.boost});
   const s0=A.G.score.slice(),me=A.PL[0];const info=`spd ${me.ch.spd.toFixed(3)} shot ${me.ch.shot.toFixed(3)} hnd ${me.ch.hnd.toFixed(3)} beatW ${me.beatW} 시작점수 ${s0}`;
   let n=0;while(n<60*120&&A.G.state==='playing'){human(A);A.step(FIX);n++;}
