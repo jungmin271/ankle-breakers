@@ -206,6 +206,7 @@ body.inmenu #hud,body.inmenu #touch{visibility:hidden}
 .chip.lock,.sw.lock{opacity:.45}
 #ballRow{flex-wrap:wrap;overflow:visible;row-gap:6px}
 .chip.myth{border-color:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.35)}
+.chip.special{border-color:#fde68a;background:linear-gradient(90deg,#3b0764,#7f1d1d,#b45309);color:#fff;box-shadow:0 0 12px rgba(251,191,36,.55)}
 .sw.x{display:flex;align-items:center;justify-content:center;font-size:12px}
 .xpRow{font-size:14px;margin-top:4px}.xpRow b{color:#4ade80;font-size:16px}.xpRow small{color:var(--mut)}
 .lvup{margin:6px 0 4px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,#7c2d12,#a16207);color:#fff;font-weight:800;font-size:13px;animation:lv 1s ease-out}
@@ -333,7 +334,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
 /* 메뉴 스킨 v2 - 폰 보정 */
 @media (max-height:560px){#menu{background:linear-gradient(90deg,rgba(6,7,10,.96) 0,rgba(6,7,10,.92) 80%,rgba(6,7,10,.6))}#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}#menu .logo{font-size:30px;flex-direction:row;gap:8px}#menu .card.xmas{padding-top:10px}#menu .tile small{display:none}}
 
-#menu .chip.t1{box-shadow:inset 3px 0 0 #ff8a3d}#menu .chip.t2{box-shadow:inset 3px 0 0 #8fa8ff}#menu .chip.t3{box-shadow:inset 3px 0 0 #ffd23f}
+#menu .chip.t1{box-shadow:inset 3px 0 0 #ff8a3d}#menu .chip.t2{box-shadow:inset 3px 0 0 #8fa8ff}#menu .chip.t3{box-shadow:inset 3px 0 0 #ffd23f}#menu .chip.t4{box-shadow:inset 3px 0 0 #fff,0 0 10px rgba(251,191,36,.45);border-color:#fde68a;background:linear-gradient(90deg,#2a0a3a,#4a1010,#6a4a10)}
 #menu .chip.lock{opacity:.45}#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}#menu .sw.lock{opacity:.3;outline:1px dashed #666}
 @media (max-width:520px){#menu .ballPick{flex-direction:column;align-items:flex-start;gap:6px}
 #menu .tile{padding-left:16px}#menu .steps,#menu .ver{font-size:10px;padding:2px 6px}}
@@ -384,7 +385,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v2.4</span>
+      <span class="ver">Holiday v2.5</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -454,10 +455,10 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
         <div id="netMsg" class="cinfo">방장이 "방 만들기"로 4자리 코드를 받고, 친구가 "방 참가"에서 그 코드를 입력하면 연결돼요. 와이파이가 달라도 돼요.</div>
       </section>
       <section id="secTower" style="display:none">
-        <h2>AI 타워<span class="hint">10층마다 코트·상대 컨셉이 바뀌고(130층까지 13구역) 5층마다 보스</span></h2>
+        <h2>AI 타워<span class="hint">10층마다 코트·상대 컨셉이 바뀌고(200층까지 20구역) 5층마다 보스</span></h2>
         <div class="twBox"><button id="twPrev" class="twArr">‹</button><div class="twMid"><div class="twF" id="twF">1층</div><div class="twB" id="twBest"></div></div><button id="twNext" class="twArr">›</button></div>
         <div id="twInfo2" class="cinfo"></div>
-        <div class="cinfo">지면 같은 층을 다시 도전해요. 5층마다 중간보스, 10층마다 BOSS(능력치 버프). 27층부터 초극상 → 36층 차상 → 46층 최상 → 초월 → 천상 → 신으로 상대 능력치가 계속 올라가요. 5층마다 강화 선택(같은 강화는 4번까지), 10층마다 전설 공, 50·100·130층은 신화 공 보상. 게임을 켜면 최고 기록 층에서 바로 이어져요. ‹ ›로 이미 깬 층을 다시 할 수도 있어요(보너스 없음).</div>
+        <div class="cinfo">지면 같은 층을 다시 도전해요. 5층마다 중간보스, 10층마다 BOSS(능력치 버프). 27층부터 초극상 → 36층 차상 → 46층 최상 → 초월 → 천상 → 신 → 초신 → 영원으로 200층까지 상대 능력치가 계속 올라가요. 5층마다 강화 선택(같은 강화는 4번까지), 10층마다 전설 공, 50·100·130·160층은 신화 공, 200층은 스페셜 공 2개 중 택1. 게임을 켜면 최고 기록 층에서 바로 이어져요. ‹ ›로 이미 깬 층을 다시 할 수도 있어요(보너스 없음).</div>
       </section>
       <section id="secMap">
         <h2>코트<span class="hint">랜덤 또는 직접 선택</span></h2>
@@ -1024,7 +1025,8 @@ const store={
 const COLORS=[0x3b82f6,0x22c55e,0xa855f7,0xf59e0b,0x06b6d4,0xe5e7eb];
 const XCOLORS=[{c:0xdc2626,lv:2,n:'산타 레드'},{c:0x111827,lv:4,n:'블랙'},{c:0xd4a017,lv:6,n:'골드'},{c:0xec4899,lv:8,n:'핑크'},{c:0x7c3aed,lv:12,n:'바이올렛'},{c:0x0ea5e9,lv:16,n:'스카이'},{c:0xf97316,lv:23,n:'라바'},{c:0x0f766e,lv:28,n:'에메랄드'},{c:0xf8fafc,lv:36,n:'화이트'},
   {c:0x84cc16,lv:99,tw:5,n:'스트리트 라임'},{c:0x14b8a6,lv:99,tw:15,n:'코트 틸'},{c:0x6366f1,lv:99,tw:25,n:'미드나잇'},{c:0xe11d48,lv:99,tw:35,n:'네온 루비'},{c:0xcbd5e1,lv:99,tw:45,n:'프로스트 실버'},
-  {c:0x22c55e,lv:99,tw:55,n:'오로라 그린'},{c:0xb91c1c,lv:99,tw:75,n:'인페르노'},{c:0x7e22ce,lv:99,tw:95,n:'코스믹 퍼플'},{c:0xfb7185,lv:99,tw:115,n:'체리 블러썸'},{c:0xe5e7eb,lv:99,tw:125,n:'플래티넘'}];
+  {c:0x22c55e,lv:99,tw:55,n:'오로라 그린'},{c:0xb91c1c,lv:99,tw:75,n:'인페르노'},{c:0x7e22ce,lv:99,tw:95,n:'코스믹 퍼플'},{c:0xfb7185,lv:99,tw:115,n:'체리 블러썸'},{c:0xe5e7eb,lv:99,tw:125,n:'플래티넘'},
+  {c:0x57534e,lv:99,tw:135,n:'잿빛 폐허'},{c:0xea580c,lv:99,tw:145,n:'용암 오렌지'},{c:0x67e8f9,lv:99,tw:155,n:'서리 시안'},{c:0xa21caf,lv:99,tw:165,n:'황혼 마젠타'},{c:0x1d4ed8,lv:99,tw:175,n:'별빛 로열'},{c:0xfacc15,lv:99,tw:185,n:'군주 골드'},{c:0x0a0a0a,lv:99,tw:195,n:'이터널 블랙'}];
 const PROG=(()=>{const p=store.get('prog',{lv:1,xp:0,tut:false});if(!(p.lv>=1))p.lv=1;if(!(p.xp>=0))p.xp=0;return p;})();
 /* 개발자 기기: 비밀 코드(?dev=코드 주소 또는 닉네임 칸에 입력)를 넣은 기기는 모든 해금을 최고 레벨로 봄(진짜 XP·레벨은 그대로). ?dev=off로 끔 */
 const devHash=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
@@ -1671,6 +1673,14 @@ const BALLS={
   blossom:{name:'벚꽃 신전',lv:99,tw:120,tier:2,base:'#fbcfe8',line:'#be185d',glow:'#f9a8d4',pat:'feather',emi:0x40142a,cols:[0xf9a8d4,0xfbcfe8,0xffffff],petal:1},
   comet:{name:'혜성',lv:99,tw:100,tier:3,fin:'meteor',base:'#1a0b05',line:'#fb923c',glow:'#f97316',pat:'crack',emi:0x4a1500,cols:[0xff7a1a,0xfde047,0xffffff,0xef4444]},
   cosmos:{name:'코스모스',lv:99,tw:130,tier:3,fin:'meteor',base:'#021a1a',line:'#5eead4',glow:'#2dd4bf',pat:'stars',emi:0x06403a,cols:[0x5eead4,0x38bdf8,0xffffff,0xa7f3d0]},
+  ashfall:{name:'잿불',lv:99,tw:140,tier:2,base:'#292524',line:'#fb923c',glow:'#f97316',pat:'crack',emi:0x2a1408,cols:[0xfb923c,0xfde047,0xa8a29e]},
+  lavacore:{name:'용암핵',lv:99,tw:150,tier:2,base:'#7f1d1d',line:'#fde047',glow:'#ef4444',pat:'crack',emi:0x4a0a00,cols:[0xef4444,0xfb923c,0xfde047]},
+  twilight:{name:'황혼',lv:99,tw:170,tier:2,base:'#4c1d95',line:'#fdba74',glow:'#c084fc',pat:'stars',emi:0x2a0f5a,cols:[0xc084fc,0xfdba74,0xfde68a]},
+  riftstar:{name:'별의 균열',lv:99,tw:180,tier:2,base:'#0c0a1f',line:'#22d3ee',glow:'#e879f9',pat:'stars',emi:0x14083a,cols:[0x22d3ee,0xe879f9,0xffffff]},
+  regalia:{name:'군주의 증표',lv:99,tw:190,tier:2,base:'#0a0a0a',line:'#fbbf24',glow:'#f59e0b',pat:'stars',emi:0x2a1e00,cols:[0xfbbf24,0xfff7d6,0xf59e0b]},
+  tempest:{name:'템페스트',lv:99,tw:160,tier:3,fin:'storm',base:'#082f49',line:'#e0f2fe',glow:'#38bdf8',pat:'bolt',emi:0x06304f,cols:[0x7dd3fc,0xffffff,0x38bdf8,0xa5f3fc]},
+  eternality:{name:'이터널리티',lv:99,pick:1,tier:4,fin:'eternal',dark:1,base:'#050008',line:'#dc2626',glow:'#7c3aed',pat:'crack',emi:0x2a0014,cols:[0xdc2626,0x7c3aed,0xff3b3b,0x4c1d95,0xf0abfc]},
+  celestia:{name:'세레스티아',lv:99,pick:1,tier:4,fin:'celestia',base:'#fffbeb',line:'#f59e0b',glow:'#fde68a',pat:'stars',emi:0x6a5a20,cols:[0xfde68a,0xffffff,0xfbbf24,0xfef3c7,0x93c5fd]},
   eclipse:{name:'이클립스',lv:99,tw:50,tier:3,fin:'eclipse',base:'#0b0b10',line:'#fbbf24',glow:'#f59e0b',pat:'stars',emi:0x2a1a00,cols:[0xfbbf24,0xfff7d6,0xffffff,0xf59e0b]}
 };
 let BALLID=store.get('ball','classic');
@@ -1768,7 +1778,7 @@ function ballFx(dt,bx,by,bz){
   const C=B.cols,live=G.state==='playing'||G.state==='over'||HL;
   // 바닥에 튄 순간(화면의 공 높이로 판단 → 손님·하이라이트에서도 같음)
   const down=by<BFX.py-.002;if(BFX.pd&&!down&&BFX.py<.42&&live){
-    const n=B.tier>=3?26:B.tier>=2?18:12;
+    const n=B.tier>=4?56:B.tier>=3?26:B.tier>=2?18:12;
     if(B.petal)for(let i=0;i<n;i++){const a=fxR()*6.28,r=1+fxR()*1.6;spawn('flat',bx,.3,bz,DM.cos(a)*r,1.2+fxR()*1.8,DM.sin(a)*r,pick(C),1.1+fxR()*.6,1.2,1.4,3);}
     else for(let i=0;i<n;i++){const a=fxR()*6.28,r=1.5+fxR()*2.5;spawn('soft',bx,.08,bz,DM.cos(a)*r,.4+fxR()*1.6,DM.sin(a)*r,pick(C),.35+fxR()*.3,3,2);}
     if(B.pat==='bolt')for(let k=0;k<3;k++){let x=bx,z=bz,y=.05;const a=fxR()*6.28;for(let j=0;j<6;j++){x+=DM.cos(a)*.12+(fxR()-.5)*.1;z+=DM.sin(a)*.12+(fxR()-.5)*.1;y+=(fxR()-.3)*.06;spawn('soft',x,Math.max(.03,y),z,0,0,0,0xe0f2fe,.12,0,0);}}
@@ -1776,13 +1786,17 @@ function ballFx(dt,bx,by,bz){
   BFX.pd=down;BFX.py=by;
   if(!live){bAura.visible=false;return;}
   // 꼬리
-  if(ball.mode==='flight'||ball.mode==='pass'||ball.mode==='loose'&&by>.5){const n=B.tier>=3?5:3;
+  if(ball.mode==='flight'||ball.mode==='pass'||ball.mode==='loose'&&by>.5){const n=B.tier>=4?9:B.tier>=3?5:3;
     for(let i=0;i<n;i++)spawn(B.petal?'flat':'soft',bx+(fxR()-.5)*.15,by+(fxR()-.5)*.15,bz+(fxR()-.5)*.15,(fxR()-.5)*.5,(fxR()-.2)*.6,(fxR()-.5)*.5,pick(C),.3+fxR()*.25*B.tier,B.petal?.5:-.5,1.5,B.petal?3:0);}
   // 공 궤도 장식
-  if(B.tier>=2){BFX.ot+=dt*5;const m=B.tier>=3?4:3;for(let i=0;i<m;i++){const a=BFX.ot+i*6.283/m,r=.42;spawn('soft',bx+DM.cos(a)*r,by+DM.sin(a*1.3)*.12,bz+DM.sin(a)*r,0,0,0,C[i%C.length],.14,0,0);}}
+  if(B.tier>=4){BFX.ot+=dt*6;for(let i=0;i<8;i++){const a=BFX.ot*(i%2?-1:1)+i*.785,r=i%2?.62:.4;spawn('soft',bx+DM.cos(a)*r,by+DM.sin(a*1.3+i)*.2,bz+DM.sin(a)*r,0,0,0,C[i%C.length],.2,0,0);}
+    for(let i=0;i<2;i++)spawn('soft',bx+(fxR()-.5)*.3,by+(fxR()-.5)*.3,bz+(fxR()-.5)*.3,(fxR()-.5)*.8,(fxR()-.2)*.9,(fxR()-.5)*.8,pick(C),.5+fxR()*.3,-.3,1);
+    if(B.dark)spawn('flat',bx+(fxR()-.5)*.3,by+(fxR()-.5)*.3,bz+(fxR()-.5)*.3,(fxR()-.5)*.5,.4+fxR()*.5,(fxR()-.5)*.5,0x1a0a24,.9,-.2,1.2);}
+  else if(B.tier>=2){BFX.ot+=dt*5;const m=B.tier>=3?4:3;for(let i=0;i<m;i++){const a=BFX.ot+i*6.283/m,r=.42;spawn('soft',bx+DM.cos(a)*r,by+DM.sin(a*1.3)*.12,bz+DM.sin(a)*r,0,0,0,C[i%C.length],.14,0,0);}}
   // 발밑 오라 + 불씨
   const h=ball.mode==='held'&&P[ball.holder]?P[ball.holder]:null;
-  if(B.tier>=2&&h){bAura.visible=true;bAura.material.color.setHex(C[0]);const pu=1+DM.sin(G.mt*25)*.08;bAura.scale.set(pu,pu,1);bAura.position.x=h.g.position.x;bAura.position.z=h.g.position.z;bAura.material.opacity=.55;
+  if(B.tier>=2&&h){bAura.visible=true;bAura.material.color.setHex(C[0]);const pu=1+DM.sin(G.mt*25)*.08;bAura.scale.set(pu,pu,1);bAura.position.x=h.g.position.x;bAura.position.z=h.g.position.z;bAura.material.opacity=B.tier>=4?.85:.55;if(B.tier>=4)bAura.scale.multiplyScalar(1.55);
+    if(B.tier>=4)for(let i=0;i<2;i++){const a=fxR()*6.28,r=.3+fxR()*.9;spawn('soft',h.g.position.x+DM.cos(a)*r,.1,h.g.position.z+DM.sin(a)*r,0,2+fxR()*2.4,0,pick(C),.9+fxR()*.5,-.4,.5,1.5);}
     if(B.tier>=3&&fxR()<.6){const a=fxR()*6.28,r=.4+fxR()*.5;spawn('soft',h.g.position.x+DM.cos(a)*r,.1,h.g.position.z+DM.sin(a)*r,0,1.2+fxR()*1.4,0,pick(C),.7+fxR()*.4,-.4,.5,1.5);}}
   else bAura.visible=false;
 }
@@ -1812,6 +1826,22 @@ function finMeshes(){if(FIN.m)return FIN.m;const m={};
   m.cor2=finAdd(new THREE.Mesh(new THREE.TorusGeometry(2.5,.07,8,48),finAddM(0xfff7d6,.6)));
   m.ring2=finAdd(new THREE.Mesh(new THREE.RingGeometry(.9,1,64),finAddM(0xfde68a,.9)));
   m.met=[];for(let i=0;i<6;i++){const q=finAdd(new THREE.Mesh(new THREE.DodecahedronGeometry(i===5?1.1:.55,0),new THREE.MeshBasicMaterial({color:0xffb347})));m.met.push({m:q,sx:0,sz:0,ex:0,ez:0,ey:.3,done:false});}
+  // 스페셜: 이터널리티(어둠 정복자)
+  m.eSun=finAdd(new THREE.Mesh(new THREE.SphereGeometry(2.1,28,18),new THREE.MeshBasicMaterial({color:0x000000})));
+  m.eR1=finAdd(new THREE.Mesh(new THREE.TorusGeometry(2.5,.22,10,56),finAddM(0xdc2626,.95)));
+  m.eR2=finAdd(new THREE.Mesh(new THREE.TorusGeometry(3.5,.08,8,56),finAddM(0x7c3aed,.8)));
+  m.eR3=finAdd(new THREE.Mesh(new THREE.TorusGeometry(4.6,.05,8,56),finAddM(0xff3b3b,.5)));
+  m.eW=[0,1].map(()=>finAdd(new THREE.Mesh(new THREE.RingGeometry(.92,1,64),finAddM(0xdc2626,.9))));
+  m.tend=[];for(let i=0;i<12;i++)m.tend.push({m:finAdd(new THREE.Mesh(new THREE.ConeGeometry(.35,1,7),new THREE.MeshBasicMaterial({color:0x14000c}))),x:0,z:0,h:0,ph:0});
+  m.eB=[];for(let i=0;i<14;i++)m.eB.push(finAdd(new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,6,1,true),finAddM(0xff4040,1))));
+  m.eG=[];for(let i=0;i<14;i++)m.eG.push(finAdd(new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,6,1,true),finAddM(0x7c3aed,.4))));
+  // 스페셜: 세레스티아(빛의 군주)
+  m.cPil=finAdd(new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.8,32,24,1,true),finAddM(0xfde68a,.45)));
+  m.cHalo=finAdd(new THREE.Mesh(new THREE.TorusGeometry(2.2,.1,10,56),finAddM(0xfff2b0,.95)));
+  m.cHalo2=finAdd(new THREE.Mesh(new THREE.TorusGeometry(3.1,.05,8,56),finAddM(0xffffff,.6)));
+  m.cGlow=finAdd(new THREE.Sprite(new THREE.SpriteMaterial({map:DOT_TEX,color:0xfff4c2,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+  m.cW=[0,1].map(()=>finAdd(new THREE.Mesh(new THREE.RingGeometry(.92,1,64),finAddM(0xfff2b0,.9))));
+  m.cWing=[];for(let i=0;i<16;i++)m.cWing.push(finAdd(new THREE.Mesh(new THREE.PlaneGeometry(.55,2.6),finAddM(i%2?0xffffff:0xfde68a,.75))));
   FIN.m=m;return m;}
 const tvA=new THREE.Vector3(),tvB=new THREE.Vector3(),upV=new THREE.Vector3(0,1,0);
 function segPlace(mesh,a,b,r){tvA.subVectors(b,a);const L=tvA.length();mesh.position.copy(a).addScaledVector(tvA,.5);mesh.scale.set(r,L,r);mesh.quaternion.setFromUnitVectors(upV,tvA.normalize());mesh.visible=true;}
@@ -1822,12 +1852,12 @@ function strike(x,z,top,i0){const m=FIN.m;let a=new THREE.Vector3(x+(fxR()-.5)*3
   finOv('rgba(220,235,255,1)',.75);SFX.pop&&SFX.pop();}
 function finStart(k){
   const m=finMeshes();finHide();FIN.t=0;FIN.k=k;FIN.ev={};
-  FIN.cam={volcano:[.45,1.7,.5, 0,-1.5,5, 0,6,-22],storm:[.3,1.6,.5, 0,-1,3, 0,4.5,-6],abyss:[.4,1.9,.5, 0,-1.5,3, 0,5,-7],phoenix:[.3,1.5,.5, 0,-1,3, 0,4,-10],eclipse:[.4,1.9,.5, 0,-1.5,3, 0,5,-7],meteor:[.4,1.9,.5, 0,-1.5,3, 0,5,-7]}[k];
-  const st=$('stamp'),T={volcano:'🌋 VOLCANO!',storm:'⚡ STORM!',abyss:'🕳 BLACK HOLE!',phoenix:'🔥 PHOENIX!',eclipse:'🌑 ECLIPSE!',meteor:BALLID==='cosmos'?'🌌 COSMOS!':'☄ METEOR!'}[k],C={volcano:'#ff3d00',storm:'#60a5fa',abyss:'#a855f7',phoenix:'#fb923c',eclipse:'#fbbf24',meteor:BALLID==='cosmos'?'#2dd4bf':'#fb923c'}[k];
+  FIN.cam={volcano:[.45,1.7,.5, 0,-1.5,5, 0,6,-22],storm:[.3,1.6,.5, 0,-1,3, 0,4.5,-6],abyss:[.4,1.9,.5, 0,-1.5,3, 0,5,-7],phoenix:[.3,1.5,.5, 0,-1,3, 0,4,-10],eclipse:[.4,1.9,.5, 0,-1.5,3, 0,5,-7],meteor:[.4,1.9,.5, 0,-1.5,3, 0,5,-7],eternal:[.55,2.5,.7, 0,-1.3,4.5, 0,5.5,-8],celestia:[.55,2.5,.7, 0,-1,4, 0,6.2,-9]}[k];
+  const st=$('stamp'),T={volcano:'🌋 VOLCANO!',storm:'⚡ STORM!',abyss:'🕳 BLACK HOLE!',phoenix:'🔥 PHOENIX!',eclipse:'🌑 ECLIPSE!',meteor:BALLID==='cosmos'?'🌌 COSMOS!':'☄ METEOR!',eternal:'👑 ETERNALITY!',celestia:'✨ CELESTIA!'}[k],C={volcano:'#ff3d00',storm:'#60a5fa',abyss:'#a855f7',phoenix:'#fb923c',eclipse:'#fbbf24',meteor:BALLID==='cosmos'?'#2dd4bf':'#fb923c',eternal:'#dc2626',celestia:'#fde68a'}[k];
   if(st){st.textContent=T;st.className='fin';st.style.setProperty('--fc',C);void st.offsetWidth;st.className='fin on';}
   CINE.sh=Math.max(CINE.sh,.4);vib([60,40,120]);SFX.crowd&&SFX.crowd();
 }
-function finHide(){const m=FIN.m;if(!m)return;for(const k of ['vol','lavaTop','wave','hole','disk','disk2','ring','glow','sun','cor','cor2','ring2'])m[k].visible=false;m.met.forEach(q=>{q.m.visible=false;q.done=false;});m.rocks.forEach(r=>{r.m.visible=false;r.t=9;});m.bolt.forEach(b=>b.visible=false);m.boltG.forEach(b=>b.visible=false);finOv(null,0);}
+function finHide(){const m=FIN.m;if(!m)return;for(const k of ['vol','lavaTop','wave','hole','disk','disk2','ring','glow','sun','cor','cor2','ring2'])m[k].visible=false;m.met.forEach(q=>{q.m.visible=false;q.done=false;});for(const k of ['eSun','eR1','eR2','eR3','cPil','cHalo','cHalo2','cGlow'])m[k].visible=false;m.eW.concat(m.cW,m.cWing,m.eB,m.eG).forEach(q=>q.visible=false);m.tend.forEach(q=>q.m.visible=false);m.rocks.forEach(r=>{r.m.visible=false;r.t=9;});m.bolt.forEach(b=>b.visible=false);m.boltG.forEach(b=>b.visible=false);finOv(null,0);}
 function once(id,t){if(FIN.t>=t&&!FIN.ev[id]){FIN.ev[id]=1;return true;}return false;}
 function finTick(dt){
   if(FIN.t>=9)return;const m=FIN.m;FIN.t+=dt;const t=FIN.t,k=FIN.k;
@@ -1910,11 +1940,63 @@ function finTick(dt){
       for(let j=0;j<4;j++)spawn('soft',q.m.position.x+(fxR()-.5)*.4,q.m.position.y+(fxR()-.5)*.4,q.m.position.z+(fxR()-.5)*.4,(q.sx-q.ex)*.15,6,(q.sz-q.ez)*.15,pick(pal),.5,0,0);});
     const o=finOvEl();if(o&&t>1.9&&t<2.4)o.style.opacity=Math.max(0,1-(t-1.9)*2.2);
     if(t>2.9){finHide();FIN.t=9;}}
+  else if(k==='eternal'){const cx=HX,cy=7.8,cz=HZ-1.5;
+    const g=t<.6?t/.6:(t<1.85?1:Math.max(0,1-(t-1.85)/.12));
+    const dk=t<.5?t/.5:(t<2.1?1:Math.max(0,1-(t-2.1)/.9));
+    if(t<1.9)finOv('radial-gradient(circle at 50% 26%,rgba(60,0,20,.5) 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.98))',.97*dk);
+    m.eSun.visible=m.eR1.visible=m.eR2.visible=m.eR3.visible=g>0;
+    m.eSun.position.set(cx,cy,cz);m.eSun.scale.setScalar(g*(1+DM.sin(t*14)*.04));
+    [[m.eR1,1],[m.eR2,1.3],[m.eR3,.8]].forEach(([q,sp],i)=>{q.position.set(cx,cy,cz);q.lookAt(camera.position);q.rotateX((i+1)*.55*DM.sin(t*sp*2+i));q.rotateZ(t*sp*(i%2?-2.4:3));q.scale.setScalar(g);});
+    // 땅에서 솟는 그림자 촉수
+    m.tend.forEach((q,i)=>{if(once('t'+i,.08+i*.05)){q.x=-9+i*1.65+(fxR()-.5)*1.2;q.z=-12+(i%4)*4.5+fxR()*2;q.h=6+fxR()*5;q.ph=fxR()*6;q.m.visible=true;}
+      if(!q.m.visible)return;const u=Math.min(1,(t-(.08+i*.05))/.7),dn=t>2.0?Math.min(1,(t-2.0)/.8):0,h=q.h*u*(1-dn);
+      q.m.scale.set(1+u*.4,Math.max(.01,h),1+u*.4);q.m.position.set(q.x+DM.sin(t*3+q.ph)*.35,h*.5,q.z);q.m.rotation.z=DM.sin(t*2.4+q.ph)*.18;if(dn>=1)q.m.visible=false;});
+    // 암흑 에너지가 해로 빨려 들어감
+    if(t<1.9&&t>.25)for(let i=0;i<30;i++){const u=fxR()*6.28,v=fxR()*3.14,R=9+fxR()*6,x=cx+DM.sin(v)*DM.cos(u)*R,y=Math.max(.2,cy+DM.cos(v)*R*.7),z=cz+DM.sin(v)*DM.sin(u)*R,L=.8+fxR()*.4;
+      spawn('soft',x,y,z,(cx-x)/L-(z-cz)*.5,(cy-y)/L,(cz-z)/L+(x-cx)*.5,pick([0xdc2626,0x7c3aed,0xff3b3b,0xf0abfc]),L,0,0);}
+    // 붉은 번개
+    if(t>.5&&t<1.8&&once('b'+Math.floor(t*4),Math.floor(t*4)/4)){const i0=(Math.floor(t*4)%2)*7,tx=(fxR()-.5)*14,tz=-10+fxR()*13;let a=new THREE.Vector3(cx,cy-1.5,cz);const pts=[a];
+      for(let j=1;j<=7;j++){const u=j/7;pts.push(new THREE.Vector3(cx+(tx-cx)*u+(j<7?(fxR()-.5)*1.6:0),(cy-1.5)*(1-u)+(j<7?(fxR()-.5)*.8:0),cz+(tz-cz)*u+(j<7?(fxR()-.5)*1.6:0)));}
+      for(let j=0;j<7;j++){segPlace(m.eB[i0+j],pts[j],pts[j+1],.07);segPlace(m.eG[i0+j],pts[j],pts[j+1],.3);}
+      pburst('soft',tx,.2,tz,40,6,[0xff3b3b,0x7c3aed,0xffffff],.6,5,1);CINE.sh=Math.max(CINE.sh,.5);SFX.pop&&SFX.pop();}
+    if(t%.12<dt){m.eB.forEach((b,i)=>{if(b.visible&&fxR()<.35){b.visible=false;m.eG[i].visible=false;}});}
+    if(t>.3&&t<1.85)CINE.sh=Math.max(CINE.sh,.2);
+    if(once('boom',1.9)){m.eW.forEach(q=>{q.visible=true;q.position.set(cx,cy,cz);q.lookAt(camera.position);});m.eB.forEach((b,i)=>{b.visible=false;m.eG[i].visible=false;});
+      pburst('soft',cx,cy,cz,320,16,[0xdc2626,0x7c3aed,0xff3b3b,0xffffff],1.3,0,1.2);pburst('soft',HX,HY,HZ,160,9,[0xdc2626,0xf0abfc,0xffffff],1.1,3,1);
+      finOv('rgba(255,70,70,1)',1);CINE.sh=1.1;CINE.rimT=0;CINE.rimA=1;
+      for(let i=0;i<40;i++){const a=i*.157;spawn('flat',HX+DM.cos(a)*.5,.15,HZ+DM.sin(a)*.5,DM.cos(a)*7,.5+fxR()*1.5,DM.sin(a)*7,0x1a0a24,1.8,-.3,1.5);}}
+    if(t>1.9){const u=(t-1.9)/.9;m.eW.forEach((q,i)=>{const uu=Math.max(0,u-i*.18);q.scale.setScalar(1+uu*20);q.material.opacity=Math.max(0,.9-uu);if(uu>1)q.visible=false;});
+      const o=finOvEl();if(o){if(t<2.15)o.style.opacity=Math.max(.7,1-(t-1.9)*1.2);else{if(!FIN.ev.dk2){FIN.ev.dk2=1;finOv('radial-gradient(circle at 50% 40%,rgba(40,0,15,.3) 0%,rgba(0,0,0,.85))',.7);}o.style.opacity=Math.max(0,.7-(t-2.15)*.5);}}
+      if(t<3.0)for(let i=0;i<8;i++)spawn('flat',(fxR()-.5)*18,.2,-10+fxR()*14,(fxR()-.5),1.5+fxR()*2.5,(fxR()-.5),0x1a0a24,1.4,-.4,1);
+      if(t<3.2)for(let i=0;i<5;i++)spawn('soft',(fxR()-.5)*18,9+fxR()*3,-9+fxR()*14,(fxR()-.5),-4-fxR()*3,0,pick([0xdc2626,0xff3b3b,0x7c3aed]),1.3,2,.5);}
+    if(t>3.7){finHide();FIN.t=9;}}
+  else if(k==='celestia'){const cx=HX,cy=7.6,cz=HZ-1.5;
+    const g=t<.55?t/.55:(t<2.1?1:Math.max(0,1-(t-2.1)/.5));
+    finOv('radial-gradient(circle at 50% 30%,rgba(255,250,220,.55),rgba(255,226,150,.18) 65%,rgba(255,220,140,.05))',t<.4?t/.4*.8:(t<2.0?.8:Math.max(0,.8-(t-2.0)*1.1)));
+    // 하늘에서 내려오는 빛기둥
+    m.cPil.visible=g>0;m.cPil.position.set(cx,16,cz);m.cPil.scale.set(g*(1+DM.sin(t*10)*.05),1,g*(1+DM.sin(t*10)*.05));m.cPil.material.opacity=t<1.85?.45:Math.max(0,.45-(t-1.85)*.8);
+    m.cHalo.visible=m.cHalo2.visible=g>0;[[m.cHalo,1,1],[m.cHalo2,-.7,1.35]].forEach(([q,sp,sc])=>{q.position.set(cx,cy+1.2,cz);q.lookAt(camera.position);q.rotateX(.7);q.rotateZ(t*sp*2.2);q.scale.setScalar(g*sc);});
+    m.cGlow.visible=g>0;m.cGlow.position.set(cx,cy+.4,cz);m.cGlow.scale.setScalar(g*(6+DM.sin(t*16)*.6)*(t>1.85?1+(t-1.85)*3:1));
+    // 날개: 깃털 8장씩, 펼쳐지며 퍼덕임
+    const open=Math.min(1,t/.7),fl=DM.sin(t*9)*.12;
+    m.cWing.forEach((q,i)=>{const sd=i<8?-1:1,j=i%8;q.visible=g>0;const ang=(.25+j*.17+fl*(1+j*.15))*open;
+      q.position.set(cx+sd*(.8+j*.28)*open,cy-.2+DM.sin(ang)*(.9+j*.3),cz-.2-j*.03);q.rotation.set(0,0,-sd*(1.15-ang*.55));q.scale.set(1,(.5+j*.09)*open*g,1);});
+    // 빛 알갱이·깃털
+    if(t>.2&&t<2.4)for(let i=0;i<10;i++){const a=fxR()*6.28;spawn('soft',cx+DM.cos(a)*2.4,cy+1.2+DM.sin(a)*2.4,cz,DM.cos(a)*4,DM.sin(a)*4,(fxR()-.5)*2,pick([0xfde68a,0xffffff,0xfbbf24]),.7,0,0);}
+    if(t>.3&&t<2.6)for(let i=0;i<7;i++)spawn('flat',cx+(fxR()-.5)*16,10+fxR()*3,-9+fxR()*14,(fxR()-.5)*.8,-2.5-fxR()*2,0,pick([0xffffff,0xfef3c7,0xfde68a]),1.6,.3,.8,3);
+    [.7,1.1,1.5].forEach((tt,i)=>{if(once('p'+i,tt)){const q=m.cW[i%2];q.visible=true;q.position.set(cx,cy+1.2,cz);q.lookAt(camera.position);q.scale.setScalar(1);q.userData.t0=t;CINE.sh=Math.max(CINE.sh,.3);}});
+    m.cW.forEach(q=>{if(q.visible){const u=(t-(q.userData.t0||0))/.7;q.scale.setScalar(1+u*14);q.material.opacity=Math.max(0,.9-u);if(u>1)q.visible=false;}});
+    if(once('flare',1.9)){pburst('soft',cx,cy+1,cz,340,17,[0xfde68a,0xffffff,0xfbbf24,0xfef3c7],1.3,0,1.2);pburst('soft',HX,HY,HZ,170,9,[0xfff2b0,0xffffff],1.1,3,1);
+      finOv('rgba(255,252,235,1)',1);CINE.sh=1;CINE.rimT=0;CINE.rimA=1;
+      for(let i=0;i<30;i++){const a=i*.21;spawn('soft',HX,.2,HZ,DM.cos(a)*8,1+fxR()*2,DM.sin(a)*8,pick([0xfde68a,0xffffff]),1.2,0,1.2);}}
+    if(t>2.0){const o=finOvEl();if(o&&t<2.5)o.style.opacity=Math.max(.0,1-(t-2.0)*2);}
+    if(t>1.9&&t<3.3)for(let i=0;i<8;i++)spawn('soft',(fxR()-.5)*16,10+fxR()*3,-9+fxR()*14,(fxR()-.5),-3-fxR()*3,0,pick([0xfde68a,0xffffff,0xfef3c7]),1.4,1.5,.5);
+    if(t>3.7){finHide();FIN.t=9;}}
   if(FIN.t>=9)finHide();
 }
 // 공 미리보기(메뉴): 메뉴를 잠깐 숨기고 연출 재생
 function ballPreview(id){const B=BALLS[id];if(!B||!B.fin||FIN.t<9)return;const mn=$('menu');if(mn)mn.style.visibility='hidden';
-  const old=BALLID;BALLID=id;finStart(B.fin);setTimeout(()=>{if(BALLID===id)BALLID=store.get('ball',old);if(mn)mn.style.visibility='';},3200);}   // 그 사이 다른 공을 골랐으면 저장된 공으로
+  const old=BALLID;BALLID=id;finStart(B.fin);setTimeout(()=>{if(BALLID===id)BALLID=store.get('ball',old);if(mn)mn.style.visibility='';},B.tier>=4?4200:3200);}   // 그 사이 다른 공을 골랐으면 저장된 공으로
 function fxTick(dt){
   for(let i=fxq.length-1;i>=0;i--){fxq[i].t-=dt;if(fxq[i].t<=0){const f=fxq[i].f;fxq.splice(i,1);try{f();}catch(e){}}}
   for(const k in POOLS){
@@ -2207,10 +2289,10 @@ function xpBarHTML(){const need=xpNeed(PROG.lv);return '<div class="xpbar"><i st
 function renderProg(){
   const el=$('progBox');if(el)el.innerHTML=xpBarHTML();
   const br=$('ballRow');if(br){br.innerHTML='';const cur=store.get('ball','classic');
-    for(const k in BALLS){const B=BALLS[k],ok=B.tw?(DEV||TW.best>=B.tw):ULV()>=B.lv,b=document.createElement('button');
-      b.className='chip'+(cur===k?' sel':'')+(ok?'':' lock')+(B.tier?' t'+B.tier:'')+(B.tier>=3?' myth':'');b.textContent=B.name+(ok?'':B.tw?' · 타워 '+B.tw+'층':' · Lv'+B.lv);
-      b.title=['','튀길 때·날아갈 때 이펙트','이펙트 + 공 궤도 장식 · 발밑 오라','이펙트 + 오라 + 3점 성공 전용 연출'][B.tier||0];
-      b.onclick=()=>{if(!ok){toast((B.tw?'타워 '+B.tw+'층 클리어 시':'Lv '+B.lv+'에')+' 해금돼요'+(B.fin?' · 연출 미리보기':''),'warn');if(B.fin)ballPreview(k);return;}setBall(k);renderProg();if(B.fin)ballPreview(k);};br.appendChild(b);}}
+    for(const k in BALLS){const B=BALLS[k],ok=B.pick?(DEV||TW.final===k):B.tw?(DEV||TW.best>=B.tw):ULV()>=B.lv,b=document.createElement('button');
+      b.className='chip'+(cur===k?' sel':'')+(ok?'':' lock')+(B.tier?' t'+B.tier:'')+(B.tier>=3?' myth':'')+(B.tier>=4?' special':'');b.textContent=(B.tier>=4?'★ ':'')+B.name+(ok?'':B.pick?' · 200층 택1':B.tw?' · 타워 '+B.tw+'층':' · Lv'+B.lv);
+      b.title=['','튀길 때·날아갈 때 이펙트','이펙트 + 공 궤도 장식 · 발밑 오라','이펙트 + 오라 + 3점 성공 전용 연출','스페셜 · 모든 효과 최대 + 3점 전용 대형 연출 (타워 200층 보상 택1)'][B.tier||0];
+      b.onclick=()=>{if(!ok){toast((B.pick?'타워 200층 클리어 보상 · 둘 중 하나만 고를 수 있어요':B.tw?'타워 '+B.tw+'층 클리어 시 해금돼요':'Lv '+B.lv+'에 해금돼요')+''+(B.fin?' · 연출 미리보기':''),'warn');if(B.fin)ballPreview(k);return;}setBall(k);renderProg();if(B.fin)ballPreview(k);};br.appendChild(b);}}
   const sw=$('swatches');if(sw){sw.querySelectorAll('.sw.x').forEach(e=>e.remove());
     for(const x of XCOLORS){const d=document.createElement('div');const ok=x.tw?(DEV||TW.best>=x.tw):ULV()>=x.lv;d.className='sw x'+(profile.color===x.c?' sel':'')+(ok?'':' lock');
       d.style.background='#'+x.c.toString(16).padStart(6,'0');d.title=ok?x.n:(x.tw?'타워 '+x.tw+'층 클리어':'Lv '+x.lv+' 해금');
@@ -3081,7 +3163,7 @@ function tourOver(winner){const el=$('overTour');if(!el)return;const T=G.tour;if
    난이도 P=.15+.11(f-1): AR(~3=극상) → 27층 초극상 → 36층 차상 → 46층 최상 (P-3)×.22 능력치 버프(applyOpBuff, REC.ob로 재생 일치). 50층 뒤는 끝없는 탑.
    보상(첫 클리어): 5층마다 강화 3택1(TW.perks, newGame perks), 중간보스 저지 색, 10층마다 전설 공(50층 신화 공 eclipse). 해금은 BALLS/XCOLORS의 tw(층) 기준.
    저장 'tower' = {best, perks, pend}. 지면 같은 층 재도전, 시작 층은 최고 기록+1 */
-const TW=(()=>{const t=store.get('tower',{best:0})||{};t.best=+t.best>0?Math.floor(+t.best):0;if(!Array.isArray(t.perks))t.perks=[];t.perks=t.perks.filter(k=>PERKS[k]);if(!t.pend||!Array.isArray(t.pend.opts))t.pend=null;return t;})(),TWS={sel:0};
+const TW=(()=>{const t=store.get('tower',{best:0})||{};t.best=+t.best>0?Math.floor(+t.best):0;if(!Array.isArray(t.perks))t.perks=[];t.perks=t.perks.filter(k=>PERKS[k]);if(t.final!=='eternality'&&t.final!=='celestia')t.final=null;if(!t.pend||!Array.isArray(t.pend.opts))t.pend=null;return t;})(),TWS={sel:0};
 // 구역(10층마다 컨셉): 코트·상대 풀·중간보스(5,15..)·대보스(10,20..)·보스 코트
 const TWZ=[
   {n:'스트리트',maps:['rucker','park','sakura'],pool:['vex','iron','pulse','jet','nova'],mid:'pulse',big:'rock',bm:'rucker'},
@@ -3096,24 +3178,31 @@ const TWZ=[
   {n:'우주 정거장',maps:['space','neon','arena'],pool:['ember','orion','nova','frost','flash'],mid:'nova',big:'orion',bm:'space'},
   {n:'설원 결전',maps:['snow','sakura','park'],pool:['jet','blade','frost','mirage','ray'],mid:'jet',big:'blade',bm:'snow'},
   {n:'벚꽃 신전',maps:['sakura','rooftop','night'],pool:['mirage','pulse','flash','ray','vex'],mid:'pulse',big:'rock',bm:'sakura'},
-  {n:'탑 정상',maps:['space','arena','neon','snow'],pool:['titan','rock','ember','orion','frost','flash'],mid:'orion',big:'frost',bm:'arena'}];
-const TWBALL={10:'crown',20:'cyclone',30:'moonlit',40:'cyber',50:'eclipse',60:'inferno',70:'aurora',80:'deepsea',90:'royal',100:'comet',110:'blizzard',120:'blossom',130:'cosmos'};
-function twTier(P){return P<3?arName(P):P<4?'초극상':P<5?'차상':P<7?'최상':P<10?'초월':P<14?'천상':'신';}
-function twP(f){return f<=50?.15+.11*(f-1):5.54+.17*(f-50);}
-function twCfg(f){const me=store.get('char','jet'),n=CHAR_IDS.length,zi=Math.min(12,Math.floor((f-1)/10)),Z=TWZ[zi],endless=f>130,r=tourRng(0x7A31,f);
+  {n:'탑 정상',maps:['space','arena','neon','snow'],pool:['titan','rock','ember','orion','frost','flash'],mid:'orion',big:'frost',bm:'arena'},
+  {n:'폐허의 코트',maps:['garage','harbor','night'],pool:['rock','iron','blade','vex','titan','flash'],mid:'rock',big:'titan',bm:'garage'},
+  {n:'용암 아레나',maps:['arena','retro','neon'],pool:['ember','jet','titan','blade','ray','pulse'],mid:'ember',big:'rock',bm:'arena'},
+  {n:'서리 왕국',maps:['snow','sakura','park'],pool:['frost','mirage','jet','ray','flash','nova'],mid:'frost',big:'flash',bm:'snow'},
+  {n:'황혼의 옥상',maps:['rooftop','night','sakura'],pool:['mirage','pulse','vex','orion','blade','nova'],mid:'mirage',big:'pulse',bm:'rooftop'},
+  {n:'별의 균열',maps:['space','neon','arena'],pool:['orion','nova','ember','frost','vex','ray'],mid:'orion',big:'vex',bm:'space'},
+  {n:'군주의 성',maps:['arena','harbor','gym'],pool:['iron','titan','rock','blade','jet','ember'],mid:'iron',big:'jet',bm:'arena'},
+  {n:'이터널 타워',maps:['space','neon','snow','arena'],pool:['ember','orion','frost','flash','titan','rock','blade','nova'],mid:'nova',big:'ember',bm:'space'}];
+const TWBALL={10:'crown',20:'cyclone',30:'moonlit',40:'cyber',50:'eclipse',60:'inferno',70:'aurora',80:'deepsea',90:'royal',100:'comet',110:'blizzard',120:'blossom',130:'cosmos',140:'ashfall',150:'lavacore',160:'tempest',170:'twilight',180:'riftstar',190:'regalia'};
+function twTier(P){return P<3?arName(P):P<4?'초극상':P<5?'차상':P<7?'최상':P<10?'초월':P<14?'천상':P<22?'신':P<30?'초신':'영원';}
+function twP(f){return f<=50?.15+.11*(f-1):f<=130?5.54+.17*(f-50):19.14+.22*(f-130);}
+function twCfg(f){const me=store.get('char','jet'),n=CHAR_IDS.length,zi=Math.min(19,Math.floor((f-1)/10)),Z=TWZ[zi],endless=f>200,r=tourRng(0x7A31,f);
   const bk=f%10===0?'big':f%5===0?'mid':'';
   let op,map;
   if(endless){op=CHAR_IDS[Math.floor(r()*n)];map=MAPS[Math.floor(r()*MAPS.length)].id;}
   else{op=bk==='big'?Z.big:bk==='mid'?Z.mid:Z.pool[Math.floor(r()*Z.pool.length)];map=bk==='big'?Z.bm:Z.maps[Math.floor(r()*Z.maps.length)];}
   if(op===me)op=CHAR_IDS[(CHAR_IDS.indexOf(op)+1)%n];
   const P=twP(f),ab=bk==='big'?.5:bk==='mid'?.3:0,ob=bk==='big'?.18:bk==='mid'?.08:0;
-  return {f,zi,zn:endless?'끝없는 탑':Z.n,op,map,bk,boss:!!bk,P,tier:twTier(P),ar:Math.min(3,P+ab),buff:Math.max(0,P-3)*.22+ob,tg:f<6?7:f<16?9:11};}
+  return {f,zi,zn:endless?'끝없는 탑':Z.n,op,map,bk,boss:!!bk,P,tier:twTier(P),ar:Math.min(3,P+ab),buff:Math.max(0,P-3)*.22*(1+(bk==='big'?.12:bk==='mid'?.05:0))+ob,tg:f<6?7:f<16?9:11};}
 function twBonus(f){return 15+f*5+(f%10===0?140:f%5===0?60:0)+(f>50?f:0);}
-function twRewards(f){const o={perk:f%5===0,ball:TWBALL[f]||'',color:f%10===5?XCOLORS.find(x=>x.tw===f):null};return o;}
-function twRewTxt(f){const r=twRewards(f),a=[];if(r.ball)a.push((BALLS[r.ball].tier>=3?'신화':'전설')+' 공 '+BALLS[r.ball].name);if(r.color)a.push('저지 색 '+r.color.n);if(r.perk)a.push('강화 선택');return a.join(' · ');}
-function applyOpBuff(x){const p=P[1],c=Object.assign({},p.ch),m=Math.min;   // 후반 층은 x가 3~4까지 커짐 → 항목별 상한으로 물리·확률이 깨지지 않게
-  c.spd*=1+m(.5,x*.25);c.shot+=m(.3,x*.1);c.three+=m(.3,x*.1);c.def*=1+m(1.6,x*.4);c.blk*=1+m(1.6,x*.4);c.stl+=m(.25,x*.06);
-  c.hnd*=1/(1+m(.8,x*.12));c.sig=Object.assign({},c.sig,{cd:c.sig.cd/(1+m(.9,x*.15))});p.ch=c;p.spd=c.spd;}
+function twRewards(f){const o={final:f===200,perk:f%5===0&&f!==200,ball:TWBALL[f]||'',color:f%10===5?XCOLORS.find(x=>x.tw===f):null};return o;}
+function twRewTxt(f){const r=twRewards(f),a=[];if(r.final)a.push('스페셜 공 택1 (이터널리티 / 세레스티아)');if(r.ball)a.push((BALLS[r.ball].tier>=3?'신화':'전설')+' 공 '+BALLS[r.ball].name);if(r.color)a.push('저지 색 '+r.color.n);if(r.perk)a.push('강화 선택');return a.join(' · ');}
+function applyOpBuff(x){const p=P[1],c=Object.assign({},p.ch),sat=(cap,k)=>cap*x/(x+k);   // 포화 곡선: 층이 올라갈수록 계속 세지지만 물리·확률은 안 깨짐(사칙연산만 → 결정적)
+  c.spd*=1+sat(.8,3);c.shot+=sat(.58,4.5);c.three+=sat(.58,4.5);c.def*=1+sat(3.1,6);c.blk*=1+sat(3.1,6);c.stl+=sat(.52,6.7);
+  c.hnd*=1/(1+sat(1.5,10));c.sig=Object.assign({},c.sig,{cd:c.sig.cd/(1+sat(1.9,10))});p.ch=c;p.spd=c.spd;}
 function twLabel(c){return (c.bk==='big'?'BOSS · ':c.bk==='mid'?'중간보스 · ':'')+c.tier+(c.buff>0?' +'+Math.round(c.buff*100)+'%':'');}
 const TW_MAXP=4;   // 같은 강화는 4번까지만 중첩
 function twPerkCap(){const n={};return TW.perks.filter(k=>(n[k]=(n[k]||0)+1)<=TW_MAXP);}
@@ -3126,24 +3215,29 @@ function twPlay(f){G.twBack=G.twBack||{diff:G.diff,target:G.target};
   newGame({chars:[CHARS[me]?me:'jet',c.op],map:c.map,ar:c.ar,ob:c.buff,perks:twPerkCap()});
   setTimeout(()=>toast('🗼 '+c.zn+' '+f+'층'+(c.bk==='big'?' · BOSS':c.bk==='mid'?' · 중간보스':'')+' · vs '+P[1].ch.name,'warn'),900);}
 function twInfo(){const el=$('twTile');if(el)el.textContent=(TW.best?TW.best+'층 클리어 · ':'')+(TW.best+1)+'층 도전';TWS.sel=0;twRender();}
+function twFinalHTML(){return '<div class="dly"><b>스페셜 공 하나를 고르세요</b> <small>(한 번 고르면 바꿀 수 없어요)</small></div><div class="perks">'
+  +'<button class="perk twfin" data-k="eternality" style="border-color:#dc2626"><b style="color:#fca5a5">★ 이터널리티</b><small>어두운 정복자 · 모든 것을 삼키는 암흑</small></button>'
+  +'<button class="perk twfin" data-k="celestia" style="border-color:#fde68a"><b style="color:#fde68a">★ 세레스티아</b><small>빛의 군주 · 하늘을 가르는 성광</small></button></div>';}
+function twFinalBind(el,cb){el.querySelectorAll('.twfin').forEach(b=>b.onclick=()=>{TW.final=b.dataset.k;store.set('tower',TW);setBall(TW.final);toast('★ '+BALLS[TW.final].name+' 획득! 공이 장착됐어요','good');SFX.crowd&&SFX.crowd();cb&&cb();});}
 function twRender(){const el=$('secTower');if(!el)return;const fr=TW.best+1;TWS.sel=clamp(TWS.sel||fr,1,fr);const f=TWS.sel,c=twCfg(f),mp=MAPS.find(m=>m.id===c.map),rw=twRewTxt(f);
   $('twF').textContent=f+'층';$('twBest').textContent=c.zn+' · '+(TW.best?'최고 '+TW.best+'층 클리어':'아직 도전 전');
   $('twInfo2').innerHTML='vs <b>'+CHARS[c.op].name+'</b> · '+(mp?mp.name:'')+' · '+c.tg+'점 · '+twLabel(c)+(c.boss?' · <b class="twBoss">'+(c.bk==='big'?'BOSS':'MID')+'</b>':'')+(f<fr?' <small>(이미 깬 층 · 보상 없음)</small>':(rw?'<br><small>🎁 클리어 보상: '+rw+'</small>':''))
     +(TW.perks.length?'<br><small>보유 강화 '+TW.perks.length+'개: '+TW.perks.map(k=>PERKS[k].n).join(', ')+'</small>':'');
+  if(TW.best>=200&&!TW.final){$('twInfo2').innerHTML+=twFinalHTML();twFinalBind($('twInfo2'),twRender);}
   $('twPrev').disabled=f<=1;$('twNext').disabled=f>=fr;
   if(G.mode==='ai')$('startBtn').textContent='🗼 '+f+'층 도전';}
 function towerOver(winner){const T=G.tower;if(!T)return;const el=$('overTour'),ab=$('againBtn'),f=T.f,c=twCfg(f);
   if(winner===0){const first=f===TW.best+1;let rw=[];
     if(first){TW.best=f;const R=twRewards(f);if(R.ball)rw.push((BALLS[R.ball].tier>=3?'신화':'전설')+' 공 <b>'+BALLS[R.ball].name+'</b> 해금');if(R.color)rw.push('저지 색 <b>'+R.color.n+'</b> 해금');
       if(R.perk){const op=twPerkOpts(f);if(op.length)TW.pend={f,opts:op};}store.set('tower',TW);}
-    if(f>=5)ach('tw5');if(f>=10)ach('tw10');if(f>=20)ach('tw20');if(f>=30)ach('tw30');if(f>=50)ach('tw50');if(f>=100)ach('tw100');if(f>=130)ach('tw130');
+    if(f>=5)ach('tw5');if(f>=10)ach('tw10');if(f>=20)ach('tw20');if(f>=30)ach('tw30');if(f>=50)ach('tw50');if(f>=100)ach('tw100');if(f>=130)ach('tw130');if(f>=150)ach('tw150');if(f>=200)ach('tw200');
     const nx=twCfg(f+1);
     const head='<div class="dly">🗼 <b>'+f+'층 클리어!</b>'+(c.bk==='big'?' BOSS 격파':c.bk==='mid'?' 중간보스 격파':'')+(first?' · 신기록':'')+(rw.length?'<br>🎁 '+rw.join(' · '):'')+'<br><small>다음 '+(f+1)+'층: '+nx.zn+' · vs '+CHARS[nx.op].name+' · '+twLabel(nx)+'</small></div>';
     T.next=f+1;if(c.boss||first)SFX.crowd&&SFX.crowd();
     if(first&&TW.pend){const pd=TW.pend;ab.style.display='none';
       el.innerHTML=head+'<div class="dly"><b>강화 하나 고르기</b></div><div class="perks">'+pd.opts.map(k=>'<button class="perk" data-k="'+k+'"><b>'+PERKS[k].n+'</b><small>'+PERKS[k].d+'</small>'+(TW.perks.includes(k)?'<i>중첩</i>':'')+'</button>').join('')+'</div>';
       el.querySelectorAll('.perk').forEach(b=>b.onclick=()=>{TW.perks.push(b.dataset.k);TW.pend=null;store.set('tower',TW);ab.style.display='';el.innerHTML=head+'<div class="dly">강화 · <b>'+PERKS[b.dataset.k].n+'</b> 획득</div>';twInfo();});}
-    else{el.innerHTML=head;ab.style.display='';}
+    else{el.innerHTML=head+(TW.best>=200&&!TW.final?twFinalHTML():'');ab.style.display='';if(TW.best>=200&&!TW.final)twFinalBind(el,()=>{el.innerHTML=head+'<div class="dly">★ <b>'+BALLS[TW.final].name+'</b> 획득!</div>';twInfo();});}
     ab.textContent='다음 층 ▲ ('+(f+1)+'층)';}
   else{ab.style.display='';el.innerHTML='<div class="dly">🗼 <b>'+f+'층</b>에서 막혔어요 · 최고 '+TW.best+'층 클리어<br><small>같은 층을 다시 도전해요</small></div>';ab.textContent=f+'층 다시 도전';T.next=f;}
   twInfo();}
@@ -3159,7 +3253,7 @@ const ACH={
   insane:['극상 정복','극상(자동 2.5 이상 포함) AI 이기기'],daily:['오늘도 출석','오늘의 챌린지 완주'],
   tour3:['투어 3라운드','투어 3라운드 도달'],tourWin:['투어 챔피언','투어 5연승 우승'],tut:['기본기','30초 튜토리얼 완료'],
   share:['감독 데뷔','하이라이트 영상 저장·공유'],lv5:['성장 중','레벨 5 달성'],
-  tw5:['타워 5층','AI 타워 5층 클리어'],tw10:['타워 10층','AI 타워 10층 클리어'],tw20:['타워 20층','AI 타워 20층 클리어'],tw30:['타워 30층','AI 타워 30층 클리어'],tw50:['타워 정복','AI 타워 50층 클리어'],tw100:['타워 100층','AI 타워 100층 클리어'],tw130:['탑의 지배자','AI 타워 130층 클리어'],carChamp:['리그 챔피언','커리어 시즌 우승'],carOvr80:['올스타','커리어 선수 OVR 80 달성']
+  tw5:['타워 5층','AI 타워 5층 클리어'],tw10:['타워 10층','AI 타워 10층 클리어'],tw20:['타워 20층','AI 타워 20층 클리어'],tw30:['타워 30층','AI 타워 30층 클리어'],tw50:['타워 정복','AI 타워 50층 클리어'],tw100:['타워 100층','AI 타워 100층 클리어'],tw130:['탑의 지배자','AI 타워 130층 클리어'],tw150:['심연의 도전자','AI 타워 150층 클리어'],tw200:['영원의 정복자','AI 타워 200층 정복'],carChamp:['리그 챔피언','커리어 시즌 우승'],carOvr80:['올스타','커리어 선수 OVR 80 달성']
 };
 let ACHS=store.get('ach',{})||{};
 function ach(id){if(!ACH[id]||ACHS[id]||G.rp||G.silent)return;ACHS[id]=Date.now();store.set('ach',ACHS);
