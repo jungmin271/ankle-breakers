@@ -384,7 +384,7 @@ body.hlm #hype,body.hlm #beat,body.hlm #skills,body.hlm #touch,body.hlm #tip,bod
     <div class="topbar">
       <button id="navBack" class="navb" aria-label="뒤로">‹</button>
       <div class="steps" id="steps"><span data-s="home">모드</span><i></i><span data-s="who">선수</span><i></i><span data-s="match">경기</span></div>
-      <span class="ver">Holiday v2.3</span>
+      <span class="ver">Holiday v2.4</span>
     </div>
 
     <!-- 1. 홈 -->
@@ -621,13 +621,13 @@ const CHARS={
     sig:{name:'터보 러시',cd:12,star:3,desc:'3초간 이동속도 +35%. 돌파와 추격에 모두 쓴다(공수 어디서나).'}},
   ray:{id:'ray',name:'레이',en:'RAY',role:'3점 스나이퍼',desc:'장거리 슈터. 외곽에서 한 방이 있다.',
     spd:1.0,shot:0.025,three:0.06,blk:.9,stl:-.05,def:1,dunk:-.08,hnd:1,scale:[.98,1.09],band:0xfbbf24,bars:[3,5,2,3],
-    sig:{name:'히트 업',cd:30,star:5,desc:'6초간 슛 퍼펙트 구간이 넓어지고 수비 방해가 줄어든다.'}},
+    sig:{name:'핫 스팟',cd:26,star:5,desc:'지금 선 자리가 6초간 핫 스팟(반경 2.2m). 그 안에서 쏘면 퍼펙트 구간↑·수비 방해↓. 자리를 잡고 쏘는 슈터.'}},
   rock:{id:'rock',name:'락',en:'ROCK',role:'인사이드 센터',desc:'골밑의 벽. 느리지만 막고 찍는다.',
     spd:0.95,shot:0.01,three:-0.05,blk:1.3,stl:0,def:1.25,dunk:.07,hnd:1.2,scale:[1.12,1.08],band:0xa855f7,bars:[2,2,5,1],
-    sig:{name:'철벽 오라',cd:20,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
+    sig:{name:'림 프로텍터',cd:20,star:4,desc:'4초간 림 4.5m 안에서 쏘는 상대의 슛 방해 대폭↑, 블록 확률↑. 골밑 수문장.'}},
   mirage:{id:'mirage',name:'미라지',en:'MIRAGE',role:'테크니션 핸들러',desc:'신기루 같은 핸들링. 스틸에 강하고 제치기에 능하다.',
     spd:1.04,shot:0,three:0,blk:.8,stl:0.03,def:.9,dunk:0,hnd:1.0,scale:[.94,.94],band:0xf472b6,bars:[4,3,3,5],
-    sig:{name:'고스트 스핀',cd:13,star:2,desc:'스핀무브로 순간 돌파, 1초간 공 보호(스틸 불가). 완벽하면 상대가 멈춘다.'}}
+    sig:{name:'플로우',cd:18,star:3,desc:'5초간 모든 드리블 기술의 쿨타임이 거의 0. 기술을 연속으로 쏟아내 수비를 무너뜨린다.'}}
 };
 Object.assign(CHARS,{
   blade:{id:'blade',name:'블레이드',en:'BLADE',role:'스틸러 수비수',desc:'손이 빠른 수비 전문가. 공을 뺏는 데 특화됐다.',
@@ -646,7 +646,7 @@ Object.assign(CHARS,{
 Object.assign(CHARS,{
   nova:{id:'nova',name:'노바',en:'NOVA',role:'에어 윙',desc:'하늘을 걷는 듯한 점프력. 블록과 덩크로 림을 지배한다.',
     spd:1.045,shot:.01,three:-.015,blk:1.13,stl:.005,def:1.03,dunk:.08,hnd:1.0,scale:[1.0,1.1],band:0xe0f2fe,bars:[4,3,4,3],lv:3,
-    sig:{name:'스카이 워크',cd:20,star:4,desc:'4초간 블록 확률 +35%·블록 타이밍 여유↑, 덩크 성공률 +12%.'}},
+    sig:{name:'스카이 워크',cd:20,star:4,desc:'4초간 블록 확률 +35%·블록 타이밍 여유↑, 내가 쏘는 슛은 수비 방해 40%↓. 하늘을 지배하는 양면 윙.'}},
   pulse:{id:'pulse',name:'펄스',en:'PULSE',role:'리듬 가드',desc:'공 튀는 소리가 곧 박자. 드리블로 수비를 춤추게 한다.',
     spd:1.05,shot:.01,three:0,blk:.82,stl:.01,def:.92,dunk:-.03,hnd:.82,scale:[.93,.96],band:0xc084fc,bars:[4,3,2,5],lv:2,
     sig:{name:'비트 드롭',cd:18,star:3,desc:'5초간 모든 드리블 기술이 자동으로 ON BEAT(쿨타임↓·발목 꺾기 판정 완화).'}},
@@ -655,15 +655,15 @@ Object.assign(CHARS,{
     sig:{name:'락다운',cd:20,star:4,desc:'3.5초간 붙은 상대(2.5m) 슛 방해 대폭↑, 발목 꺾기 면역, 수비 이동속도 +12%.'}},
   ember:{id:'ember',name:'엠버',en:'EMBER',role:'클러치 슈터',desc:'승부처에 강한 냉정한 슈터. 결정적인 한 방이 있다.',
     spd:.99,shot:.03,three:.06,blk:.88,stl:-.02,def:.96,dunk:-.06,hnd:1,scale:[.97,1.05],band:0xfb923c,bars:[3,5,2,3],lv:6,
-    sig:{name:'클러치 타임',cd:28,star:5,desc:'6초 안의 다음 슛 1번: 성공률 +22%, 3점슛이 들어가면 4점.'}}
+    sig:{name:'클러치 타임',cd:28,star:5,desc:'6초 안의 다음 슛 1번: 성공률 +17%, 3점슛이 들어가면 4점.'}}
 });
 Object.assign(CHARS,{
   frost:{id:'frost',name:'프로스트',en:'FROST',role:'빙결 수비수',desc:'차갑게 따라붙는 수비수. 가까이 가면 발이 무거워진다.',
     spd:.98,shot:0,three:.01,blk:1.0,stl:.03,def:1.2,dunk:0,hnd:1.05,scale:[1.02,1.07],band:0x7dd3fc,bars:[3,3,5,3],lv:7,
-    sig:{name:'빙결 오라',cd:24,star:4,desc:'3.5초간 2.8m 안의 상대 이동속도 -28%. 수비와 압박에 쓴다.'}},
-  flash:{id:'flash',name:'플래시',en:'FLASH',role:'돌파 가드',desc:'눈 깜짝할 새 사라지는 스프린터. 한 박자 빠르게 파고든다.',
-    spd:1.08,shot:0,three:-.01,blk:.85,stl:.02,def:.94,dunk:.02,hnd:.88,scale:[.94,.97],band:0xfde047,bars:[5,3,2,5],lv:9,
-    sig:{name:'플래시 스텝',cd:19,star:3,desc:'바라보는 방향으로 순간 대시(0.8초간 발목 꺾기 면역). 돌파·추격에 쓴다.'}}
+    sig:{name:'빙결 오라',cd:28,star:4,desc:'3.5초간 2.8m 안의 상대 이동속도 -28%. 수비와 압박에 쓴다.'}},
+  flash:{id:'flash',name:'플래시',en:'FLASH',role:'속사 슈터',desc:'릴리스가 번개 같은 속사 슈터. 수비가 붙기 전에 쏜다.',
+    spd:1.03,shot:.015,three:.02,blk:.85,stl:.01,def:.92,dunk:0,hnd:.95,scale:[.94,.97],band:0xfde047,bars:[4,5,2,4],lv:9,
+    sig:{name:'퀵 릴리스',cd:16,star:4,desc:'4초간 슛 게이지 충전이 1.8배 빠르고 퍼펙트 구간이 조금 넓어진다. 수비가 따라붙기 전에 쏘는 속사 슈터.'}}
 });
 const CHAR_IDS=Object.keys(CHARS);
 
@@ -1951,7 +1951,8 @@ let ME=0;const outQ=[];
 (function(){for(const k in SFX){const f=SFX[k];if(typeof f!=='function')continue;SFX[k]=function(){if(G.net==='host')outQ.push({k:'s',n:k,a:Array.prototype.slice.call(arguments)});return f.apply(SFX,arguments);};}})();
 const ball={mode:'held',holder:0,x:0,y:1,z:0,vx:0,vy:0,vz:0,F:null,pickCd:0,ph:0,lastBounce:0};
 // 선수 경기 상태 기본값(새 경기마다 이 값으로 초기화 → 앞 경기 흔적이 결과에 영향 X)
-const pDef=()=>({airT:0,beatAllT:0,lockT:0,clutchT:0,chillT:0,beatW:1,beatN:0,beatOn:false,x:0,z:0,y:0,vx:0,vz:0,ang:0,dx:0,dz:-1,hasBall:false,
+const hotOn=p=>p.hotT>0&&DM.hypot(p.x-p.spX,p.z-p.spZ)<2.2;   // 레이 핫 스팟 안에 서 있을 때만
+const pDef=()=>({airT:0,beatAllT:0,lockT:0,clutchT:0,chillT:0,flowT:0,qrT:0,spX:0,spZ:0,beatW:1,beatN:0,beatOn:false,x:0,z:0,y:0,vx:0,vz:0,ang:0,dx:0,dz:-1,hasBall:false,
     shootPhase:null,phT:0,charge:0,aHeld:false,shot:null,released:false,
     fakeT:0,jumpT:0,landT:0,bitten:false,stealT:0,stealRes:true,stealCd:0,whiffT:0,stunT:0,xCd:0,spd:1,run:0,cd:{cross:0,step:0,dunk:0,fade:0,dash:0,leg:0,sig:0},burstT:0,bvx:0,bvz:0,openT:0,fadeT:0,freezeT:0,protT:0,turboT:0,hotT:0,wallT:0,fv:0,ch:null,lastK:'',lastT:99,cbBoost:0,cbPerf:0,cbT:0,wm:0,legT:0,stlT:0,slamT:0,invT:0,immT:0});
 function mkPlayer(i,color){
@@ -2106,7 +2107,7 @@ function launchShot(p){
   if(p.i===0)pracHit('shot');
   const t=p.shot.t,err=Math.abs(t-SWEET);
   const onF=G.fire[tm(p.i)];
-  const perfect=err<=.035+(p.hotT>0?.025:0)+p.cbPerf+(onF?.02:0);
+  const perfect=err<=.035+(hotOn(p)?.03:0)+(p.qrT>0?.03:0)+p.cbPerf+(onF?.02:0);
   const base=(d<2.4?.86:d<4?.64:d<6.2?.52:d<ARC?.46:d<8.5?.40:.2)-(p.fadeT>0?.08:0)+p.ch.shot+(pts===3?p.ch.three:0)+p.cbBoost+(onF?.07:0);
   const timing=perfect?1.45:(err<=.09?1.0:Math.max(.12,1-(err-.09)*2.4));
   const od=dist(o,p);
@@ -2122,10 +2123,12 @@ function launchShot(p){
   if(o.stunT>0||o.landT>0)contest*=.4;
   if(p.openT>0)contest*=.2;
   if(p.fadeT>0)contest*=.3;
-  if(p.hotT>0)contest*=.65;
+  if(hotOn(p))contest*=.55;
+  if(p.airT>0)contest*=.6;
+  if(o.wallT>0&&DM.hypot(p.x-HX,p.z-HZ)<4.5)contest+=.3;
   if(perfect&&p.i===0)pracHit('perfect');
   const cl=p.clutchT>0;
-  const pr=Math.min(.98,(perfect?clamp(base+.42-contest,.45,.97):clamp(base*timing-contest,.03,.92))+(cl?.22:0));
+  const pr=Math.min(.98,(perfect?clamp(base+.42-contest,.45,.97):clamp(base*timing-contest,.03,.92))+(cl?.17:0));
   if(cl){p.clutchT=0;}
   p.cbBoost=0;p.cbPerf=0;p.cbT=0;
   if(p.fadeT>0){p.fadeT=0;p.vx-=DM.sin(p.ang)*2.5;p.vz-=DM.cos(p.ang)*2.5;}
@@ -2272,7 +2275,7 @@ function newGame(opt){
   }
   applyMap(opt.map||pickMap());
   seedRng((G.seed^0x9E3779B9)>>>0);   // 캐릭터·맵 뽑기(기록에서 가져오면 생략됨)와 상관없이 경기용 난수 순서를 고정
-  for(const p of P){p.cd.sig=G.mode==='practice'?0:p.ch.sig.cd*.5;p.turboT=p.hotT=p.wallT=p.protT=p.freezeT=0;p.stlT=p.slamT=p.invT=p.immT=0;p.airT=p.beatAllT=p.lockT=p.clutchT=p.chillT=0;}
+  for(const p of P){p.cd.sig=G.mode==='practice'?0:p.ch.sig.cd*.5;p.turboT=p.hotT=p.wallT=p.protT=p.freezeT=0;p.stlT=p.slamT=p.invT=p.immT=0;p.airT=p.beatAllT=p.lockT=p.clutchT=p.chillT=p.flowT=p.qrT=0;}
   P[1].cd.sig=dd?0:P[1].ch.sig.cd*rand(.45,.6);if(G.n4)PA[3].cd.sig=PA[3].ch.sig.cd*rand(.45,.6);
   $('touch').classList.toggle('n4',!!G.n4);
   $('skills').style.display=t2?'none':'';$('touch').style.visibility=t2?'hidden':'';$('k2p').style.display=t2?'block':'none';
@@ -2347,6 +2350,7 @@ function useSkill0(p,k,dx,dz){
   if(dx===undefined){const LH=G.lastHI||[{mx:0,mz:0},{mx:0,mz:0}];const hi=HU(p)?LH[0]:(G.mode==='2p'?LH[1]:(G.mode==='net'?{mx:net.remote.mx,mz:net.remote.mz}:{mx:0,mz:0}));dx=hi.mx;dz=hi.mz;}
   const has=DM.hypot(dx,dz)>.3;
   p.cd[k]=cdOf(p,k);
+  if(p.flowT>0&&k!=='sig'&&k!=='dunk')p.cd[k]=Math.min(p.cd[k],.2);
   const combo=detectCombo(p,k);
   let beat=false;
   if(BEAT_K.includes(k)&&p.hasBall&&(beatHum(p)||p.beatAllT>0)){
@@ -2383,14 +2387,14 @@ function useSkill0(p,k,dx,dz){
   }else if(k==='sig'){
     const id=p.ch.id;
     if(id==='jet'){p.turboT=3;SFX.whiff();toast(HU(p)?'터보 러시!':'AI 터보 러시',HU(p)?'good':'warn');}
-    else if(id==='ray'){p.hotT=6;toast(HU(p)?'히트 업! 슛 구간 확대':'AI 히트 업',HU(p)?'good':'warn');}
-    else if(id==='rock'){p.wallT=3;SFX.block();toast(HU(p)?'철벽 오라!':'AI 철벽 오라',HU(p)?'good':'warn');}
+    else if(id==='ray'){p.hotT=6;p.spX=p.x;p.spZ=p.z;toast(HU(p)?'핫 스팟 설치! 이 자리에서 슛':'AI 핫 스팟',HU(p)?'good':'warn');}
+    else if(id==='rock'){p.wallT=4;SFX.block();toast(HU(p)?'림 프로텍터!':'AI 림 프로텍터',HU(p)?'good':'warn');}
     else if(id==='blade'){p.stlT=4;SFX.whiff();toast(HU(p)?'스틸 라이트닝!':'AI 스틸 라이트닝',HU(p)?'good':'warn');}
     else if(id==='titan'){p.slamT=4;SFX.block();toast(HU(p)?'파워 슬램!':'AI 파워 슬램',HU(p)?'good':'warn');}
     else if(id==='nova'){p.airT=4;SFX.whiff();toast(HU(p)?'스카이 워크!':'AI 스카이 워크',HU(p)?'good':'warn');}
     else if(id==='pulse'){p.beatAllT=5;SFX.combo&&SFX.combo();toast(HU(p)?'비트 드롭! 모든 기술 ON BEAT':'AI 비트 드롭',HU(p)?'good':'warn');}
     else if(id==='frost'){p.chillT=3.5;SFX.block();toast(HU(p)?'빙결 오라!':'AI 빙결 오라',HU(p)?'good':'warn');}
-    else if(id==='flash'){if(!has){dx=p.hasBall?HX-p.x:o.x-p.x;dz=p.hasBall?HZ-p.z:o.z-p.z;}burst(p,dx,dz,14,.26);p.protT=Math.max(p.protT,.8);SFX.steal();toast(HU(p)?'플래시 스텝!':'AI 플래시 스텝',HU(p)?'good':'warn');}
+    else if(id==='flash'){p.qrT=4;SFX.tick();toast(HU(p)?'퀵 릴리스! 슛 충전 가속':'AI 퀵 릴리스',HU(p)?'good':'warn');}
     else if(id==='iron'){p.lockT=3.5;SFX.block();toast(HU(p)?'락다운!':'AI 락다운',HU(p)?'good':'warn');}
     else if(id==='ember'){p.clutchT=6;SFX.tick();toast(HU(p)?'클러치 타임! 다음 슛 집중':'AI 클러치 타임',HU(p)?'good':'warn');}
     else if(id==='vex'){if(dist(p,o)>3.2){p.cd.sig=3;if(HU(p))toast('너무 멀다','warn');return false;}o.invT=1.3;SFX.buzz();toast(HU(p)?'카오스! 상대 조작 반전':'조작이 반전됐다!',HU(p)?'good':'bad');}
@@ -2402,12 +2406,7 @@ function useSkill0(p,k,dx,dz){
     }
     else{
       if(false){}
-      let px=-(o.z-p.z),pz=(o.x-p.x);
-      if(px*(HX-p.x)+pz*(HZ-p.z)<0){px=-px;pz=-pz;}
-      const brk=evalBreak(p,o,px,pz,'spin',beat);
-      burst(p,px,pz,9.5,.3);p.protT=1.0;SFX.steal();
-      if(brk)doBreak(p,o);
-      else{if(dist(o,p)<2.6&&o.jumpT<=0)o.stunT=.5;toast(HU(p)?'고스트 스핀':'AI 고스트 스핀','warn');}
+      p.flowT=5;SFX.combo&&SFX.combo();toast(HU(p)?'플로우! 기술 연속 사용':'AI 플로우',HU(p)?'good':'warn');
     }
   }else if(k==='dunk'){
     p.shootPhase='dunk';p.phT=0;p.released=false;p.wm=0;
@@ -2461,7 +2460,7 @@ function resolveDunk(p){
     return;
   }
   bx(tm(p.i)).fga++;
-  const make=R()<(od<1.4&&o.jumpT<=0?.8:.93)+(G.fire[tm(p.i)]?.05:0)+p.ch.dunk+(p.airT>0?.12:0)+(p.wm?.1:0)+(p.slamT>0?.5:0);
+  const make=R()<(od<1.4&&o.jumpT<=0?.8:.93)+(G.fire[tm(p.i)]?.05:0)+p.ch.dunk+(p.wm?.1:0)+(p.slamT>0?.5:0);
   ball.mode='loose';ball.x=HX;ball.y=3.1;ball.z=HZ;
   if(make){
     ball.vx=0;ball.vz=0;ball.vy=-4;ball.pickCd=9;netPulse=.5;SFX.rim(1);SFX.swish(.05);
@@ -2745,7 +2744,7 @@ function roomClose(){
   try{if(RM.room&&RM.room.leave)RM.room.leave().catch(()=>{});else if(RM.room)RM.room.presence({v:null,role:null,code:null,u:null,r:null}).catch(()=>{});}catch(e){}
   RM.room=null;RM.off=null;RM.peer=null;RM.out=[];RM.seq=0;RM.seen=0;RM.lastU=null;
 }
-const PF=['x','y','z','vx','vz','ang','dx','dz','run','phT','charge','fakeT','jumpT','landT','stealT','whiffT','stunT','freezeT','protT','turboT','chillT','hotT','wallT','stlT','slamT','invT','legT','openT','fadeT','burstT','wm','cbBoost','airT','beatAllT','lockT','clutchT'];
+const PF=['x','y','z','vx','vz','ang','dx','dz','run','phT','charge','fakeT','jumpT','landT','stealT','whiffT','stunT','freezeT','protT','turboT','chillT','flowT','qrT','spX','spZ','hotT','wallT','stlT','slamT','invT','legT','openT','fadeT','burstT','wm','cbBoost','airT','beatAllT','lockT','clutchT'];
 const SPH=[null,'charge','rise','dunk'];
 const r3=v=>Math.round((+v||0)*1000)/1000,r2=v=>Math.round((+v||0)*100)/100;
 function snapPack(){
@@ -3575,14 +3574,12 @@ function aiThink(dt,idx){
     if(dd<2.4&&R()<sk*dt&&useSkill(me,'cross',ai.side,-.3))return {mx:0,mz:0};
     if(me.cd.sig<=0){
       const id=me.ch.id;
-      if(id==='mirage'&&dd<2.4&&R()<sk*dt*3&&useSkill(me,'sig'))return {mx:0,mz:0};
+      if(id==='mirage'&&dd<2.6&&R()<sk*dt*2)useSkill(me,'sig');
       if(id==='jet'&&dh>4&&R()<sk*dt*2)useSkill(me,'sig');
-      if(id==='rock'&&dd<2.2&&R()<sk*dt*2)useSkill(me,'sig');
       if(id==='titan'&&dh>3.6&&dh<6.3&&R()<sk*dt*3)useSkill(me,'sig');
       if(id==='vex'&&dd<3.2&&R()<sk*dt*2)useSkill(me,'sig');
       if(id==='pulse'&&dd<3&&R()<sk*dt*2)useSkill(me,'sig');
       if(id==='frost'&&dd<2.8&&R()<sk*dt*2)useSkill(me,'sig');
-      if(id==='flash'&&dh>3.5&&R()<sk*dt*2)useSkill(me,'sig',HX-me.x,HZ-me.z);
       if(id==='nova'&&dh<4.2&&R()<sk*dt*2)useSkill(me,'sig');
       if(id==='orion'&&dd<2.5&&(evalBreak(me,op,ai.side,-.3,'cross')?R()<sk*dt*6:R()<sk*dt*1.5)&&useSkill(me,'sig',ai.side,-.3))return {mx:0,mz:0};
     }
@@ -3592,6 +3589,7 @@ function aiThink(dt,idx){
     if(!ai.faked&&dd<2.3&&R()<dt*.9*PP.fk){ai.faked=true;doFake(me);return {mx:0,mz:0};}
     if(shoot&&me.ch.id==='ray'&&me.cd.sig<=0&&me.hotT<=0)useSkill(me,'sig');
     if(shoot&&me.ch.id==='ember'&&me.cd.sig<=0&&me.clutchT<=0)useSkill(me,'sig');
+    if(shoot&&me.ch.id==='flash'&&me.cd.sig<=0&&me.qrT<=0)useSkill(me,'sig');
     if(shoot&&dd<1.9&&me.openT<=0&&me.fadeT<=0&&R()<sk*dt*4){
       if(useSkill(me,'step',me.x-HX,me.z-HZ))return {mx:0,mz:0};
       if(useSkill(me,'fade'))return {mx:0,mz:0};
@@ -3611,9 +3609,8 @@ function aiThink(dt,idx){
     if(me.cd.sig<=0&&!prac){
       const id=me.ch.id;
       if(id==='jet'&&DM.hypot(gx-me.x,gz-me.z)>3&&R()<d.skillP*dt*3)useSkill(me,'sig');
-      else if(id==='rock'&&dd<2.6&&R()<d.skillP*dt*3)useSkill(me,'sig');
+      else if(id==='rock'&&(op.shootPhase==='charge'||DM.hypot(op.x-HX,op.z-HZ)<4.5)&&dd<3.4&&R()<d.skillP*dt*4)useSkill(me,'sig');
       else if(id==='frost'&&dd<3&&R()<d.skillP*dt*3)useSkill(me,'sig');
-      else if(id==='flash'&&DM.hypot(gx-me.x,gz-me.z)>3&&R()<d.skillP*dt*3)useSkill(me,'sig',gx-me.x,gz-me.z);
       else if(id==='ray'&&me.hotT<=0&&R()<d.skillP*dt*.5)useSkill(me,'sig');
       else if(id==='blade'&&dd<2.6&&R()<d.skillP*dt*3)useSkill(me,'sig');
       else if(id==='vex'&&dd<3.4&&R()<d.skillP*dt*2)useSkill(me,'sig');
@@ -3647,7 +3644,6 @@ function stepPlayer(p,inp,dt){
   if(p.whiffT>0)sp=0;
   if(p.turboT>0)sp*=1.35;
   if(p.lockT>0&&!p.hasBall)sp*=1.12;
-  if(o.wallT>0&&dist(o,p)<2.8)sp*=.5;
   if(o.chillT>0&&dist(o,p)<2.8)sp*=.72;
   if(p.freezeT>0||p.screenT>0)sp=0;
   let mx=inp.mx,mz=inp.mz;const m=DM.hypot(mx,mz);
@@ -3689,12 +3685,12 @@ function updateTimers(p,dt){
   p.fakeT=Math.max(0,p.fakeT-dt);p.stealCd=Math.max(0,p.stealCd-dt);p.stunT=Math.max(0,p.stunT-dt);
   p.burstT=Math.max(0,p.burstT-dt);p.openT=Math.max(0,p.openT-dt);p.fadeT=Math.max(0,p.fadeT-dt);
   p.freezeT=Math.max(0,p.freezeT-dt);p.protT=Math.max(0,p.protT-dt);p.turboT=Math.max(0,p.turboT-dt);p.hotT=Math.max(0,p.hotT-dt);p.wallT=Math.max(0,p.wallT-dt);
-  p.lastT+=dt;p.legT=Math.max(0,p.legT-dt);if(p.airT>0)p.airT=Math.max(0,p.airT-dt);if(p.beatAllT>0)p.beatAllT=Math.max(0,p.beatAllT-dt);if(p.lockT>0)p.lockT=Math.max(0,p.lockT-dt);if(p.clutchT>0)p.clutchT=Math.max(0,p.clutchT-dt);if(p.chillT>0)p.chillT=Math.max(0,p.chillT-dt);p.stlT=Math.max(0,p.stlT-dt);p.slamT=Math.max(0,p.slamT-dt);p.invT=Math.max(0,p.invT-dt);p.immT=Math.max(0,p.immT-dt);p.cbT=Math.max(0,p.cbT-dt);if(p.cbT<=0){p.cbBoost=0;p.cbPerf=0;}
+  p.lastT+=dt;p.legT=Math.max(0,p.legT-dt);if(p.airT>0)p.airT=Math.max(0,p.airT-dt);if(p.beatAllT>0)p.beatAllT=Math.max(0,p.beatAllT-dt);if(p.lockT>0)p.lockT=Math.max(0,p.lockT-dt);if(p.clutchT>0)p.clutchT=Math.max(0,p.clutchT-dt);if(p.chillT>0)p.chillT=Math.max(0,p.chillT-dt);if(p.flowT>0)p.flowT=Math.max(0,p.flowT-dt);if(p.qrT>0)p.qrT=Math.max(0,p.qrT-dt);p.stlT=Math.max(0,p.stlT-dt);p.slamT=Math.max(0,p.slamT-dt);p.invT=Math.max(0,p.invT-dt);p.immT=Math.max(0,p.immT-dt);p.cbT=Math.max(0,p.cbT-dt);if(p.cbT<=0){p.cbBoost=0;p.cbPerf=0;}
   for(const k in p.cd)p.cd[k]=Math.max(0,p.cd[k]-dt);
   p.whiffT=Math.max(0,p.whiffT-dt);p.landT=Math.max(0,p.landT-dt);if(p.call>0)p.call=Math.max(0,p.call-dt);if(p.screenT>0)p.screenT=Math.max(0,p.screenT-dt);
   if(p.jumpT>0){p.jumpT-=dt;if(p.jumpT<=0){p.jumpT=0;if(p.bitten){p.landT=.9;if(!HU(p))toast('페이크 성공!','good');}else p.landT=.22;p.bitten=false;}}
   if(p.stealT>0){p.stealT-=dt;if(p.stealT<=0){p.stealT=0;if(!p.stealRes){p.stealRes=true;p.whiffT=.55;SFX.whiff();}}}
-  if(p.shootPhase==='charge'){p.charge+=RATE*dt;if(p.charge>=TMAX)startRelease(p);}
+  if(p.shootPhase==='charge'){p.charge+=RATE*dt*(p.qrT>0?1.8:1);if(p.charge>=TMAX)startRelease(p);}
   else if(p.shootPhase==='rise'){
     p.phT+=dt;
     if(!p.released&&p.phT>=.28){p.released=true;launchShot(p);}
@@ -4052,7 +4048,7 @@ function render(dt){
     poseP(p,dt);celeTick(p,dt);tailTick(p,dt);
     p.sh.position.x=ix;p.sh.position.z=iz;const sc=1-iy*.25;p.sh.scale.set(sc,sc,sc);
     let ac=0,as=0;
-    if(p.wallT>0){ac=0xa855f7;as=4.1;}else if(p.lockT>0){ac=0x94a3b8;as=2.6;}else if(p.airT>0){ac=0xe0f2fe;as=1.4;}else if(p.beatAllT>0){ac=0xc084fc;as=1.3;}else if(p.chillT>0){ac=0x7dd3fc;as=2.4;}else if(p.clutchT>0){ac=0xfb923c;as=1.2;}else if(p.hotT>0){ac=0xf59e0b;as=1.3;}else if(p.turboT>0){ac=0x22d3ee;as=1.1;}else if(p.protT>0){ac=0xf472b6;as=1.2;}else if(p.stlT>0){ac=0x22c55e;as=1.6;}else if(p.slamT>0){ac=0xef4444;as=1.5;}else if(p.invT>0){ac=0x84cc16;as=1.3;}
+    if(p.wallT>0){ac=0xa855f7;as=4.1;}else if(p.lockT>0){ac=0x94a3b8;as=2.6;}else if(p.airT>0){ac=0xe0f2fe;as=1.4;}else if(p.beatAllT>0){ac=0xc084fc;as=1.3;}else if(p.chillT>0){ac=0x7dd3fc;as=2.4;}else if(p.clutchT>0){ac=0xfb923c;as=1.2;}else if(hotOn(p)){ac=0xf59e0b;as=1.3;}else if(p.qrT>0){ac=0xfde047;as=1.2;}else if(p.turboT>0){ac=0x22d3ee;as=1.1;}else if(p.protT>0){ac=0xf472b6;as=1.2;}else if(p.stlT>0){ac=0x22c55e;as=1.6;}else if(p.slamT>0){ac=0xef4444;as=1.5;}else if(p.invT>0){ac=0x84cc16;as=1.3;}
     p.aura.visible=!!ac;
     if(ac){const pu=1+DM.sin(G.time*8)*.06;p.aura.material.color.setHex(ac);p.aura.position.set(ix,.06,iz);p.aura.scale.set(as*pu,as*pu,1);p.aura.material.opacity=p.wallT>0?.35:.7;}
   }
@@ -4076,7 +4072,7 @@ function render(dt){
       const v=h.shootPhase==='charge'?h.charge:mt.lastT;
       tmpV.set(h.x,2.4,h.z).project(camera);
       const sx=(tmpV.x*.5+.5)*window.innerWidth,sy=(-tmpV.y*.5+.5)*window.innerHeight;
-      const hot=h.hotT>0;
+      const hot=hotOn(h)||h.qrT>0;
       if(hot!==mt.hot){mt.hot=hot;const pf=m.querySelector('.perf'),w=hot?.14:.07;pf.style.bottom=((SWEET-w/2)/TMAX*100)+'%';pf.style.height=(w/TMAX*100)+'%';}
       m.style.display='block';m.style.transform='translate('+(sx+(i?-50:34))+'px,'+(sy-50)+'px)';
       m.querySelector('.fill').style.height=clamp(v/TMAX,0,1)*100+'%';
