@@ -620,8 +620,8 @@ const CHARS={
     spd:1.12,shot:0.015,three:0,blk:.85,stl:0,def:.95,dunk:0,hnd:.9,scale:[.95,.99],band:0x06b6d4,bars:[5,3,3,4],
     sig:{name:'터보 러시',cd:14,star:3,desc:'3초간 이동속도 +35%. 돌파와 추격에 모두 쓴다(공수 어디서나).'}},
   ray:{id:'ray',name:'레이',en:'RAY',role:'3점 스나이퍼',desc:'장거리 슈터. 외곽에서 한 방이 있다.',
-    spd:1.0,shot:0.04,three:0.1,blk:.9,stl:-.05,def:1,dunk:-.08,hnd:1,scale:[.98,1.09],band:0xfbbf24,bars:[3,5,2,3],
-    sig:{name:'히트 업',cd:26,star:5,desc:'8초간 슛 퍼펙트 구간이 2배로 넓어지고 수비 방해가 절반이 된다.'}},
+    spd:1.0,shot:0.025,three:0.06,blk:.9,stl:-.05,def:1,dunk:-.08,hnd:1,scale:[.98,1.09],band:0xfbbf24,bars:[3,5,2,3],
+    sig:{name:'히트 업',cd:30,star:5,desc:'6초간 슛 퍼펙트 구간이 넓어지고 수비 방해가 줄어든다.'}},
   rock:{id:'rock',name:'락',en:'ROCK',role:'인사이드 센터',desc:'골밑의 벽. 느리지만 막고 찍는다.',
     spd:0.95,shot:0.01,three:-0.05,blk:1.3,stl:0,def:1.25,dunk:.07,hnd:1.2,scale:[1.12,1.08],band:0xa855f7,bars:[2,2,5,1],
     sig:{name:'철벽 오라',cd:20,star:4,desc:'3초간 주변 2.8m 안 상대의 속도 50%↓, 블록 성공률↑.'}},
@@ -2062,7 +2062,7 @@ function launchShot(p){
   if(p.i===0)pracHit('shot');
   const t=p.shot.t,err=Math.abs(t-SWEET);
   const onF=G.fire[tm(p.i)];
-  const perfect=err<=.035+(p.hotT>0?.035:0)+p.cbPerf+(onF?.02:0);
+  const perfect=err<=.035+(p.hotT>0?.025:0)+p.cbPerf+(onF?.02:0);
   const base=(d<2.4?.86:d<4?.64:d<6.2?.52:d<ARC?.46:d<8.5?.40:.2)-(p.fadeT>0?.08:0)+p.ch.shot+(pts===3?p.ch.three:0)+p.cbBoost+(onF?.07:0);
   const timing=perfect?1.45:(err<=.09?1.0:Math.max(.12,1-(err-.09)*2.4));
   const od=dist(o,p);
@@ -2078,7 +2078,7 @@ function launchShot(p){
   if(o.stunT>0||o.landT>0)contest*=.4;
   if(p.openT>0)contest*=.2;
   if(p.fadeT>0)contest*=.3;
-  if(p.hotT>0)contest*=.5;
+  if(p.hotT>0)contest*=.65;
   if(perfect&&p.i===0)pracHit('perfect');
   const cl=p.clutchT>0;
   const pr=Math.min(.98,(perfect?clamp(base+.42-contest,.45,.97):clamp(base*timing-contest,.03,.92))+(cl?.22:0));
@@ -2339,7 +2339,7 @@ function useSkill0(p,k,dx,dz){
   }else if(k==='sig'){
     const id=p.ch.id;
     if(id==='jet'){p.turboT=3;SFX.whiff();toast(HU(p)?'터보 러시!':'AI 터보 러시',HU(p)?'good':'warn');}
-    else if(id==='ray'){p.hotT=8;toast(HU(p)?'히트 업! 슛 구간 확대':'AI 히트 업',HU(p)?'good':'warn');}
+    else if(id==='ray'){p.hotT=6;toast(HU(p)?'히트 업! 슛 구간 확대':'AI 히트 업',HU(p)?'good':'warn');}
     else if(id==='rock'){p.wallT=3;SFX.block();toast(HU(p)?'철벽 오라!':'AI 철벽 오라',HU(p)?'good':'warn');}
     else if(id==='blade'){p.stlT=4;SFX.whiff();toast(HU(p)?'스틸 라이트닝!':'AI 스틸 라이트닝',HU(p)?'good':'warn');}
     else if(id==='titan'){p.slamT=4;SFX.block();toast(HU(p)?'파워 슬램!':'AI 파워 슬램',HU(p)?'good':'warn');}
@@ -2996,14 +2996,12 @@ const PERKS={
   blk:{n:'림 프로텍터',d:'블록 확률 +15%',f:c=>{c.blk*=1.15;}},
   stl:{n:'손 빠름',d:'스틸 성공률 +6%',f:c=>{c.stl+=.06;}},
   sig:{n:'에너지 드링크',d:'고유능력 쿨타임 -20%',f:c=>{c.sig=Object.assign({},c.sig,{cd:c.sig.cd*.8});}},
-  beat:{n:'박자 감각',d:'ON BEAT 판정 범위 +40%',f:(c,p)=>{p.beatW=1.4;}},
-  lead:{n:'홈 어드밴티지',d:'경기 시작 2점 리드',f:null}
+  beat:{n:'박자 감각',d:'ON BEAT 판정 범위 +40%',f:(c,p)=>{p.beatW=1.4;}}
 };
 const TOUR_AR=[.5,1.1,1.7,2.3,2.9],TOUR_N=5;
 function applyPerks(pk){
   const team=G.n4?[PA[0],PA[2]]:[P[0]];
   for(const p of team){const c=Object.assign({},p.ch);for(const k of pk){const q=PERKS[k];if(q&&q.f)q.f(c,p);}p.ch=c;p.spd=c.spd;}
-  const lead=pk.filter(k=>k==='lead').length*2;if(lead)G.score[0]+=lead;
 }
 function tourRng(seed,n){let s=(seed+Math.imul(n,0x9E3779B9))>>>0;return ()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 function tourNew(){const me=store.get('char','jet');G.daily=null;G.career=null;G.tower=null;

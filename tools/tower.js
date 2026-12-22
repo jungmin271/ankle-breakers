@@ -41,7 +41,7 @@ function replay(B,tape,steps){
 let bad=0;
 for(const f of [1,5,10,27,36,45,50,55]){
   const A=inst();const cfg=A.twCfg(f);A.G.mode='ai';A.G.diff='auto';A.G.target=cfg.tg;
-  const base=A.CHARS[cfg.op];A.newGame({chars:['jet',cfg.op],map:cfg.map,ar:cfg.ar,ob:cfg.buff,perks:['spd','lead','sig']});
+  const base=A.CHARS[cfg.op];A.newGame({chars:['jet',cfg.op],map:cfg.map,ar:cfg.ar,ob:cfg.buff,perks:['spd','sig']});
   const op=A.PL[1].ch,buffed=cfg.buff>0?(op.spd>base.spd&&op.def>base.def&&op.three>base.three):(op.spd===base.spd);
   let n=0;while(n<60*120&&A.G.state==='playing'){human(A);A.step(FIX);n++;}
   const tape=JSON.parse(JSON.stringify(A.REC)),steps=A.G.stepN,end=A.simHash();
