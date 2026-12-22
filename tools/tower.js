@@ -39,7 +39,7 @@ function replay(B,tape,steps){
 
 // AI 타워: 층 설정(결정적)·상대 능력치 버프(ob)가 기록→재생에서 일치하는지, 다음 판에 버프가 남지 않는지
 let bad=0;
-for(const f of [1,5,10,27,36,50,75,100,130,133,150]){
+for(const f of [1,5,10,27,36,50,75,100,130,133,150,175,200,201]){
   const A=inst();const cfg=A.twCfg(f);A.G.mode='ai';A.G.diff='auto';A.G.target=cfg.tg;
   const base=A.CHARS[cfg.op];A.newGame({chars:['jet',cfg.op],map:cfg.map,ar:cfg.ar,ob:cfg.buff,perks:['spd','sig']});
   const op=A.PL[1].ch,buffed=cfg.buff>0?(op.spd>base.spd&&op.def>base.def&&op.three>base.three):(op.spd===base.spd);
@@ -52,7 +52,7 @@ for(const f of [1,5,10,27,36,50,75,100,130,133,150]){
   console.log((good?'OK  ':'FAIL')+' '+f+'층 vs '+cfg.op+' ar '+cfg.ar.toFixed(2)+' 버프 '+cfg.buff.toFixed(3)+' 목표 '+cfg.tg+' '+cfg.zn+' '+cfg.tier+(cfg.bk?' '+cfg.bk:'')+' · 점수 '+A.G.score+' 재생일치 '+ok+' 버프적용 '+buffed+' 다음판 초기화 '+clean);
 }
 // 층 설정이 같은 층에서 항상 같은지, 난이도가 단조 증가하는지
-{const A=inst();let prev=-1,mono=true,boss=true;for(let f=1;f<=140;f++){const c=A.twCfg(f),d=A.twCfg(f);if(JSON.stringify(c)!==JSON.stringify(d))bad++;const pw=c.ar+c.buff*5-(c.bk==='big'?.5+.18*5:c.bk==='mid'?.3+.08*5:0);
+{const A=inst();let prev=-1,mono=true,boss=true;for(let f=1;f<=210;f++){const c=A.twCfg(f),d=A.twCfg(f);if(JSON.stringify(c)!==JSON.stringify(d))bad++;const pw=c.ar+c.buff*5-(c.bk==='big'?.5+.18*5:c.bk==='mid'?.3+.08*5:0);
   if(!c.boss&&pw<prev-1e-9)mono=false;   // 보스 아닌 층은 이전 일반 층보다 항상 같거나 강함
   if(c.boss&&c.ar+c.buff*5<A.twCfg(f-1).ar+A.twCfg(f-1).buff*5-1e-9)boss=false;   // 보스 층은 바로 앞 층보다 강함
   if(!c.boss)prev=pw;}
@@ -65,8 +65,12 @@ for(const f of [1,5,10,27,36,50,75,100,130,133,150]){
   if(T(45).tier==='최상'||T(46).tier!=='최상')e.push('최상 시작 46층');
   if(T(133).buff<T(100).buff||T(100).buff<T(60).buff)e.push('후반 버프 증가');
   if(T(10).op!=='rock'||T(10).bk!=='big'||T(5).bk!=='mid'||T(15).bk!=='mid')e.push('보스 배치');
-  for(let f=1;f<=130;f++){const c=T(f);if(!A.MAPS.some(m=>m.id===c.map)||!A.CHARS[c.op])e.push('잘못된 맵/상대 '+f);if(c.op==='jet')e.push('내 캐릭터와 같은 상대 '+f);}
-  for(const f of [10,20,30,40,50,60,70,80,90,100,110,120,130]){const r=A.twRewards(f);if(!r.ball||!A.BALLS[r.ball]||A.BALLS[r.ball].tw!==f)e.push('공 보상 '+f);if([50,100,130].includes(f)?A.BALLS[r.ball].tier!==3:A.BALLS[r.ball].tier!==2)e.push('공 등급 '+f);}
-  for(const f of [5,15,25,35,45,55,75,95,115,125]){const r=A.twRewards(f);if(!r.color||r.color.tw!==f||!r.perk)e.push('색 보상 '+f);}
+  for(let f=1;f<=200;f++){const c=T(f);if(!A.MAPS.some(m=>m.id===c.map)||!A.CHARS[c.op])e.push('잘못된 맵/상대 '+f);if(c.op==='jet')e.push('내 캐릭터와 같은 상대 '+f);}
+  for(const f of [10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190]){const r=A.twRewards(f);if(!r.ball||!A.BALLS[r.ball]||A.BALLS[r.ball].tw!==f)e.push('공 보상 '+f);if([50,100,130,160].includes(f)?A.BALLS[r.ball].tier!==3:A.BALLS[r.ball].tier!==2)e.push('공 등급 '+f);}
+  for(const f of [5,15,25,35,45,55,75,95,115,125,135,145,155,165,175,185,195]){const r=A.twRewards(f);if(!r.color||r.color.tw!==f||!r.perk)e.push('색 보상 '+f);}
+  if(T(200).tier!=='영원'||T(180).tier!=='영원'||T(179).tier==='영원')e.push('영원 티어 180층');
+  const r200=A.twRewards(200);if(!r200.final||r200.perk||!A.BALLS.eternality||A.BALLS.eternality.tier!==4||A.BALLS.celestia.tier!==4||!A.BALLS.eternality.pick||!A.BALLS.celestia.pick)e.push('200층 스페셜');
+  if(T(200).op==='jet'||T(200).bk!=='big')e.push('200층 보스');
+  if(T(200).buff<=T(150).buff||T(150).buff<=T(130).buff)e.push('130→200층 계속 증가');
   if(e.length){bad++;console.log('FAIL',e.join(' | '));}else console.log('OK  구역·티어 경계(27/36/45층)·보스 배치·보상 공/색 해금층');}
 console.log(bad?'불일치 '+bad:'타워 일치');process.exit(bad?1:0);
