@@ -21,7 +21,7 @@ let steps=0,errs=0,games=0,overs=0;
 for(const mode of MODES)for(let gi=0;gi<GAMES;gi++){
   const diff=['easy','normal','hard','insane'][gi%4];
   G.mode=mode==='sim'?'ai':mode;G.diff=diff;G.target=[7,11,15][gi%3];
-  try{g.newGame();}catch(e){viol('newGame-throw',mode+' '+e.message);continue;}
+  try{g.newGame(process.env.OB?{ob:+process.env.OB}:undefined);}catch(e){viol('newGame-throw',mode+' '+e.message);continue;}
   if(mode==='sim')G.mode='sim';
   G.net='host';games++;
   let lastSc=[0,0],noScore=0,modeT=0,lastMode='',pauseT=0,ctlKeys={},prevPhase='',prevPause=0,heldKey='',ballHeldT=0;
